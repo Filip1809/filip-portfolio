@@ -1,80 +1,76 @@
 import projectsData from '../data/projects.json';
-import { renderSidebar } from './sidebar.js';
-import {
-  renderContact,
-  renderOverview,
-  renderProjectDetail,
-  renderTopBar,
-} from './views.js';
-
-function parseHashRoute(projects) {
-  const hash = window.location.hash.replace(/^#/, '');
-
-  if (hash === 'kontakt') {
-    return { view: 'contact', selectedProjectId: null };
-  }
-
-  if (hash.startsWith('projekt/')) {
-    const projectId = hash.slice('projekt/'.length);
-    const match = projects.find((item) => item.id === projectId);
-    if (match) {
-      return { view: 'project', selectedProjectId: match.id };
-    }
-  }
-
-  return { view: 'overview', selectedProjectId: null };
-}
-
-function updateHash(state) {
-  let targetHash = '#overblik';
-
-  if (state.view === 'contact') {
-    targetHash = '#kontakt';
-  } else if (state.view === 'project' && state.selectedProjectId) {
-    targetHash = `#projekt/${state.selectedProjectId}`;
-  }
-
-  if (window.location.hash !== targetHash) {
-    window.history.pushState(null, '', targetHash);
-  }
-}
+import { renderHeader } from './header.js';
+import { renderChapters, renderFeaturedStageContent } from './chapters.js';
 
 export function initCore(root) {
   const projects = Array.isArray(projectsData) ? projectsData : [];
-  const initialRoute = parseHashRoute(projects);
+  const featuredProject = projects.find((item) => item.featured) || projects[0];
 
   const state = {
-    view: initialRoute.view,
-    selectedProjectId: initialRoute.selectedProjectId,
-    filter: 'alle',
     mobileMenuOpen: false,
+    activeBeatIndex: 0,
   };
 
-  function render() {
-    const activeProject = projects.find((item) => item.id === state.selectedProjectId);
+  let beatObserver = null;
 
-    let mainContent = '';
-    if (state.view === 'project' && activeProject) {
-      mainContent = renderProjectDetail(activeProject, projects);
-    } else if (state.view === 'contact') {
-      mainContent = renderContact();
-    } else {
-      mainContent = renderOverview(state, projects);
+  function syncActiveBeatUI(nextIndex) {
+    if (!featuredProject || !Array.isArray(featuredProject.beats)) return;
+    if (nextIndex < 0 || nextIndex >= featuredProject.beats.length) return;
+    if (state.activeBeatIndex === nextIndex) return;
+
+    state.activeBeatIndex = nextIndex;
+
+    root.querySelectorAll('[data-story-beat]').forEach((el) => {
+      const idx = Number(el.dataset.storyBeat);
+      const isActive = idx === state.activeBeatIndex;
+      el.dataset.active = String(isActive);
+      el.classList.toggle('opacity-100', isActive);
+      el.classList.toggle('opacity-65', !isActive);
+    });
+
+    const stage = root.querySelector('#featured-stage');
+    if (stage) {
+      stage.innerHTML = renderFeaturedStageContent(featuredProject, state.activeBeatIndex);
+    }
+  }
+
+  function observeStoryBeats() {
+    if (beatObserver) {
+      beatObserver.disconnect();
+      beatObserver = null;
     }
 
+    const beatElements = root.querySelectorAll('[data-story-beat]');
+    if (!beatElements.length || typeof IntersectionObserver === 'undefined') return;
+
+    beatObserver = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visible.length > 0) {
+          const nextIndex = Number(visible[0].target.dataset.storyBeat);
+          syncActiveBeatUI(nextIndex);
+        }
+      },
+      {
+        rootMargin: '-32% 0px -42% 0px',
+        threshold: [0.25, 0.5, 0.75],
+      }
+    );
+
+    beatElements.forEach((el) => beatObserver.observe(el));
+  }
+
+  function render() {
     root.innerHTML = `
       <div class="min-h-screen bg-[var(--bg-base)] text-[var(--ink-primary)]">
-        ${renderSidebar(state, projects)}
-
-        <div class="flex min-h-screen flex-col lg:pl-72">
-          ${renderTopBar(state, projects)}
-
-          <main class="flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-10 lg:py-10">
-            ${mainContent}
-          </main>
-        </div>
+        ${renderHeader(state)}
+        ${renderChapters(state, projects)}
       </div>
     `;
+    observeStoryBeats();
   }
 
   function handleClick(event) {
@@ -83,46 +79,32 @@ export function initCore(root) {
 
     const action = trigger.dataset.action;
 
-    if (action === 'navigate') {
-      state.view = trigger.dataset.view || 'overview';
-      if (state.view !== 'project') {
-        state.selectedProjectId = null;
-      }
-      state.mobileMenuOpen = false;
-      updateHash(state);
-      render();
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      return;
-    }
-
-    if (action === 'select-project') {
-      const projectId = trigger.dataset.projectId;
-      if (!projects.some((item) => item.id === projectId)) return;
-
-      state.view = 'project';
-      state.selectedProjectId = projectId;
-      state.mobileMenuOpen = false;
-      updateHash(state);
-      render();
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      return;
-    }
-
-    if (action === 'set-filter') {
-      state.filter = trigger.dataset.filter || 'alle';
-      render();
-      return;
-    }
-
     if (action === 'toggle-mobile-menu') {
       state.mobileMenuOpen = !state.mobileMenuOpen;
       render();
       return;
     }
 
-    if (action === 'close-mobile-menu') {
-      state.mobileMenuOpen = false;
-      render();
+    if (action === 'scroll-to') {
+      const targetId = trigger.dataset.target;
+      const targetEl = targetId ? document.getElementById(targetId) : null;
+      if (targetEl) {
+        event.preventDefault();
+        if (state.mobileMenuOpen) {
+          state.mobileMenuOpen = false;
+          render();
+        }
+        const freshTarget = document.getElementById(targetId);
+        freshTarget?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      return;
+    }
+
+    if (action === 'select-beat') {
+      const nextIndex = Number(trigger.dataset.beatIndex);
+      if (!Number.isNaN(nextIndex)) {
+        syncActiveBeatUI(nextIndex);
+      }
     }
   }
 
@@ -133,17 +115,8 @@ export function initCore(root) {
     }
   }
 
-  function handleHashChange() {
-    const route = parseHashRoute(projects);
-    state.view = route.view;
-    state.selectedProjectId = route.selectedProjectId;
-    state.mobileMenuOpen = false;
-    render();
-  }
-
   root.addEventListener('click', handleClick);
   window.addEventListener('keydown', handleKeydown);
-  window.addEventListener('hashchange', handleHashChange);
 
   render();
 }

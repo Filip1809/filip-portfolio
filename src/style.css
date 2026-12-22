@@ -3,53 +3,37 @@
 :root {
   color-scheme: dark;
 
-  /* Dybdelag */
-  --bg-base: #090b10;
-  --bg-rail: #0d111a;
-  --bg-panel: #111622;
-  --bg-elevated: #161d2d;
-  --bg-inset: #0b0e15;
+  /* Soft Charcoal flader */
+  --bg-base: #141518;
+  --bg-surface: #1b1d22;
+  --bg-elevated: #22252c;
 
-  /* Skarpe 1px-rammer */
-  --border-subtle: #1c2436;
-  --border-default: #243047;
-  --border-active: #3b82f6;
+  /* Skarpe, rolige linjer */
+  --border-subtle: #272b34;
+  --border-strong: #373d4a;
 
   /* Tekst */
-  --ink-primary: #eef2f8;
-  --ink-secondary: #a2aec4;
-  --ink-muted: #6c7a93;
+  --ink-primary: #f3f4f6;
+  --ink-secondary: #a5acb8;
+  --ink-muted: #707786;
 
-  /* Blå accent og retningsbestemt lys */
-  --accent: #3b82f6;
-  --accent-bright: #60a5fa;
-  --accent-deep: #1d4ed8;
-  --accent-surface: linear-gradient(
-    90deg,
-    rgba(59, 130, 246, 0.16) 0%,
-    rgba(59, 130, 246, 0.04) 55%,
-    rgba(17, 22, 34, 0) 100%
-  );
-  --accent-panel-light: linear-gradient(
-    145deg,
-    rgba(59, 130, 246, 0.12) 0%,
-    rgba(17, 22, 34, 0.96) 38%,
-    #111622 100%
-  );
-  --accent-edge-top: linear-gradient(
-    90deg,
-    rgba(96, 165, 250, 0.72) 0%,
-    rgba(59, 130, 246, 0.28) 38%,
-    rgba(36, 48, 71, 0) 85%
-  );
+  /* Cobalt blue accent */
+  --accent: #5a8df2;
+  --accent-soft: #7aa7e0;
+  --accent-deep: #3d6ee0;
 
   /* Typografi */
-  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 @layer base {
-  html,
+  html {
+    background-color: var(--bg-base);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
   body {
     background-color: var(--bg-base);
     color: var(--ink-primary);
@@ -59,129 +43,89 @@
   }
 
   ::selection {
-    background-color: rgba(59, 130, 246, 0.32);
+    background-color: rgba(90, 141, 242, 0.34);
     color: #ffffff;
   }
 
-  button:focus-visible,
-  a:focus-visible {
-    outline: 1px solid var(--accent-bright);
-    outline-offset: 2px;
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
   }
 }
 
-.font-tech {
-  font-family: var(--font-mono);
+/* Bold tight agency-typografi */
+.display-agency {
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.07;
+  text-transform: uppercase;
 }
 
-/* Paneler med skarp 1px-ramme og dybde */
-.ws-panel {
-  background-color: var(--bg-panel);
-  border: 1px solid var(--border-subtle);
+.heading-agency {
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
 }
 
-.ws-panel-lit {
+/* Knapper */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  background-color: var(--ink-primary);
+  color: var(--bg-base);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--border-strong);
+  color: var(--ink-primary);
+  font-weight: 600;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  background-color: rgba(90, 141, 242, 0.08);
+}
+
+/* Redaktionel visningsramme */
+.stage-frame {
   position: relative;
-  background: var(--accent-panel-light);
-  border: 1px solid var(--border-default);
-}
-
-.ws-panel-lit::before {
-  content: "";
-  position: absolute;
-  inset: -1px -1px auto -1px;
-  height: 1px;
-  background: var(--accent-edge-top);
-  pointer-events: none;
-}
-
-.ws-inset {
-  background-color: var(--bg-inset);
+  background: linear-gradient(155deg, #21242c 0%, #191b20 55%, #15171b 100%);
   border: 1px solid var(--border-subtle);
 }
 
-/* Projektkort med kontrolleret retningsbestemt blå kant ved hover */
-.ws-card {
+.stage-frame-accent {
   position: relative;
-  background-color: var(--bg-panel);
+  background: linear-gradient(155deg, #202634 0%, #191c24 52%, #15171b 100%);
   border: 1px solid var(--border-subtle);
-  transition: border-color 140ms ease, background-color 140ms ease, transform 140ms ease;
 }
 
-.ws-card::before {
-  content: "";
-  position: absolute;
-  inset: -1px -1px auto -1px;
-  height: 1px;
-  background: var(--accent-edge-top);
-  opacity: 0;
-  transition: opacity 160ms ease;
-  pointer-events: none;
+/* Fortælletrin i scroll-kapitlet */
+.story-beat {
+  border-left: 2px solid var(--border-subtle);
+  transition: border-color 180ms ease, opacity 180ms ease;
 }
 
-.ws-card:hover {
-  background-color: var(--bg-elevated);
-  border-color: var(--border-default);
+.story-beat[data-active="true"] {
+  border-left-color: var(--accent);
 }
 
-.ws-card:hover::before,
-.ws-card:focus-visible::before {
-  opacity: 1;
-}
-
-/* Navigationselementer i sidemenuen */
-.ws-nav-item {
-  position: relative;
-  border: 1px solid transparent;
-  color: var(--ink-secondary);
-  transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease;
-}
-
-.ws-nav-item:hover {
-  color: var(--ink-primary);
-  background-color: rgba(255, 255, 255, 0.025);
-  border-color: var(--border-subtle);
-}
-
-.ws-nav-item[data-active="true"] {
-  color: var(--ink-primary);
-  background: var(--accent-surface);
-  border-color: rgba(59, 130, 246, 0.34);
-}
-
-.ws-nav-item[data-active="true"]::before {
-  content: "";
-  position: absolute;
-  left: -1px;
-  top: 5px;
-  bottom: 5px;
-  width: 2px;
-  background: linear-gradient(180deg, var(--accent-bright), var(--accent-deep));
-}
-
-/* Filterknapper */
-.ws-filter-btn {
-  border: 1px solid var(--border-subtle);
-  background-color: var(--bg-panel);
-  color: var(--ink-secondary);
-  transition: color 120ms ease, border-color 120ms ease, background 120ms ease;
-}
-
-.ws-filter-btn:hover {
-  color: var(--ink-primary);
-  border-color: var(--border-default);
-}
-
-.ws-filter-btn[data-active="true"] {
-  color: var(--ink-primary);
-  border-color: rgba(59, 130, 246, 0.45);
-  background: linear-gradient(180deg, rgba(59, 130, 246, 0.2) 0%, rgba(29, 78, 216, 0.08) 100%);
-}
-
-/* Diskret scrollbar til mørkt PC-interface */
+/* Diskret scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
-  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
@@ -189,9 +133,9 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e283b;
+  background: #2c313c;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #2c3b57;
+  background: #3d4454;
 }
