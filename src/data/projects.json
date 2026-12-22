@@ -57,11 +57,25 @@
         "stageLabel": "Før redesign",
         "text": "Den gamle side havde et forældet udtryk, et stort pixibog-banner i toppen og brede grå tomrum. Det var besværligt at holde besætningen opdateret, så mange ændringer endte med at blive udskudt.",
         "media": {
-          "type": "video",
-          "src": "media/damsgaard-before.mp4",
-          "poster": "media/damsgaard-before.webp",
-          "alt": "Speed-up gennemgang af den tidligere Damsgaard Galloway hjemmeside",
-          "caption": "Før redesign · Speed-up gennemgang af den gamle side"
+          "type": "reel",
+          "caption": "Før redesign · Topbanner, gamle tekstblokke og tidligere til-salg-oversigt",
+          "slides": [
+            {
+              "src": "media/damsgaard-before-1.webp",
+              "alt": "Den tidligere Damsgaard Galloway forside med pixibog-banner og grå sidefelter",
+              "label": "Tidligere forside"
+            },
+            {
+              "src": "media/damsgaard-before-2.webp",
+              "alt": "Gammel Dyrskue og Avlsarbejde sektion på mintgrøn og grå baggrund",
+              "label": "Gamle tekstblokke"
+            },
+            {
+              "src": "media/damsgaard-before-3.webp",
+              "alt": "Tidligere Til Salg oversigt på den gamle hjemmeside",
+              "label": "Gammel salgsoversigt"
+            }
+          ]
         }
       },
       {
@@ -71,11 +85,30 @@
         "stageLabel": "Efter redesign",
         "text": "Den nye side giver ro omkring dyrene og naturen. Besøgende finder straks ledige salgsdyr, kan åbne detaljer og PDF-stamtavle i en hurtig visning og sende en forudfyldt forespørgsel uden at lede efter en mailadresse.",
         "media": {
-          "type": "video",
-          "src": "media/damsgaard-redesign.mp4",
-          "poster": "media/damsgaard-hero.webp",
-          "alt": "Speed-up gennemgang af den nye Damsgaard Galloway hjemmeside",
-          "caption": "Efter redesign · Speed-up gennemgang af forside, salgsdyr og kontakt"
+          "type": "reel",
+          "caption": "Efter redesign · Ny forside, rådgivning, ledige salgsdyr og dyre-modal",
+          "slides": [
+            {
+              "src": "media/damsgaard-hero.webp",
+              "alt": "Den nye Damsgaard Galloway forside med roligt udtryk og kvæg på engen",
+              "label": "Ny forside"
+            },
+            {
+              "src": "media/damsgaard-info.webp",
+              "alt": "Rådgivning og fortællinger fra gården på den nye hjemmeside",
+              "label": "Rådgivning & historier"
+            },
+            {
+              "src": "media/damsgaard-dyr.webp",
+              "alt": "Ledige salgsdyr lige nu med stamtavle- og salgsmærker",
+              "label": "Ledige dyr"
+            },
+            {
+              "src": "media/damsgaard-modal.webp",
+              "alt": "Detaljevisning af Damsgaard Bruce med stamtavle PDF og forespørgsel",
+              "label": "Dyre-detalje & PDF"
+            }
+          ]
         }
       },
       {
@@ -85,11 +118,25 @@
         "stageLabel": "Firebase + Cloudinary",
         "text": "Bag forsiden ligger et specialbygget dansk redigeringspanel. Ejeren slår et dyr til eller fra salg med én knap, opdaterer dyrskueresultater og uploader billeder direkte fra telefonen gennem Cloudinary.",
         "media": {
-          "type": "video",
-          "src": "media/damsgaard-cms.mp4",
-          "poster": "media/damsgaard-cms.webp",
-          "alt": "Skærmoptagelse af det skræddersyede danske CMS til Damsgaard Galloway",
-          "caption": "Firebase + Cloudinary · Det danske redigeringspanel i brug"
+          "type": "reel",
+          "caption": "Firebase + Cloudinary · Dansk redigeringspanel til dyr, nyheder og dyrskuer",
+          "slides": [
+            {
+              "src": "media/damsgaard-cms-1.webp",
+              "alt": "Damsgaard redigeringspanel med besætning, salgs-knap og opret nyt dyr",
+              "label": "Besætning & salgsdyr"
+            },
+            {
+              "src": "media/damsgaard-cms-2.webp",
+              "alt": "Nyhedseditor i det danske redigeringspanel til Damsgaard Galloway",
+              "label": "Nyhedseditor"
+            },
+            {
+              "src": "media/damsgaard-cms-3.webp",
+              "alt": "Dyrskueresultater i Damsgaard redigeringspanelet",
+              "label": "Dyrskueresultater"
+            }
+          ]
         }
       }
     ]
@@ -129,19 +176,48 @@
       {
         "step": "01",
         "label": "Gårdbutik",
-        "type": "image",
-        "src": "media/skovbryn-hero.webp",
-        "alt": "Forsiden på Skovbryn Gårdbutik portefølje-demoen",
-        "caption": "Forside · Slagtedatoer, kødkasser og stalddørssalg"
+        "type": "reel",
+        "caption": "Forside · Krogmodnet oksekød, kødkasser og stalddørssalg",
+        "slides": [
+          {
+            "src": "media/skovbryn-hero.webp",
+            "alt": "Forsiden på Skovbryn Gårdbutik med næste slagtning og kvæg på marken",
+            "label": "Forside"
+          },
+          {
+            "src": "media/skovbryn-kasser.webp",
+            "alt": "Oversigt over næste slagtning og kødkasser på Skovbryn Gårdbutik",
+            "label": "Kødkasser"
+          },
+          {
+            "src": "media/skovbryn-stald.webp",
+            "alt": "Stalddørssalg med dagspriser og åbningstider på Skovbryn Gårdbutik",
+            "label": "Stalddørssalg"
+          }
+        ]
       },
       {
         "step": "02",
         "label": "Admin-panel",
-        "type": "video",
-        "src": "media/skovbryn-admin.mp4",
-        "poster": "media/skovbryn-admin.webp",
-        "alt": "Skærmoptagelse af det lokale ejer-panel på Skovbryn Gårdbutik",
-        "caption": "Lokalt ejer-panel · Indstillinger, stalddørssalg og indbakke i brug"
+        "type": "reel",
+        "caption": "Lokalt ejer-panel · Indstillinger, stalddørssalg og kunde-indbakke",
+        "slides": [
+          {
+            "src": "media/skovbryn-admin-1.webp",
+            "alt": "Ejer-panel fanen Indstillinger med slagtedato, status og åbningstider",
+            "label": "Indstillinger"
+          },
+          {
+            "src": "media/skovbryn-admin-2.webp",
+            "alt": "Ejer-panel fanen Stalddørssalg med varer, priser og Meld udsolgt-knapper",
+            "label": "Stalddørssalg"
+          },
+          {
+            "src": "media/skovbryn-admin-3.webp",
+            "alt": "Ejer-panel fanen Indbakke med reservationer og slagteliste-tilmeldinger",
+            "label": "Indbakke"
+          }
+        ]
       }
     ],
     "highlights": [
@@ -163,7 +239,7 @@
       ],
       "decisions": [
         "Brugte LocalStorage som lokal datamotor, så brugeren straks ser sine egne ændringer slå igennem i butikken.",
-        "Samlende forudbestillingsformular og indbakke i samme flow, så en ny reservation dukker direkte op i ejer-panelet.",
+        "Samlede forudbestillingsformular og indbakke i samme flow, så en ny reservation dukker direkte op i ejer-panelet.",
         "Strukturerede data-laget rent fra visningen, så demoen uden omskrivning kan kobles på Firebase i en rigtig kundeløsning."
       ],
       "outcome": "En håndgribelig demo, der gør det let for både kunder og tekniske læsere at se samspillet mellem enkelt design og praktisk funktionalitet."

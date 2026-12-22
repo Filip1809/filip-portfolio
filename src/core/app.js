@@ -7,9 +7,14 @@ import {
 } from './chapters.js';
 import { renderProcessModal } from './modal.js';
 
+const SLIDE_DURATION_MS = 4000;
+
 export function initCore(root) {
   const projects = Array.isArray(projectsData) ? projectsData : [];
   const featuredProject = projects.find((item) => item.featured) || projects[0];
+  const prefersReducedMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
   const state = {
     mobileMenuOpen: false,
@@ -19,6 +24,145 @@ export function initCore(root) {
   };
 
   let lockedScrollY = null;
+  const showcaseControllers = new Map();
+
+  function clearShowcaseTimers(scope = root) {
+    if (scope === root) {
+      showcaseControllers.forEach((ctrl) => ctrl.destroy());
+      showcaseControllers.clear();
+      return;
+    }
+
+    scope.querySelectorAll('[data-showcase]').forEach((el) => {
+      const id = el.dataset.showcase;
+      const ctrl = showcaseControllers.get(id);
+      if (ctrl) {
+        ctrl.destroy();
+        showcaseControllers.delete(id);
+      }
+    });
+  }
+
+  function setupShowcases(scope = root) {
+    const containers = scope.querySelectorAll('[data-showcase]');
+
+    containers.forEach((container) => {
+      const id = container.dataset.showcase;
+      const slideCount = Number(container.dataset.slideCount || 0);
+      if (!id || slideCount <= 1) return;
+
+      const existing = showcaseControllers.get(id);
+      if (existing) {
+        existing.destroy();
+        showcaseControllers.delete(id);
+      }
+
+      let currentIndex = 0;
+      let paused = false;
+      let elapsed = 0;
+      let lastTick = performance.now();
+      let rafId = null;
+
+      function applySlide(nextIndex) {
+        currentIndex = ((nextIndex % slideCount) + slideCount) % slideCount;
+        elapsed = 0;
+        lastTick = performance.now();
+        container.dataset.currentSlide = String(currentIndex);
+
+        const slides = container.querySelectorAll('[data-slide-index]');
+        slides.forEach((el) => {
+          if (el.tagName === 'IMG') {
+            const idx = Number(el.dataset.slideIndex);
+            el.dataset.active = String(idx === currentIndex);
+          }
+        });
+
+        const bars = container.querySelectorAll('.showcase-bar');
+        bars.forEach((bar) => {
+          const idx = Number(bar.dataset.slideIndex);
+          const fill = bar.querySelector('.showcase-bar-fill');
+
+          if (idx < currentIndex) {
+            bar.dataset.state = 'done';
+          } else if (idx === currentIndex) {
+            bar.dataset.state = 'pending';
+            // Genstart fremdriftslinjens 60fps CSS-animation rent
+            if (fill) {
+              void fill.offsetWidth;
+            }
+            bar.dataset.state = 'active';
+          } else {
+            bar.dataset.state = 'pending';
+          }
+        });
+
+        const activeBar = container.querySelector(
+          `.showcase-bar[data-slide-index="${currentIndex}"]`
+        );
+        const labelEl = container.querySelector('[data-showcase-label]');
+        const counterEl = container.querySelector('[data-showcase-counter]');
+
+        if (labelEl && activeBar) {
+          const ariaLabel = activeBar.getAttribute('aria-label') || '';
+          const parts = ariaLabel.split(': ');
+          labelEl.textContent = parts[1] || '';
+        }
+
+        if (counterEl) {
+          counterEl.textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${String(slideCount).padStart(2, '0')}`;
+        }
+      }
+
+      function tick(now) {
+        if (!document.body.contains(container)) {
+          destroy();
+          return;
+        }
+
+        if (!paused && !document.hidden) {
+          elapsed += now - lastTick;
+          if (elapsed >= SLIDE_DURATION_MS) {
+            applySlide(currentIndex + 1);
+          }
+        }
+
+        lastTick = now;
+        rafId = window.requestAnimationFrame(tick);
+      }
+
+      function handleEnter() {
+        paused = true;
+        container.dataset.paused = 'true';
+      }
+
+      function handleLeave() {
+        paused = false;
+        lastTick = performance.now();
+        container.dataset.paused = 'false';
+      }
+
+      function destroy() {
+        if (rafId !== null) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        container.removeEventListener('mouseenter', handleEnter);
+        container.removeEventListener('mouseleave', handleLeave);
+      }
+
+      container.addEventListener('mouseenter', handleEnter);
+      container.addEventListener('mouseleave', handleLeave);
+
+      if (!prefersReducedMotion) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+
+      showcaseControllers.set(id, {
+        goTo: applySlide,
+        destroy,
+      });
+    });
+  }
 
   function syncScrollLock(restoreScroll = true) {
     const shouldLock = state.mobileMenuOpen || Boolean(state.activeProcessProjectId);
@@ -71,7 +215,9 @@ export function initCore(root) {
 
     const stage = root.querySelector('#featured-stage');
     if (stage) {
+      clearShowcaseTimers(stage);
       stage.innerHTML = renderFeaturedStageContent(featuredProject, state.activeBeatIndex);
+      setupShowcases(stage);
     }
   }
 
@@ -85,11 +231,14 @@ export function initCore(root) {
 
     const stage = root.querySelector(`#secondary-stage-${projectId}`);
     if (stage) {
+      clearShowcaseTimers(stage);
       stage.innerHTML = renderSecondaryStageContent(project, nextIndex);
+      setupShowcases(stage);
     }
   }
 
   function render(restoreScroll = true) {
+    clearShowcaseTimers(root);
     const processProject = projects.find((item) => item.id === state.activeProcessProjectId);
 
     root.innerHTML = `
@@ -101,6 +250,7 @@ export function initCore(root) {
     `;
 
     syncScrollLock(restoreScroll);
+    setupShowcases(root);
   }
 
   function handleClick(event) {
@@ -170,6 +320,16 @@ export function initCore(root) {
       const nextIndex = Number(trigger.dataset.viewIndex);
       if (projectId && !Number.isNaN(nextIndex)) {
         syncSecondaryViewUI(projectId, nextIndex);
+      }
+      return;
+    }
+
+    if (action === 'select-slide') {
+      const showcaseId = trigger.dataset.showcaseId;
+      const slideIndex = Number(trigger.dataset.slideIndex);
+      const ctrl = showcaseId ? showcaseControllers.get(showcaseId) : null;
+      if (ctrl && !Number.isNaN(slideIndex)) {
+        ctrl.goTo(slideIndex);
       }
     }
   }

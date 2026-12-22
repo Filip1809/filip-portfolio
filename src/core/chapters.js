@@ -1,10 +1,74 @@
 import { SITE_PROFILE } from './site.js';
 import { escapeHtml } from './utils.js';
 
-function renderMediaContent(media) {
-  if (!media || !media.src) return '';
+function renderMediaContent(media, showcaseId) {
+  if (!media) return '';
 
-  if (media.type === 'video') {
+  if (media.type === 'reel' && Array.isArray(media.slides) && media.slides.length > 0) {
+    const slides = media.slides;
+    const slidesMarkup = slides
+      .map(
+        (slide, index) => `
+        <img
+          src="${escapeHtml(slide.src)}"
+          alt="${escapeHtml(slide.alt || '')}"
+          data-slide-index="${index}"
+          data-active="${index === 0}"
+          loading="${index === 0 ? 'eager' : 'lazy'}"
+          decoding="async"
+          class="showcase-slide h-full w-full object-cover object-top"
+        />
+      `
+      )
+      .join('');
+
+    const progressBars = slides
+      .map(
+        (slide, index) => `
+        <button
+          type="button"
+          data-action="select-slide"
+          data-showcase-id="${escapeHtml(showcaseId)}"
+          data-slide-index="${index}"
+          data-state="${index === 0 ? 'active' : 'pending'}"
+          aria-label="Vis billede ${index + 1}: ${escapeHtml(slide.label || '')}"
+          class="showcase-bar group flex-1 py-2 text-left"
+        >
+          <span class="block h-[3px] w-full overflow-hidden bg-white/25 transition-colors group-hover:bg-white/45">
+            <span class="showcase-bar-fill"></span>
+          </span>
+        </button>
+      `
+      )
+      .join('');
+
+    return `
+      <div
+        data-showcase="${escapeHtml(showcaseId)}"
+        data-slide-count="${slides.length}"
+        data-current-slide="0"
+        data-paused="false"
+        class="select-none"
+      >
+        <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-base)]">
+          ${slidesMarkup}
+        </div>
+
+        <!-- Ren fremdriftslinje direkte under billedet, så intet på skærmbilledet dækkes -->
+        <div class="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 px-4 py-2.5 sm:px-6">
+          <div class="flex items-center justify-between gap-2 text-[11px] font-semibold text-[var(--ink-secondary)]">
+            <span data-showcase-label>${escapeHtml(slides[0].label || '')}</span>
+            <span data-showcase-counter class="text-[var(--ink-muted)]">01 / ${String(slides.length).padStart(2, '0')}</span>
+          </div>
+          <div class="mt-1 flex items-center gap-2">
+            ${progressBars}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  if (media.type === 'video' && media.src) {
     const posterAttr = media.poster ? `poster="${escapeHtml(media.poster)}"` : '';
     return `
       <video
@@ -20,6 +84,8 @@ function renderMediaContent(media) {
       ></video>
     `;
   }
+
+  if (!media.src) return '';
 
   return `
     <img
@@ -155,10 +221,8 @@ export function renderFeaturedStageContent(project, activeBeatIndex) {
 
   return `
     <div>
-      <!-- Fast 16:10 mediecontainer med speed-up videoer og CMS-loop -->
-      <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-base)]">
-        ${renderMediaContent(media)}
-      </div>
+      <!-- Fast 16:10 mediecontainer med 60 fps silkeblød skærmserie -->
+      ${renderMediaContent(media, `featured-${activeBeatIndex}`)}
 
       <!-- Trin-vælger og rolig billedtekst -->
       <div class="space-y-3 p-4 sm:px-6 sm:py-4">
@@ -208,9 +272,7 @@ export function renderSecondaryStageContent(project, activeViewIndex) {
 
   return `
     <div>
-      <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-base)]">
-        ${renderMediaContent(media)}
-      </div>
+      ${renderMediaContent(media, `secondary-${project.id}-${activeViewIndex}`)}
 
       <div class="space-y-3 p-4 sm:px-6 sm:py-4">
         <div class="flex flex-wrap items-center justify-between gap-2.5">

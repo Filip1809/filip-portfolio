@@ -120,6 +120,65 @@
   border: 1px solid var(--border-subtle);
 }
 
+/* 60 fps silkeblød skærm-showcase */
+.showcase-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.028) translate3d(0, 0, 0);
+  transition:
+    opacity 750ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 4200ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+  pointer-events: none;
+}
+
+.showcase-slide[data-active="true"] {
+  opacity: 1;
+  transform: scale(1) translate3d(0, 0, 0);
+  z-index: 1;
+}
+
+.showcase-bar-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background-color: var(--accent);
+  transform-origin: left center;
+}
+
+.showcase-bar[data-state="done"] .showcase-bar-fill {
+  width: 100%;
+}
+
+.showcase-bar[data-state="active"] .showcase-bar-fill {
+  animation: showcaseFill 4000ms linear forwards;
+}
+
+[data-showcase][data-paused="true"] .showcase-bar[data-state="active"] .showcase-bar-fill {
+  animation-play-state: paused;
+}
+
+@keyframes showcaseFill {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase-slide {
+    transform: none;
+    transition: opacity 200ms ease;
+  }
+  .showcase-bar[data-state="active"] .showcase-bar-fill {
+    animation: none;
+    width: 100%;
+  }
+}
+
 /* Fortælletrin i scroll-kapitlet */
 .story-beat {
   border-left: 2px solid var(--border-subtle);
