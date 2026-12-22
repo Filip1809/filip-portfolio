@@ -1,3 +1,4 @@
+import { SITE_PROFILE } from './site.js';
 import { escapeHtml } from './utils.js';
 
 function renderOpeningChapter(projects) {
@@ -32,12 +33,12 @@ function renderOpeningChapter(projects) {
     >
       <div>
         <p data-reveal class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">
-          Filip Damsgaard Johannesen · Danmark
+          ${escapeHtml(SITE_PROFILE.name)} · ${escapeHtml(SITE_PROFILE.base)}
         </p>
 
         <h1
           data-reveal
-          class="display-agency mt-6 max-w-5xl text-[clamp(2.6rem,7.2vw,6.2rem)] text-[var(--ink-primary)]"
+          class="display-agency mt-6 max-w-4xl text-[clamp(2.15rem,5.2vw,4.35rem)] text-[var(--ink-primary)]"
         >
           Hjemmesider med tyngde, fart og
           <span class="text-[var(--accent)]">håndværk.</span>
@@ -56,18 +57,10 @@ function renderOpeningChapter(projects) {
               href="#damsgaard-galloway"
               data-action="scroll-to"
               data-target="damsgaard-galloway"
-              class="btn-primary px-6 py-3.5 text-sm uppercase tracking-[0.04em]"
+              class="btn-primary px-6 py-3.5 text-xs"
             >
               <span>Se udvalgt arbejde</span>
               <span aria-hidden="true">&darr;</span>
-            </a>
-            <a
-              href="#kontakt"
-              data-action="scroll-to"
-              data-target="kontakt"
-              class="btn-secondary px-5 py-3.5 text-sm"
-            >
-              Kontakt
             </a>
           </div>
         </div>
@@ -122,7 +115,7 @@ function renderCraftChapter() {
               data-reveal
               class="display-agency text-3xl text-[var(--ink-primary)] sm:text-5xl"
             >
-              Mindre støj. Mere tydelighed. Løsninger der faktisk virker i praksis.
+              Mindre støj. Mere tydelighed. Løsninger, der faktisk virker i praksis.
             </h2>
 
             <div class="mt-14 grid gap-8 border-t border-[var(--border-subtle)] pt-10 sm:grid-cols-3">
@@ -131,7 +124,7 @@ function renderCraftChapter() {
                   (pillar) => `
                   <div data-reveal>
                     <div class="text-xs font-bold text-[var(--accent-soft)]">${pillar.num}</div>
-                    <h3 class="mt-3 text-base font-bold tracking-[-0.02em] text-[var(--ink-primary)]">
+                    <h3 class="mt-3 text-base font-bold tracking-[-0.015em] text-[var(--ink-primary)]">
                       ${escapeHtml(pillar.title)}
                     </h3>
                     <p class="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
@@ -153,20 +146,10 @@ export function renderFeaturedStageContent(project, activeBeatIndex) {
   const beats = Array.isArray(project.beats) ? project.beats : [];
   const activeBeat = beats[activeBeatIndex] || beats[0];
 
-  if (project.image) {
-    return `
-      <img
-        src="${escapeHtml(project.image)}"
-        alt="${escapeHtml(project.title)}"
-        class="h-full w-full object-cover"
-      />
-    `;
-  }
-
   const pointsMarkup = (activeBeat?.points || [])
     .map(
       (point) => `
-      <li class="flex items-start gap-3 text-sm text-[var(--ink-secondary)]">
+      <li class="flex items-start gap-2.5 text-xs leading-relaxed text-[var(--ink-secondary)] sm:text-sm">
         <span class="mt-2 h-1.5 w-1.5 shrink-0 bg-[var(--accent)]" aria-hidden="true"></span>
         <span>${escapeHtml(point)}</span>
       </li>
@@ -195,37 +178,55 @@ export function renderFeaturedStageContent(project, activeBeatIndex) {
     .join('');
 
   return `
-    <div class="flex min-h-[420px] flex-col justify-between p-6 sm:min-h-[500px] sm:p-10">
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-5">
-        <span class="text-xs font-bold uppercase tracking-[0.12em] text-[var(--accent-soft)]">
-          ${escapeHtml(activeBeat?.stageLabel || project.label)}
-        </span>
-        <span class="text-xs font-medium text-[var(--ink-muted)]">
-          ${escapeHtml(project.domain)}
-        </span>
+    <div>
+      <!-- Fast 16:10 billedcontainer klar til rigtige screenshots i Fase 3 -->
+      <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-base)]">
+        ${
+          project.image
+            ? `
+            <img
+              src="${escapeHtml(project.image)}"
+              alt="${escapeHtml(project.title)}"
+              class="h-full w-full object-cover"
+            />
+          `
+            : `
+            <div class="flex h-full flex-col justify-between bg-gradient-to-br from-[#212736] via-[#191c24] to-[#141518] p-6 sm:p-8">
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-xs font-bold uppercase tracking-[0.12em] text-[var(--accent-soft)]">
+                  ${escapeHtml(activeBeat?.stageLabel || project.label)}
+                </span>
+                <span class="text-xs text-[var(--ink-muted)]">
+                  ${escapeHtml(project.domain)}
+                </span>
+              </div>
+
+              <div class="my-auto py-4">
+                <div class="text-xs font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+                  Trin ${escapeHtml(activeBeat?.step || '01')} af ${String(beats.length).padStart(2, '0')}
+                </div>
+                <h3 class="heading-agency mt-2 max-w-lg text-xl text-[var(--ink-primary)] sm:text-3xl">
+                  ${escapeHtml(activeBeat?.stageHeadline || project.title)}
+                </h3>
+                <ul class="mt-4 space-y-2">
+                  ${pointsMarkup}
+                </ul>
+              </div>
+
+              <div class="text-xs text-[var(--ink-muted)]">
+                Klar til rigtige billeder og Før/Efter-modul i Fase 3
+              </div>
+            </div>
+          `
+        }
       </div>
 
-      <div class="my-auto py-8">
-        <div class="text-xs font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">
-          Trin ${escapeHtml(activeBeat?.step || '01')} af ${String(beats.length).padStart(2, '0')}
+      <!-- Trin-vælger under billedrammen -->
+      <div class="flex flex-wrap items-center justify-between gap-3 p-4 sm:px-6 sm:py-4">
+        <div class="flex flex-wrap gap-2">
+          ${stepTabs}
         </div>
-        <h3 class="heading-agency mt-3 max-w-lg text-2xl text-[var(--ink-primary)] sm:text-4xl">
-          ${escapeHtml(activeBeat?.stageHeadline || project.title)}
-        </h3>
-        <ul class="mt-6 space-y-3">
-          ${pointsMarkup}
-        </ul>
-      </div>
-
-      <div class="border-t border-[var(--border-subtle)] pt-5">
-        <div class="flex flex-wrap items-center justify-between gap-4">
-          <div class="flex flex-wrap gap-2">
-            ${stepTabs}
-          </div>
-          <span class="text-xs text-[var(--ink-muted)]">
-            Klar til rigtige billeder + Før/Efter i Fase 3
-          </span>
-        </div>
+        <span class="text-xs text-[var(--ink-muted)]">${escapeHtml(project.status)}</span>
       </div>
     </div>
   `;
@@ -242,7 +243,7 @@ function renderFeaturedProjectChapter(project, activeBeatIndex) {
         <article
           data-story-beat="${index}"
           data-active="${isActive}"
-          class="story-beat py-2 pl-6 transition-opacity ${isActive ? 'opacity-100' : 'opacity-65 hover:opacity-95'}"
+          class="story-beat py-2 pl-6 transition-opacity ${isActive ? 'opacity-100' : 'opacity-70 hover:opacity-100'}"
         >
           <button
             type="button"
@@ -281,7 +282,7 @@ function renderFeaturedProjectChapter(project, activeBeatIndex) {
             </p>
             <h2
               data-reveal
-              class="display-agency mt-3 text-4xl text-[var(--ink-primary)] sm:text-6xl"
+              class="display-agency mt-3 text-4xl text-[var(--ink-primary)] sm:text-5xl"
             >
               ${escapeHtml(project.title)}
             </h2>
@@ -307,7 +308,7 @@ function renderFeaturedProjectChapter(project, activeBeatIndex) {
           <div class="space-y-12 lg:col-span-5 lg:py-4">
             ${beatsMarkup}
 
-            <!-- Teknisk nøgleinfo -->
+            <!-- Teknisk nøgleinfo og handlinger -->
             <div class="border-t border-[var(--border-subtle)] pt-8">
               <dl class="space-y-4 text-sm">
                 <div class="flex flex-col gap-1 sm:flex-row sm:justify-between">
@@ -320,23 +321,31 @@ function renderFeaturedProjectChapter(project, activeBeatIndex) {
                 </div>
               </dl>
 
-              ${
-                project.links?.live
-                  ? `
-                  <div class="mt-6">
+              <div class="mt-7 flex flex-wrap gap-3">
+                ${
+                  project.links?.live
+                    ? `
                     <a
                       href="${escapeHtml(project.links.live)}"
                       target="_blank"
                       rel="noreferrer"
-                      class="btn-primary px-5 py-3 text-xs uppercase tracking-[0.06em]"
+                      class="btn-primary px-5 py-3 text-xs"
                     >
-                      <span>Besøg hjemmesiden</span>
+                      <span>${escapeHtml(project.links.liveLabel || 'Besøg side')}</span>
                       <span aria-hidden="true">&nearr;</span>
                     </a>
-                  </div>
-                `
-                  : ''
-              }
+                  `
+                    : ''
+                }
+                <button
+                  type="button"
+                  data-action="open-process"
+                  data-project-id="${escapeHtml(project.id)}"
+                  class="btn-secondary px-5 py-3 text-xs"
+                >
+                  Læs processen
+                </button>
+              </div>
             </div>
           </div>
 
@@ -379,44 +388,50 @@ function renderSecondaryProjectChapter(project) {
     >
       <div class="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
         <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
-          <!-- Venstre: Stor visningsramme (omvendt rytme fra hovedcasen) -->
+          <!-- Venstre: Fast 16:10 visningsramme -->
           <div class="order-2 lg:order-1 lg:col-span-7">
             <div
               data-module-slot="skovbryn-preview"
               class="stage-frame overflow-hidden"
             >
-              ${
-                project.image
-                  ? `<img src="${escapeHtml(project.image)}" alt="${escapeHtml(project.title)}" class="h-full w-full object-cover" />`
-                  : `
-                  <div class="flex min-h-[360px] flex-col justify-between p-6 sm:min-h-[440px] sm:p-10">
-                    <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-5">
-                      <span class="text-xs font-bold uppercase tracking-[0.12em] text-[var(--accent-soft)]">
-                        ${escapeHtml(project.category)}
-                      </span>
-                      <span class="text-xs text-[var(--ink-muted)]">${escapeHtml(project.domain)}</span>
-                    </div>
+              <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-base)]">
+                ${
+                  project.image
+                    ? `<img src="${escapeHtml(project.image)}" alt="${escapeHtml(project.title)}" class="h-full w-full object-cover" />`
+                    : `
+                    <div class="flex h-full flex-col justify-between bg-gradient-to-br from-[#23262f] via-[#1a1c22] to-[#141518] p-6 sm:p-8">
+                      <div class="flex items-center justify-between gap-3">
+                        <span class="text-xs font-bold uppercase tracking-[0.12em] text-[var(--accent-soft)]">
+                          ${escapeHtml(project.category)}
+                        </span>
+                        <span class="text-xs text-[var(--ink-muted)]">${escapeHtml(project.domain)}</span>
+                      </div>
 
-                    <div class="my-auto py-8">
-                      <h3 class="display-agency text-3xl text-[var(--ink-primary)] sm:text-5xl">
-                        ${escapeHtml(project.title)}
-                      </h3>
-                      <p class="mt-4 max-w-md text-sm leading-relaxed text-[var(--ink-secondary)]">
-                        ${escapeHtml(project.solution)}
-                      </p>
-                    </div>
+                      <div class="my-auto py-4">
+                        <h3 class="display-agency text-2xl text-[var(--ink-primary)] sm:text-4xl">
+                          ${escapeHtml(project.title)}
+                        </h3>
+                        <p class="mt-3 max-w-md text-sm leading-relaxed text-[var(--ink-secondary)]">
+                          ${escapeHtml(project.solution)}
+                        </p>
+                      </div>
 
-                    <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-5 text-xs text-[var(--ink-muted)]">
-                      <span>${escapeHtml(project.stack.join(' · '))}</span>
-                      <span>${escapeHtml(project.status)}</span>
+                      <div class="text-xs text-[var(--ink-muted)]">
+                        Klar til rigtigt screenshot i Fase 3
+                      </div>
                     </div>
-                  </div>
-                `
-              }
+                  `
+                }
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 text-xs text-[var(--ink-muted)] sm:px-6">
+                <span>${escapeHtml(project.stack.join(' · '))}</span>
+                <span>${escapeHtml(project.status)}</span>
+              </div>
             </div>
           </div>
 
-          <!-- Højre: Tekst og nøglepunkter -->
+          <!-- Højre: Tekst, nøglepunkter og handlinger -->
           <div class="order-1 lg:order-2 lg:col-span-5">
             <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">
               ${escapeHtml(project.number)} · ${escapeHtml(project.label)} · ${escapeHtml(project.year)}
@@ -441,6 +456,105 @@ function renderSecondaryProjectChapter(project) {
                 <span class="text-[var(--ink-primary)]">${escapeHtml(project.role)}</span>
               </div>
             </div>
+
+            <div class="mt-7 flex flex-wrap gap-3">
+              ${
+                project.links?.live
+                  ? `
+                  <a
+                    href="${escapeHtml(project.links.live)}"
+                    target="_blank"
+                    rel="noreferrer"
+                    class="btn-primary px-5 py-3 text-xs"
+                  >
+                    <span>${escapeHtml(project.links.liveLabel || 'Prøv live-demo')}</span>
+                    <span aria-hidden="true">&nearr;</span>
+                  </a>
+                `
+                  : ''
+              }
+              <button
+                type="button"
+                data-action="open-process"
+                data-project-id="${escapeHtml(project.id)}"
+                class="btn-secondary px-5 py-3 text-xs"
+              >
+                Læs processen
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function renderAboutChapter() {
+  return `
+    <section
+      id="om-mig"
+      data-scroll-chapter="about"
+      class="border-t border-[var(--border-subtle)]"
+    >
+      <div class="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
+        <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
+          <!-- Venstre: Fast 4:5 portrætramme klar til billede i Fase 3 -->
+          <div class="lg:col-span-5">
+            <div
+              data-module-slot="about-portrait"
+              class="stage-frame relative aspect-[4/5] w-full max-w-md overflow-hidden"
+            >
+              <div class="flex h-full flex-col justify-between bg-gradient-to-b from-[#20232b] via-[#191b20] to-[#141518] p-6 sm:p-8">
+                <div class="flex items-center justify-between text-xs text-[var(--ink-muted)]">
+                  <span class="font-bold uppercase tracking-[0.12em] text-[var(--accent-soft)]">Portræt</span>
+                  <span>4:5</span>
+                </div>
+
+                <div>
+                  <div class="text-base font-bold text-[var(--ink-primary)]">
+                    ${escapeHtml(SITE_PROFILE.name)}
+                  </div>
+                  <p class="mt-1 text-xs text-[var(--ink-muted)]">
+                    Billedramme klar til rigtigt portræt i Fase 3
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Højre: Jordnær dansk intro og fakta-liste -->
+          <div class="lg:col-span-7">
+            <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">
+              Om mig · Bag skærmen
+            </p>
+            <h2
+              data-reveal
+              class="display-agency mt-3 text-3xl text-[var(--ink-primary)] sm:text-5xl"
+            >
+              Praktisk webudvikling uden unødigt fyld.
+            </h2>
+
+            <p class="mt-6 text-base leading-relaxed text-[var(--ink-secondary)]">
+              Jeg hedder Filip Damsgaard Johannesen og bygger hjemmesider og enkle webværktøjer fra bunden. Jeg holder af at få design, struktur og kode til at hænge stramt sammen, så en løsning både ser skarp ud og er nem for ejeren at passe i hverdagen.
+            </p>
+            <p class="mt-4 text-base leading-relaxed text-[var(--ink-secondary)]">
+              Uanset om det er en ny side til en lokal virksomhed eller et mindre administrationspanel, foretrækker jeg gennemtænkt håndværk og hurtig kode frem for tunge standardskabeloner.
+            </p>
+
+            <dl class="mt-10 divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
+              <div class="flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:justify-between">
+                <dt class="text-xs font-bold uppercase tracking-[0.1em] text-[var(--ink-muted)]">Base</dt>
+                <dd class="text-sm font-semibold text-[var(--ink-primary)]">${escapeHtml(SITE_PROFILE.base)}</dd>
+              </div>
+              <div class="flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:justify-between">
+                <dt class="text-xs font-bold uppercase tracking-[0.1em] text-[var(--ink-muted)]">Fokus</dt>
+                <dd class="text-sm font-semibold text-[var(--ink-primary)]">Hjemmesider, dansk CMS og enkle værktøjer</dd>
+              </div>
+              <div class="flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:justify-between">
+                <dt class="text-xs font-bold uppercase tracking-[0.1em] text-[var(--ink-muted)]">Værktøjskasse</dt>
+                <dd class="text-sm font-semibold text-[var(--ink-primary)]">HTML, CSS, JavaScript, Tailwind, Vite, Firebase</dd>
+              </div>
+            </dl>
           </div>
         </div>
       </div>
@@ -449,11 +563,33 @@ function renderSecondaryProjectChapter(project) {
 }
 
 function renderContactChapter() {
+  const socialRows = SITE_PROFILE.socials
+    .map(
+      (social) => `
+      <div class="flex items-center justify-between gap-4 py-4">
+        <dt class="text-xs font-bold uppercase tracking-[0.1em] text-[var(--ink-muted)]">
+          ${escapeHtml(social.label)}
+        </dt>
+        <dd class="text-sm font-semibold text-[var(--ink-primary)]">
+          <a
+            href="${escapeHtml(social.url)}"
+            target="_blank"
+            rel="noreferrer"
+            class="transition-colors hover:text-[var(--accent-soft)]"
+          >
+            ${escapeHtml(social.handle)} &nearr;
+          </a>
+        </dd>
+      </div>
+    `
+    )
+    .join('');
+
   return `
     <section
       id="kontakt"
       data-scroll-chapter="contact"
-      class="border-t border-[var(--border-subtle)]"
+      class="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/35"
     >
       <div class="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
         <div class="grid gap-12 lg:grid-cols-12 lg:items-end">
@@ -463,9 +599,9 @@ function renderContactChapter() {
             </p>
             <h2
               data-reveal
-              class="display-agency mt-4 text-4xl text-[var(--ink-primary)] sm:text-6xl"
+              class="display-agency mt-4 text-4xl text-[var(--ink-primary)] sm:text-5xl"
             >
-              Skal vi bygge noget der
+              Skal vi bygge noget, der
               <span class="text-[var(--accent)]">holder?</span>
             </h2>
             <p class="mt-6 max-w-xl text-base leading-relaxed text-[var(--ink-secondary)]">
@@ -477,24 +613,12 @@ function renderContactChapter() {
             <dl class="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
               <div class="flex items-center justify-between gap-4 py-4">
                 <dt class="text-xs font-bold uppercase tracking-[0.1em] text-[var(--ink-muted)]">Navn</dt>
-                <dd class="text-sm font-semibold text-[var(--ink-primary)]">Filip Damsgaard Johannesen</dd>
+                <dd class="text-sm font-semibold text-[var(--ink-primary)]">${escapeHtml(SITE_PROFILE.name)}</dd>
               </div>
-              <div class="flex items-center justify-between gap-4 py-4">
-                <dt class="text-xs font-bold uppercase tracking-[0.1em] text-[var(--ink-muted)]">GitHub</dt>
-                <dd class="text-sm font-semibold text-[var(--ink-primary)]">
-                  <a
-                    href="https://github.com/Filip1809"
-                    target="_blank"
-                    rel="noreferrer"
-                    class="transition-colors hover:text-[var(--accent-soft)]"
-                  >
-                    github.com/Filip1809 &nearr;
-                  </a>
-                </dd>
-              </div>
+              ${socialRows}
               <div class="flex items-center justify-between gap-4 py-4">
                 <dt class="text-xs font-bold uppercase tracking-[0.1em] text-[var(--ink-muted)]">E-mail</dt>
-                <dd class="text-sm text-[var(--ink-secondary)]">Tilføjes ved lancering</dd>
+                <dd class="text-sm text-[var(--ink-secondary)]">${escapeHtml(SITE_PROFILE.emailPlaceholder)}</dd>
               </div>
             </dl>
           </div>
@@ -504,7 +628,7 @@ function renderContactChapter() {
       <!-- Rolig bundlinje -->
       <footer class="border-t border-[var(--border-subtle)]">
         <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-6 text-xs text-[var(--ink-muted)] sm:px-8">
-          <span>&copy; 2026 Filip Damsgaard Johannesen</span>
+          <span>&copy; 2026 ${escapeHtml(SITE_PROFILE.name)}</span>
           <a
             href="#top"
             data-action="scroll-to"
@@ -529,6 +653,7 @@ export function renderChapters(state, projects) {
       ${renderCraftChapter()}
       ${renderFeaturedProjectChapter(featuredProject, state.activeBeatIndex)}
       ${secondaryProjects.map((project) => renderSecondaryProjectChapter(project)).join('')}
+      ${renderAboutChapter()}
       ${renderContactChapter()}
     </main>
   `;

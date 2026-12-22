@@ -7,15 +7,16 @@
   --bg-base: #141518;
   --bg-surface: #1b1d22;
   --bg-elevated: #22252c;
+  --bg-overlay: #090b10;
 
   /* Skarpe, rolige linjer */
   --border-subtle: #272b34;
   --border-strong: #373d4a;
 
-  /* Tekst */
+  /* Tekst (tydeligere brødtekst, afdæmpet metadata) */
   --ink-primary: #f3f4f6;
-  --ink-secondary: #a5acb8;
-  --ink-muted: #707786;
+  --ink-secondary: #b4bccd;
+  --ink-muted: #788091;
 
   /* Cobalt blue accent */
   --accent: #5a8df2;
@@ -54,30 +55,33 @@
   }
 }
 
-/* Bold tight agency-typografi */
+/* Bold tight agency-typografi med luft mellem ordene */
 .display-agency {
   font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1.07;
+  letter-spacing: -0.025em;
+  word-spacing: 0.08em;
+  line-height: 1.08;
   text-transform: uppercase;
 }
 
 .heading-agency {
   font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1.02;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
 }
 
 /* Knapper */
 .btn-primary {
   display: inline-flex;
   align-items: center;
-  gap: 0.625rem;
+  justify-content: center;
+  gap: 0.55rem;
   background-color: var(--ink-primary);
   color: var(--bg-base);
   font-weight: 700;
-  letter-spacing: -0.01em;
-  transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: background-color 150ms ease, color 150ms ease;
 }
 
 .btn-primary:hover {
@@ -88,16 +92,19 @@
 .btn-secondary {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
   border: 1px solid var(--border-strong);
   color: var(--ink-primary);
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
 }
 
 .btn-secondary:hover {
   border-color: var(--accent);
-  background-color: rgba(90, 141, 242, 0.08);
+  background-color: rgba(90, 141, 242, 0.09);
 }
 
 /* Redaktionel visningsramme */

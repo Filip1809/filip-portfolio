@@ -1,6 +1,7 @@
 import projectsData from '../data/projects.json';
 import { renderHeader } from './header.js';
 import { renderChapters, renderFeaturedStageContent } from './chapters.js';
+import { renderProcessModal } from './modal.js';
 
 export function initCore(root) {
   const projects = Array.isArray(projectsData) ? projectsData : [];
@@ -9,9 +10,17 @@ export function initCore(root) {
   const state = {
     mobileMenuOpen: false,
     activeBeatIndex: 0,
+    activeProcessProjectId: null,
   };
 
   let beatObserver = null;
+
+  function syncScrollLock() {
+    const shouldLock = state.mobileMenuOpen || Boolean(state.activeProcessProjectId);
+    const overflowValue = shouldLock ? 'hidden' : '';
+    document.documentElement.style.overflow = overflowValue;
+    document.body.style.overflow = overflowValue;
+  }
 
   function syncActiveBeatUI(nextIndex) {
     if (!featuredProject || !Array.isArray(featuredProject.beats)) return;
@@ -25,7 +34,7 @@ export function initCore(root) {
       const isActive = idx === state.activeBeatIndex;
       el.dataset.active = String(isActive);
       el.classList.toggle('opacity-100', isActive);
-      el.classList.toggle('opacity-65', !isActive);
+      el.classList.toggle('opacity-70', !isActive);
     });
 
     const stage = root.querySelector('#featured-stage');
@@ -64,12 +73,17 @@ export function initCore(root) {
   }
 
   function render() {
+    const processProject = projects.find((item) => item.id === state.activeProcessProjectId);
+
     root.innerHTML = `
       <div class="min-h-screen bg-[var(--bg-base)] text-[var(--ink-primary)]">
         ${renderHeader(state)}
         ${renderChapters(state, projects)}
+        ${renderProcessModal(processProject)}
       </div>
     `;
+
+    syncScrollLock();
     observeStoryBeats();
   }
 
@@ -81,7 +95,34 @@ export function initCore(root) {
 
     if (action === 'toggle-mobile-menu') {
       state.mobileMenuOpen = !state.mobileMenuOpen;
+      state.activeProcessProjectId = null;
       render();
+      return;
+    }
+
+    if (action === 'close-mobile-menu') {
+      if (state.mobileMenuOpen) {
+        state.mobileMenuOpen = false;
+        render();
+      }
+      return;
+    }
+
+    if (action === 'open-process') {
+      const projectId = trigger.dataset.projectId;
+      if (projects.some((item) => item.id === projectId)) {
+        state.activeProcessProjectId = projectId;
+        state.mobileMenuOpen = false;
+        render();
+      }
+      return;
+    }
+
+    if (action === 'close-process') {
+      if (state.activeProcessProjectId) {
+        state.activeProcessProjectId = null;
+        render();
+      }
       return;
     }
 
@@ -109,7 +150,15 @@ export function initCore(root) {
   }
 
   function handleKeydown(event) {
-    if (event.key === 'Escape' && state.mobileMenuOpen) {
+    if (event.key !== 'Escape') return;
+
+    if (state.activeProcessProjectId) {
+      state.activeProcessProjectId = null;
+      render();
+      return;
+    }
+
+    if (state.mobileMenuOpen) {
       state.mobileMenuOpen = false;
       render();
     }

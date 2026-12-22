@@ -1,4 +1,47 @@
+import { SITE_PROFILE } from './site.js';
+import { escapeHtml } from './utils.js';
+
+const MOBILE_NAV_ITEMS = [
+  { num: '01', label: 'Arbejde', target: 'damsgaard-galloway' },
+  { num: '02', label: 'Tilgang', target: 'tilgang' },
+  { num: '03', label: 'Om mig', target: 'om-mig' },
+  { num: '04', label: 'Kontakt', target: 'kontakt' },
+];
+
 export function renderHeader(state) {
+  const mobileMenuLinks = MOBILE_NAV_ITEMS.map(
+    (item) => `
+      <li>
+        <a
+          href="#${item.target}"
+          data-action="scroll-to"
+          data-target="${item.target}"
+          class="group flex items-baseline gap-4 border-b border-[var(--border-subtle)] py-5 transition-colors hover:border-[var(--accent)]"
+        >
+          <span class="text-xs font-bold tracking-[0.12em] text-[var(--accent-soft)]">${item.num}</span>
+          <span class="display-agency text-3xl text-[var(--ink-primary)] transition-colors group-hover:text-[var(--accent)] sm:text-4xl">
+            ${escapeHtml(item.label)}
+          </span>
+        </a>
+      </li>
+    `
+  ).join('');
+
+  const mobileSocialLinks = SITE_PROFILE.socials
+    .map(
+      (social) => `
+      <a
+        href="${escapeHtml(social.url)}"
+        target="_blank"
+        rel="noreferrer"
+        class="text-sm font-semibold text-[var(--ink-secondary)] transition-colors hover:text-[var(--accent-soft)]"
+      >
+        ${escapeHtml(social.label)} &nearr;
+      </a>
+    `
+    )
+    .join('');
+
   return `
     <header class="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[#141518]">
       <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
@@ -6,9 +49,9 @@ export function renderHeader(state) {
           href="#top"
           data-action="scroll-to"
           data-target="top"
-          class="text-sm font-extrabold tracking-[-0.04em] uppercase text-[var(--ink-primary)] transition-colors hover:text-[var(--accent-soft)]"
+          class="text-sm font-extrabold tracking-[-0.03em] uppercase text-[var(--ink-primary)] transition-colors hover:text-[var(--accent-soft)]"
         >
-          Filip Damsgaard
+          ${escapeHtml(SITE_PROFILE.shortName)}
         </a>
 
         <!-- Desktop-navigation -->
@@ -30,10 +73,18 @@ export function renderHeader(state) {
             Tilgang
           </a>
           <a
+            href="#om-mig"
+            data-action="scroll-to"
+            data-target="om-mig"
+            class="text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink-primary)]"
+          >
+            Om mig
+          </a>
+          <a
             href="#kontakt"
             data-action="scroll-to"
             data-target="kontakt"
-            class="btn-secondary px-4 py-2 text-xs uppercase tracking-[0.06em]"
+            class="btn-secondary px-4 py-2 text-xs"
           >
             Kontakt
           </a>
@@ -44,51 +95,61 @@ export function renderHeader(state) {
           type="button"
           data-action="toggle-mobile-menu"
           aria-expanded="${state.mobileMenuOpen}"
-          aria-controls="mobile-nav"
-          class="border border-[var(--border-strong)] px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.06em] text-[var(--ink-primary)] md:hidden"
+          aria-controls="mobile-overlay"
+          class="border border-[var(--border-strong)] px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.08em] text-[var(--ink-primary)] md:hidden"
         >
-          ${state.mobileMenuOpen ? 'Luk' : 'Menu'}
+          Menu
         </button>
       </div>
-
-      ${
-        state.mobileMenuOpen
-          ? `
-        <nav
-          id="mobile-nav"
-          aria-label="Mobilnavigation"
-          class="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-5 md:hidden"
-        >
-          <div class="flex flex-col gap-4">
-            <a
-              href="#damsgaard-galloway"
-              data-action="scroll-to"
-              data-target="damsgaard-galloway"
-              class="text-lg font-extrabold tracking-[-0.03em] uppercase text-[var(--ink-primary)]"
-            >
-              Arbejde
-            </a>
-            <a
-              href="#tilgang"
-              data-action="scroll-to"
-              data-target="tilgang"
-              class="text-lg font-extrabold tracking-[-0.03em] uppercase text-[var(--ink-primary)]"
-            >
-              Tilgang
-            </a>
-            <a
-              href="#kontakt"
-              data-action="scroll-to"
-              data-target="kontakt"
-              class="text-lg font-extrabold tracking-[-0.03em] uppercase text-[var(--accent-soft)]"
-            >
-              Kontakt
-            </a>
-          </div>
-        </nav>
-      `
-          : ''
-      }
     </header>
+
+    ${
+      state.mobileMenuOpen
+        ? `
+      <div
+        id="mobile-overlay"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobilnavigation"
+        class="fixed inset-0 z-50 flex flex-col justify-between bg-[var(--bg-overlay)] px-5 py-4 md:hidden"
+      >
+        <!-- Topbjælke i overlay -->
+        <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-4">
+          <span class="text-sm font-extrabold tracking-[-0.03em] uppercase text-[var(--ink-primary)]">
+            ${escapeHtml(SITE_PROFILE.shortName)}
+          </span>
+          <button
+            type="button"
+            data-action="close-mobile-menu"
+            class="border border-[var(--border-strong)] px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.08em] text-[var(--ink-primary)] transition-colors hover:border-[var(--accent)]"
+          >
+            Luk
+          </button>
+        </div>
+
+        <!-- Nummererede all-caps menupunkter -->
+        <nav aria-label="Fuldskærmsnavigation" class="my-auto py-6">
+          <ul class="border-t border-[var(--border-subtle)]">
+            ${mobileMenuLinks}
+          </ul>
+        </nav>
+
+        <!-- Bund med sociale medier og kontakt -->
+        <div class="border-t border-[var(--border-subtle)] pt-5 pb-2">
+          <div class="text-xs font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+            Find mig her
+          </div>
+          <div class="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+            ${mobileSocialLinks}
+          </div>
+          <div class="mt-4 flex items-center justify-between text-xs text-[var(--ink-muted)]">
+            <span>${escapeHtml(SITE_PROFILE.name)}</span>
+            <span>${escapeHtml(SITE_PROFILE.base)}</span>
+          </div>
+        </div>
+      </div>
+    `
+        : ''
+    }
   `;
 }

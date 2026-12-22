@@ -17,8 +17,23 @@
     "afterImage": "",
     "stack": ["JavaScript", "Tailwind CSS", "Firebase", "Cloudinary"],
     "links": {
-      "live": "",
+      "live": "https://damsgaard-galloway.dk",
+      "liveLabel": "Besøg side",
       "repo": ""
+    },
+    "process": {
+      "intro": "Målet var at erstatte en ældre, besværlig hjemmeside med en let og troværdig løsning, som gårdejeren selv kan opdatere uden teknisk erfaring.",
+      "challenges": [
+        "Den tidligere side var tung at vedligeholde, og nye avlsdyr samt billeder endte ofte med ikke at blive lagt op.",
+        "Store fotos direkte fra telefonen gjorde indlæsningen langsom, særligt på mobilforbindelser.",
+        "Administrationsfladen skulle være helt på dansk og uden unødvendige menupunkter."
+      ],
+      "decisions": [
+        "Byggede forsiden som let, hurtig frontend uden tunge temaer eller CMS-plugins.",
+        "Valgte Firebase Auth og Firestore til sikker login og øjeblikkelige tekst- og dataopdateringer.",
+        "Koblede Cloudinary på billed-upload, så store kamerabilleder automatisk skaleres og komprimeres."
+      ],
+      "outcome": "Ejeren kan nu opdatere dyr, billeder og nyheder direkte fra mobilen på under et minut, og hjemmesiden indlæser markant hurtigere med et roligt og skarpt udtryk."
     },
     "beats": [
       {
@@ -78,15 +93,30 @@
     "challenge": "Mindre lokale butikker har ofte brug for en enkel hjemmeside, hvor ugens varer og åbningstider altid passer, uden at betale for tunge webshop-abonnementer.",
     "solution": "Demoen viser en hurtig frontend koblet med et overskueligt lokalt admin-panel. Det gør det nemt at vise kommende kunder, hvordan en skræddersyet løsning føles i praksis.",
     "image": "",
-    "stack": ["JavaScript", "Tailwind CSS", "LocalStorage", "Admin-panel"],
+    "stack": ["HTML", "CSS", "JavaScript", "LocalStorage", "Admin-panel"],
     "highlights": [
       "Tydelig visning af sæsonvarer, udsolgt-status og åbningstider",
       "Indbygget lokalt admin-panel til hurtig redigering i browseren",
       "Let og hurtig opbygning uden tunge frameworks"
     ],
     "links": {
-      "live": "",
+      "live": "https://filip1809.github.io/skovbryn-gaardbutik",
+      "liveLabel": "Prøv live-demo",
       "repo": ""
+    },
+    "process": {
+      "intro": "Projektet blev bygget som en konkret, fungerende demo, så lokale virksomheder kan prøve en skræddersyet løsning i hænderne frem for kun at se skitser.",
+      "challenges": [
+        "Demoen skulle kunne afprøves frit af alle besøgende uden login-mur eller risiko for at ødelægge en fælles database.",
+        "Admin-panelet skulle være så enkelt, at man straks forstår, hvordan man retter en pris eller markerer en vare som udsolgt.",
+        "Siden skulle bygges helt i ren HTML, CSS og JavaScript for at holde strukturen gennemskuelig og lynhurtig."
+      ],
+      "decisions": [
+        "Brugte LocalStorage til at gemme ændringer lokalt i brugerens browser, med nem nulstilling til standardvarer.",
+        "Adskilte data og visning i ren JavaScript, så løsningen senere kan kobles på en rigtig backend uden omskrivning.",
+        "Fokuserede på høj læsbarhed, tydelige åbningstider og jordnær dansk formidling."
+      ],
+      "outcome": "En driftssikker portefølje-demo, der gør kundesamtaler langt mere konkrete og viser værdien af enkel, håndbygget frontend."
     }
   }
 ]
