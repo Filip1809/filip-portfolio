@@ -12,12 +12,12 @@
     "role": "Design, frontend og skræddersyet dansk CMS",
     "headline": "Fra tung og forældet til hurtig side med eget dansk CMS.",
     "summary": "Komplet redesign af hjemmesiden til et dansk kvægavlsbrug, koblet sammen med et specialbygget dansk administrationspanel i Firebase og billedhåndtering via Cloudinary.",
-    "image": "",
-    "beforeImage": "",
-    "afterImage": "",
+    "image": "media/damsgaard-hero.webp",
+    "beforeImage": "media/damsgaard-before.webp",
+    "afterImage": "media/damsgaard-hero.webp",
     "stack": ["HTML", "CSS", "JavaScript", "Firebase", "Cloudinary"],
     "links": {
-      "live": "https://damsgaard-galloway.dk",
+      "live": "https://filip1809.github.io/damsgaard-galloway/",
       "liveLabel": "Besøg side",
       "repo": ""
     },
@@ -43,6 +43,12 @@
         "stageLabel": "Før redesign",
         "stageHeadline": "Besværlig hverdag og utidssvarende udtryk",
         "text": "Den gamle side gjorde det tungt at vedligeholde oplysninger om avlsdyr, nyheder og fotos. Hver lille ændring krævede unødigt bøvl, og layoutet hang dårligt sammen på mobilen.",
+        "media": {
+          "type": "image",
+          "src": "media/damsgaard-before.webp",
+          "alt": "Den tidligere Damsgaard Galloway hjemmeside før redesign",
+          "caption": "Før redesign · Den tidligere hjemmeside"
+        },
         "points": [
           "Langsom og rodet arbejdsgang ved nye dyr og billeder",
           "Uens opsætning på telefon og skærm",
@@ -56,6 +62,12 @@
         "stageLabel": "Efter redesign",
         "stageHeadline": "Rolig opbygning med skarpt fokus på gården og dyrene",
         "text": "Jeg tegnede og kodede en ny, let hjemmeside fra bunden. Udtrykket er roligt og troværdigt, billederne får plads, og besøgende finder nemt både avlsdyr, historie og kontakt.",
+        "media": {
+          "type": "image",
+          "src": "media/damsgaard-hero.webp",
+          "alt": "Den nye Damsgaard Galloway forside efter redesign",
+          "caption": "Efter redesign · Ny forside bygget fra bunden"
+        },
         "points": [
           "Tydeligt visuelt hierarki på både mobil og desktop",
           "Hurtig indlæsning uden tunge temaer eller plugins",
@@ -69,6 +81,13 @@
         "stageLabel": "Firebase + Cloudinary",
         "stageHeadline": "Ejeren opdaterer alt selv på få sekunder",
         "text": "Bag forsiden ligger et specialbygget dansk CMS bygget på Firebase Auth, Firestore og Cloudinary. Ejeren logger ind, retter tekster eller uploader billeder direkte fra telefon eller PC, og siden opdaterer med det samme.",
+        "media": {
+          "type": "video",
+          "src": "media/damsgaard-cms.mp4",
+          "poster": "media/damsgaard-cms.webp",
+          "alt": "Skærmoptagelse af det skræddersyede danske CMS til Damsgaard Galloway",
+          "caption": "Firebase + Cloudinary · Skræddersyet dansk CMS i brug"
+        },
         "points": [
           "Sikker login og realtidsdatabase i Firebase",
           "Automatisk billedoptimering gennem Cloudinary",
@@ -92,15 +111,34 @@
     "summary": "Realistisk portefølje-demo af en dansk gårdbutik med stalddørssalg og et indbygget lokalt admin-panel, så priser, lagerstatus og dagens udvalg kan ændres på få sekunder direkte i browseren.",
     "challenge": "Mindre lokale butikker har ofte brug for en enkel hjemmeside, hvor ugens varer og åbningstider altid passer, uden at betale for tunge webshop-abonnementer.",
     "solution": "Demoen viser en hurtig frontend koblet med et overskueligt lokalt admin-panel. Det gør det nemt at vise kommende kunder, hvordan en skræddersyet løsning føles i praksis.",
-    "image": "",
+    "image": "media/skovbryn-hero.webp",
     "stack": ["HTML", "CSS", "JavaScript", "LocalStorage", "Admin-panel"],
+    "views": [
+      {
+        "step": "01",
+        "label": "Gårdbutik",
+        "type": "image",
+        "src": "media/skovbryn-hero.webp",
+        "alt": "Forsiden på Skovbryn Gårdbutik portefølje-demoen",
+        "caption": "Forside · Sæsonvarer, krogmodnet oksekød og stalddørssalg"
+      },
+      {
+        "step": "02",
+        "label": "Admin-panel",
+        "type": "video",
+        "src": "media/skovbryn-admin.mp4",
+        "poster": "media/skovbryn-hero.webp",
+        "alt": "Skærmoptagelse af det lokale ejer-panel på Skovbryn Gårdbutik",
+        "caption": "Lokalt ejer-panel · Ret varer, status og indbakke i browseren"
+      }
+    ],
     "highlights": [
       "Tydelig visning af sæsonvarer, udsolgt-status og åbningstider",
       "Indbygget lokalt admin-panel til hurtig redigering i browseren",
       "Let og hurtig opbygning uden tunge frameworks"
     ],
     "links": {
-      "live": "https://filip1809.github.io/skovbryn-gaardbutik",
+      "live": "https://filip1809.github.io/skovbryn-gaardbutik/",
       "liveLabel": "Prøv live-demo",
       "repo": ""
     },

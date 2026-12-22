@@ -1,6 +1,10 @@
 import projectsData from '../data/projects.json';
 import { renderHeader } from './header.js';
-import { renderChapters, renderFeaturedStageContent } from './chapters.js';
+import {
+  renderChapters,
+  renderFeaturedStageContent,
+  renderSecondaryStageContent,
+} from './chapters.js';
 import { renderProcessModal } from './modal.js';
 
 export function initCore(root) {
@@ -10,6 +14,7 @@ export function initCore(root) {
   const state = {
     mobileMenuOpen: false,
     activeBeatIndex: 0,
+    secondaryViewByProject: {},
     activeProcessProjectId: null,
   };
 
@@ -67,6 +72,20 @@ export function initCore(root) {
     const stage = root.querySelector('#featured-stage');
     if (stage) {
       stage.innerHTML = renderFeaturedStageContent(featuredProject, state.activeBeatIndex);
+    }
+  }
+
+  function syncSecondaryViewUI(projectId, nextIndex) {
+    const project = projects.find((item) => item.id === projectId);
+    if (!project || !Array.isArray(project.views)) return;
+    if (nextIndex < 0 || nextIndex >= project.views.length) return;
+    if ((state.secondaryViewByProject[projectId] || 0) === nextIndex) return;
+
+    state.secondaryViewByProject[projectId] = nextIndex;
+
+    const stage = root.querySelector(`#secondary-stage-${projectId}`);
+    if (stage) {
+      stage.innerHTML = renderSecondaryStageContent(project, nextIndex);
     }
   }
 
@@ -142,6 +161,15 @@ export function initCore(root) {
       const nextIndex = Number(trigger.dataset.beatIndex);
       if (!Number.isNaN(nextIndex)) {
         syncActiveBeatUI(nextIndex);
+      }
+      return;
+    }
+
+    if (action === 'select-secondary-view') {
+      const projectId = trigger.dataset.projectId;
+      const nextIndex = Number(trigger.dataset.viewIndex);
+      if (projectId && !Number.isNaN(nextIndex)) {
+        syncSecondaryViewUI(projectId, nextIndex);
       }
     }
   }

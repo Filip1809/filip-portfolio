@@ -1,6 +1,37 @@
 import { SITE_PROFILE } from './site.js';
 import { escapeHtml } from './utils.js';
 
+function renderMediaContent(media) {
+  if (!media || !media.src) return '';
+
+  if (media.type === 'video') {
+    const posterAttr = media.poster ? `poster="${escapeHtml(media.poster)}"` : '';
+    return `
+      <video
+        src="${escapeHtml(media.src)}"
+        ${posterAttr}
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        aria-label="${escapeHtml(media.alt || '')}"
+        class="h-full w-full object-cover"
+      ></video>
+    `;
+  }
+
+  return `
+    <img
+      src="${escapeHtml(media.src)}"
+      alt="${escapeHtml(media.alt || '')}"
+      loading="lazy"
+      decoding="async"
+      class="h-full w-full object-cover"
+    />
+  `;
+}
+
 function renderOpeningChapter(projects) {
   const indexLinks = projects
     .map(
@@ -143,17 +174,7 @@ function renderCraftChapter() {
 export function renderFeaturedStageContent(project, activeBeatIndex) {
   const beats = Array.isArray(project.beats) ? project.beats : [];
   const activeBeat = beats[activeBeatIndex] || beats[0];
-
-  const pointsMarkup = (activeBeat?.points || [])
-    .map(
-      (point) => `
-      <li class="flex items-start gap-2.5 text-xs leading-relaxed text-[var(--ink-secondary)] sm:text-sm">
-        <span class="mt-2 h-1.5 w-1.5 shrink-0 bg-[var(--accent)]" aria-hidden="true"></span>
-        <span>${escapeHtml(point)}</span>
-      </li>
-    `
-    )
-    .join('');
+  const media = activeBeat?.media || (project.image ? { type: 'image', src: project.image, alt: project.title } : null);
 
   const stepTabs = beats
     .map(
@@ -177,54 +198,72 @@ export function renderFeaturedStageContent(project, activeBeatIndex) {
 
   return `
     <div>
-      <!-- Fast 16:10 billedcontainer klar til rigtige screenshots i Fase 3 -->
+      <!-- Fast 16:10 mediecontainer med rigtigt før/efter-billede eller CMS-loop -->
       <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-base)]">
-        ${
-          project.image
-            ? `
-            <img
-              src="${escapeHtml(project.image)}"
-              alt="${escapeHtml(project.title)}"
-              class="h-full w-full object-cover"
-            />
-          `
-            : `
-            <div class="flex h-full flex-col justify-between bg-gradient-to-br from-[#212736] via-[#191c24] to-[#141518] p-6 sm:p-8">
-              <div class="flex items-center justify-between gap-3">
-                <span class="text-xs font-bold uppercase tracking-[0.12em] text-[var(--accent-soft)]">
-                  ${escapeHtml(activeBeat?.stageLabel || project.label)}
-                </span>
-                <span class="text-xs text-[var(--ink-muted)]">
-                  ${escapeHtml(project.domain)}
-                </span>
-              </div>
-
-              <div class="my-auto py-4">
-                <div class="text-xs font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">
-                  Trin ${escapeHtml(activeBeat?.step || '01')} af ${String(beats.length).padStart(2, '0')}
-                </div>
-                <h3 class="heading-agency mt-2 max-w-lg text-xl text-[var(--ink-primary)] sm:text-3xl">
-                  ${escapeHtml(activeBeat?.stageHeadline || project.title)}
-                </h3>
-                <ul class="mt-4 space-y-2">
-                  ${pointsMarkup}
-                </ul>
-              </div>
-
-              <div class="text-xs text-[var(--ink-muted)]">
-                Klar til rigtige billeder og Før/Efter-modul i Fase 3
-              </div>
-            </div>
-          `
-        }
+        ${renderMediaContent(media)}
       </div>
 
-      <!-- Trin-vælger under billedrammen -->
-      <div class="flex flex-wrap items-center justify-between gap-3 p-4 sm:px-6 sm:py-4">
-        <div class="flex flex-wrap gap-2">
-          ${stepTabs}
+      <!-- Trin-vælger og rolig billedtekst -->
+      <div class="space-y-3 p-4 sm:px-6 sm:py-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2">
+            ${stepTabs}
+          </div>
+          <span class="text-xs text-[var(--ink-muted)]">${escapeHtml(project.status)}</span>
         </div>
-        <span class="text-xs text-[var(--ink-muted)]">${escapeHtml(project.status)}</span>
+        ${
+          media?.caption
+            ? `<p class="text-xs text-[var(--ink-muted)]">${escapeHtml(media.caption)}</p>`
+            : ''
+        }
+      </div>
+    </div>
+  `;
+}
+
+export function renderSecondaryStageContent(project, activeViewIndex) {
+  const views = Array.isArray(project.views) ? project.views : [];
+  const activeView = views[activeViewIndex] || views[0];
+  const media = activeView || (project.image ? { type: 'image', src: project.image, alt: project.title } : null);
+
+  const viewTabs = views
+    .map(
+      (view, index) => `
+      <button
+        type="button"
+        data-action="select-secondary-view"
+        data-project-id="${escapeHtml(project.id)}"
+        data-view-index="${index}"
+        aria-pressed="${index === activeViewIndex}"
+        class="px-3 py-1.5 text-xs font-bold uppercase tracking-[0.06em] transition-colors ${
+          index === activeViewIndex
+            ? 'bg-[var(--accent)] text-white'
+            : 'border border-[var(--border-subtle)] text-[var(--ink-muted)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
+        }"
+      >
+        ${escapeHtml(view.step)} ${escapeHtml(view.label)}
+      </button>
+    `
+    )
+    .join('');
+
+  return `
+    <div>
+      <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-base)]">
+        ${renderMediaContent(media)}
+      </div>
+
+      <div class="space-y-3 p-4 sm:px-6 sm:py-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2">
+            ${viewTabs}
+          </div>
+          <span class="text-xs text-[var(--ink-muted)]">${escapeHtml(project.status)}</span>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ink-muted)]">
+          <span>${escapeHtml(media?.caption || '')}</span>
+          <span>${escapeHtml(project.stack.join(' · '))}</span>
+        </div>
       </div>
     </div>
   `;
@@ -364,7 +403,7 @@ function renderFeaturedProjectChapter(project, activeBeatIndex) {
   `;
 }
 
-function renderSecondaryProjectChapter(project) {
+function renderSecondaryProjectChapter(project, activeViewIndex) {
   if (!project) return '';
 
   const highlightsMarkup = (project.highlights || [])
@@ -387,46 +426,14 @@ function renderSecondaryProjectChapter(project) {
     >
       <div class="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
         <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
-          <!-- Venstre: Fast 16:10 visningsramme -->
+          <!-- Venstre: Fast 16:10 visningsramme med skifteknap -->
           <div class="order-2 lg:order-1 lg:col-span-7">
             <div
+              id="secondary-stage-${escapeHtml(project.id)}"
               data-module-slot="skovbryn-preview"
               class="stage-frame overflow-hidden"
             >
-              <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-base)]">
-                ${
-                  project.image
-                    ? `<img src="${escapeHtml(project.image)}" alt="${escapeHtml(project.title)}" class="h-full w-full object-cover" />`
-                    : `
-                    <div class="flex h-full flex-col justify-between bg-gradient-to-br from-[#23262f] via-[#1a1c22] to-[#141518] p-6 sm:p-8">
-                      <div class="flex items-center justify-between gap-3">
-                        <span class="text-xs font-bold uppercase tracking-[0.12em] text-[var(--accent-soft)]">
-                          ${escapeHtml(project.category)}
-                        </span>
-                        <span class="text-xs text-[var(--ink-muted)]">${escapeHtml(project.domain)}</span>
-                      </div>
-
-                      <div class="my-auto py-4">
-                        <h3 class="display-agency text-2xl text-[var(--ink-primary)] sm:text-4xl">
-                          ${escapeHtml(project.title)}
-                        </h3>
-                        <p class="mt-3 max-w-md text-sm leading-relaxed text-[var(--ink-secondary)]">
-                          ${escapeHtml(project.solution)}
-                        </p>
-                      </div>
-
-                      <div class="text-xs text-[var(--ink-muted)]">
-                        Klar til rigtigt screenshot i Fase 3
-                      </div>
-                    </div>
-                  `
-                }
-              </div>
-
-              <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 text-xs text-[var(--ink-muted)] sm:px-6">
-                <span>${escapeHtml(project.stack.join(' · '))}</span>
-                <span>${escapeHtml(project.status)}</span>
-              </div>
+              ${renderSecondaryStageContent(project, activeViewIndex)}
             </div>
           </div>
 
@@ -497,27 +504,19 @@ function renderAboutChapter() {
     >
       <div class="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
         <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
-          <!-- Venstre: Fast 4:5 portrætramme klar til billede i Fase 3 -->
+          <!-- Venstre: Fast 4:5 portræt -->
           <div class="lg:col-span-5">
             <div
               data-module-slot="about-portrait"
               class="stage-frame relative aspect-[4/5] w-full max-w-md overflow-hidden"
             >
-              <div class="flex h-full flex-col justify-between bg-gradient-to-b from-[#20232b] via-[#191b20] to-[#141518] p-6 sm:p-8">
-                <div class="flex items-center justify-between text-xs text-[var(--ink-muted)]">
-                  <span class="font-bold uppercase tracking-[0.12em] text-[var(--accent-soft)]">Portræt</span>
-                  <span>4:5</span>
-                </div>
-
-                <div>
-                  <div class="text-base font-bold text-[var(--ink-primary)]">
-                    ${escapeHtml(SITE_PROFILE.name)}
-                  </div>
-                  <p class="mt-1 text-xs text-[var(--ink-muted)]">
-                    Billedramme klar til rigtigt portræt i Fase 3
-                  </p>
-                </div>
-              </div>
+              <img
+                src="${escapeHtml(SITE_PROFILE.portrait)}"
+                alt="Portræt af ${escapeHtml(SITE_PROFILE.name)}"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover object-top"
+              />
             </div>
           </div>
 
@@ -651,7 +650,11 @@ export function renderChapters(state, projects) {
       ${renderOpeningChapter(projects)}
       ${renderCraftChapter()}
       ${renderFeaturedProjectChapter(featuredProject, state.activeBeatIndex)}
-      ${secondaryProjects.map((project) => renderSecondaryProjectChapter(project)).join('')}
+      ${secondaryProjects
+        .map((project) =>
+          renderSecondaryProjectChapter(project, state.secondaryViewByProject[project.id] || 0)
+        )
+        .join('')}
       ${renderAboutChapter()}
       ${renderContactChapter()}
     </main>

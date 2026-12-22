@@ -2,6 +2,7 @@ export const SITE_PROFILE = {
   name: 'Filip Damsgaard Johannesen',
   shortName: 'Filip Damsgaard',
   base: 'Danmark',
+  portrait: 'media/filip-portraet.webp',
   emailPlaceholder: 'Tilføjes ved lancering',
   socials: [
     {
