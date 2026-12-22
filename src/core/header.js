@@ -3,9 +3,10 @@ import { escapeHtml } from './utils.js';
 
 const MOBILE_NAV_ITEMS = [
   { num: '01', label: 'Arbejde', target: 'damsgaard-galloway' },
-  { num: '02', label: 'Tilgang', target: 'tilgang' },
-  { num: '03', label: 'Om mig', target: 'om-mig' },
-  { num: '04', label: 'Kontakt', target: 'kontakt' },
+  { num: '02', label: 'Ydelser', target: 'ydelser' },
+  { num: '03', label: 'Arbejdsgang', target: 'tilgang' },
+  { num: '04', label: 'Om mig', target: 'om-mig' },
+  { num: '05', label: 'Kontakt', target: 'kontakt' },
 ];
 
 export function renderHeader(state) {
@@ -16,10 +17,10 @@ export function renderHeader(state) {
           href="#${item.target}"
           data-action="scroll-to"
           data-target="${item.target}"
-          class="group flex items-baseline gap-4 border-b border-[var(--border-subtle)] py-5 transition-colors hover:border-[var(--accent)]"
+          class="group flex items-baseline gap-4 border-b border-[var(--border-subtle)] py-4 transition-colors hover:border-[var(--accent)]"
         >
           <span class="text-xs font-bold tracking-[0.12em] text-[var(--accent-soft)]">${item.num}</span>
-          <span class="display-agency text-3xl text-[var(--ink-primary)] transition-colors group-hover:text-[var(--accent)] sm:text-4xl">
+          <span class="display-agency text-2xl text-[var(--ink-primary)] transition-colors group-hover:text-[var(--accent)] sm:text-3xl">
             ${escapeHtml(item.label)}
           </span>
         </a>
@@ -55,7 +56,7 @@ export function renderHeader(state) {
         </a>
 
         <!-- Desktop-navigation -->
-        <nav aria-label="Hovednavigation" class="hidden items-center gap-8 md:flex">
+        <nav aria-label="Hovednavigation" class="hidden items-center gap-7 md:flex">
           <a
             href="#damsgaard-galloway"
             data-action="scroll-to"
@@ -65,12 +66,20 @@ export function renderHeader(state) {
             Arbejde
           </a>
           <a
+            href="#ydelser"
+            data-action="scroll-to"
+            data-target="ydelser"
+            class="text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink-primary)]"
+          >
+            Ydelser
+          </a>
+          <a
             href="#tilgang"
             data-action="scroll-to"
             data-target="tilgang"
             class="text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink-primary)]"
           >
-            Tilgang
+            Arbejdsgang
           </a>
           <a
             href="#om-mig"
@@ -111,7 +120,7 @@ export function renderHeader(state) {
         role="dialog"
         aria-modal="true"
         aria-label="Mobilnavigation"
-        class="fixed inset-0 z-50 flex flex-col justify-between bg-[var(--bg-overlay)] px-5 py-4 md:hidden"
+        class="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-[var(--bg-overlay)] px-5 py-4 md:hidden"
       >
         <!-- Topbjælke i overlay -->
         <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-4">
@@ -128,7 +137,7 @@ export function renderHeader(state) {
         </div>
 
         <!-- Nummererede all-caps menupunkter -->
-        <nav aria-label="Fuldskærmsnavigation" class="my-auto py-6">
+        <nav aria-label="Fuldskærmsnavigation" class="my-auto py-5">
           <ul class="border-t border-[var(--border-subtle)]">
             ${mobileMenuLinks}
           </ul>

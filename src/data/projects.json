@@ -10,30 +10,44 @@
     "title": "Damsgaard Galloway",
     "domain": "damsgaard-galloway.dk",
     "role": "Design, frontend og skræddersyet dansk CMS",
-    "headline": "Fra tung og forældet til hurtig side med eget dansk CMS.",
-    "summary": "Komplet redesign af hjemmesiden til et dansk kvægavlsbrug, koblet sammen med et specialbygget dansk administrationspanel i Firebase og billedhåndtering via Cloudinary.",
+    "headline": "Fra klodset og forældet gårdside til hurtig hjemmeside, som ejeren selv opdaterer fra mobilen på under et minut.",
+    "summary": "Komplet redesign af en vestjysk avlsgårds hjemmeside, koblet direkte på et specialbygget dansk redigeringspanel i Firebase og Cloudinary.",
     "image": "media/damsgaard-hero.webp",
     "beforeImage": "media/damsgaard-before.webp",
     "afterImage": "media/damsgaard-hero.webp",
     "stack": ["HTML", "CSS", "JavaScript", "Firebase", "Cloudinary"],
+    "impact": [
+      {
+        "value": "Under 1 minut",
+        "label": "At oprette et nyt salgsdyr og uploade fotos direkte fra mobilen"
+      },
+      {
+        "value": "23 dyr & 44 skuer",
+        "label": "Struktureret i egen Firestore-database inkl. PDF-stamtavler"
+      },
+      {
+        "value": "0 kr. i tema-gebyr",
+        "label": "Bygget i ren kode uden WordPress-plugins eller dyre abonnementer"
+      }
+    ],
     "links": {
       "live": "https://filip1809.github.io/damsgaard-galloway/",
       "liveLabel": "Besøg side",
       "repo": ""
     },
     "process": {
-      "intro": "Målet var at erstatte en ældre, besværlig hjemmeside med en let og troværdig løsning, som gårdejeren selv kan opdatere uden teknisk erfaring.",
+      "intro": "Gården havde brug for en troværdig side, hvor nye kalve, stamtavler og dyrskueresultater faktisk bliver lagt op i en travl hverdag uden teknisk bøvl.",
       "challenges": [
-        "Den tidligere side var tung at vedligeholde, og nye avlsdyr samt billeder endte ofte med ikke at blive lagt op.",
-        "Store fotos direkte fra telefonen gjorde indlæsningen langsom, særligt på mobilforbindelser.",
-        "Administrationsfladen skulle være helt på dansk og uden unødvendige menupunkter."
+        "Den gamle hjemmeside var rodet at navigere i, havde store grå tomrum og krævede unødigt bøvl hver gang et nyt dyr eller et foto skulle opdateres.",
+        "Store billeder direkte fra telefonen gjorde indlæsningen tung, især for besøgende på mobilforbindelser ude på landet.",
+        "Ejeren skulle kunne styre salgsstatus, nyheder, kalender og dyrskuer på rent dansk uden at skulle lære et overfyldt CMS."
       ],
       "decisions": [
-        "Byggede forsiden som let, hurtig frontend uden tunge temaer eller CMS-plugins.",
-        "Valgte Firebase Auth og Firestore til sikker login og øjeblikkelige tekst- og dataopdateringer.",
-        "Koblede Cloudinary på billed-upload, så store kamerabilleder automatisk skaleres og komprimeres."
+        "Kodede hele forsiden i ren HTML, CSS og JavaScript, så indlæsningen er lynhurtig og layoutet sidder skarpt på både telefon og desktop.",
+        "Byggede et dedikeret `/admin`-panel med Firebase Auth og Firestore med faste skemaer til dyr, nyheder, kalender og dyrskuer.",
+        "Koblede Cloudinary på billed-upload og tilføjede PDF-stamtavler samt forudfyldt forespørgselsformular direkte fra hvert salgsdyr."
       ],
-      "outcome": "Ejeren kan nu opdatere dyr, billeder og nyheder direkte fra mobilen på under et minut, og hjemmesiden indlæser markant hurtigere med et roligt og skarpt udtryk."
+      "outcome": "Ejeren opdaterer nu selv hele besætningen på sekunder fra telefonen, og besøgende kan klikke ind på et salgsdyr, se stamtavlen og sende en forudfyldt forespørgsel med to klik."
     },
     "beats": [
       {
@@ -41,58 +55,42 @@
         "step": "01",
         "title": "Udgangspunktet",
         "stageLabel": "Før redesign",
-        "stageHeadline": "Besværlig hverdag og utidssvarende udtryk",
-        "text": "Den gamle side gjorde det tungt at vedligeholde oplysninger om avlsdyr, nyheder og fotos. Hver lille ændring krævede unødigt bøvl, og layoutet hang dårligt sammen på mobilen.",
+        "text": "Den gamle side havde et forældet udtryk, et stort pixibog-banner i toppen og brede grå tomrum. Det var besværligt at holde besætningen opdateret, så mange ændringer endte med at blive udskudt.",
         "media": {
-          "type": "image",
-          "src": "media/damsgaard-before.webp",
-          "alt": "Den tidligere Damsgaard Galloway hjemmeside før redesign",
-          "caption": "Før redesign · Den tidligere hjemmeside"
-        },
-        "points": [
-          "Langsom og rodet arbejdsgang ved nye dyr og billeder",
-          "Uens opsætning på telefon og skærm",
-          "Svært for besøgende hurtigt at finde de vigtigste oplysninger"
-        ]
+          "type": "video",
+          "src": "media/damsgaard-before.mp4",
+          "poster": "media/damsgaard-before.webp",
+          "alt": "Speed-up gennemgang af den tidligere Damsgaard Galloway hjemmeside",
+          "caption": "Før redesign · Speed-up gennemgang af den gamle side"
+        }
       },
       {
         "id": "redesign",
         "step": "02",
         "title": "Redesignet",
         "stageLabel": "Efter redesign",
-        "stageHeadline": "Rolig opbygning med skarpt fokus på gården og dyrene",
-        "text": "Jeg tegnede og kodede en ny, let hjemmeside fra bunden. Udtrykket er roligt og troværdigt, billederne får plads, og besøgende finder nemt både avlsdyr, historie og kontakt.",
+        "text": "Den nye side giver ro omkring dyrene og naturen. Besøgende finder straks ledige salgsdyr, kan åbne detaljer og PDF-stamtavle i en hurtig visning og sende en forudfyldt forespørgsel uden at lede efter en mailadresse.",
         "media": {
-          "type": "image",
-          "src": "media/damsgaard-hero.webp",
-          "alt": "Den nye Damsgaard Galloway forside efter redesign",
-          "caption": "Efter redesign · Ny forside bygget fra bunden"
-        },
-        "points": [
-          "Tydeligt visuelt hierarki på både mobil og desktop",
-          "Hurtig indlæsning uden tunge temaer eller plugins",
-          "Klargjort til direkte Før/Efter-sammenligning i Fase 3"
-        ]
+          "type": "video",
+          "src": "media/damsgaard-redesign.mp4",
+          "poster": "media/damsgaard-hero.webp",
+          "alt": "Speed-up gennemgang af den nye Damsgaard Galloway hjemmeside",
+          "caption": "Efter redesign · Speed-up gennemgang af forside, salgsdyr og kontakt"
+        }
       },
       {
         "id": "cms",
         "step": "03",
         "title": "Det danske CMS",
         "stageLabel": "Firebase + Cloudinary",
-        "stageHeadline": "Ejeren opdaterer alt selv på få sekunder",
-        "text": "Bag forsiden ligger et specialbygget dansk CMS bygget på Firebase Auth, Firestore og Cloudinary. Ejeren logger ind, retter tekster eller uploader billeder direkte fra telefon eller PC, og siden opdaterer med det samme.",
+        "text": "Bag forsiden ligger et specialbygget dansk redigeringspanel. Ejeren slår et dyr til eller fra salg med én knap, opdaterer dyrskueresultater og uploader billeder direkte fra telefonen gennem Cloudinary.",
         "media": {
           "type": "video",
           "src": "media/damsgaard-cms.mp4",
           "poster": "media/damsgaard-cms.webp",
           "alt": "Skærmoptagelse af det skræddersyede danske CMS til Damsgaard Galloway",
-          "caption": "Firebase + Cloudinary · Skræddersyet dansk CMS i brug"
-        },
-        "points": [
-          "Sikker login og realtidsdatabase i Firebase",
-          "Automatisk billedoptimering gennem Cloudinary",
-          "Kun de felter gården faktisk bruger, intet overflødigt"
-        ]
+          "caption": "Firebase + Cloudinary · Det danske redigeringspanel i brug"
+        }
       }
     ]
   },
@@ -101,18 +99,32 @@
     "number": "02",
     "featured": false,
     "label": "Portefølje-demo",
-    "category": "Demo og admin-UI",
+    "category": "Demo og ejer-panel",
     "year": "2026",
     "status": "Klar til fremvisning",
     "title": "Skovbryn Gårdbutik",
     "domain": "skovbryn-gaardbutik.demo",
-    "role": "Koncept, design og lokalt admin-panel",
-    "headline": "En lokal gårdbutik med sæsonvarer, åbningstider og direkte vareopdatering.",
-    "summary": "Realistisk portefølje-demo af en dansk gårdbutik med stalddørssalg og et indbygget lokalt admin-panel, så priser, lagerstatus og dagens udvalg kan ændres på få sekunder direkte i browseren.",
-    "challenge": "Mindre lokale butikker har ofte brug for en enkel hjemmeside, hvor ugens varer og åbningstider altid passer, uden at betale for tunge webshop-abonnementer.",
-    "solution": "Demoen viser en hurtig frontend koblet med et overskueligt lokalt admin-panel. Det gør det nemt at vise kommende kunder, hvordan en skræddersyet løsning føles i praksis.",
+    "role": "Koncept, design og lokalt ejer-panel",
+    "headline": "Sådan får en lokal gårdbutik styr på kødkasser, stalddørssalg og reservationer uden en tung webshop.",
+    "summary": "En fungerende demo af en økologisk gårdbutik med slagtedatoer, forudbestilling af kødkasser og et indbygget lokalt ejer-panel, hvor enhver besøgende kan teste at rette priser, melde varer udsolgt og behandle indkomne reservationer.",
+    "challenge": "Mindre lokale butikker betaler ofte for store webshop-løsninger, selvom de bare mangler et sted, hvor kunder kan se næste slagtning, åbningstider og ugens varer på frost.",
+    "solution": "Demoen kombinerer en rolig, salgsfokuseret forside med et skuffe-panel til ejeren, hvor indstillinger, stalddørssalg og kunde-indbakke styres uden ventetid.",
     "image": "media/skovbryn-hero.webp",
     "stack": ["HTML", "CSS", "JavaScript", "LocalStorage", "Admin-panel"],
+    "impact": [
+      {
+        "value": "3 faner i ejer-panel",
+        "label": "Styr slagtedatoer, stalddørssalg og reservationer fra samme sted"
+      },
+      {
+        "value": "1 klik til udsolgt",
+        "label": "Varer opdateres med det samme på forsiden uden genindlæsning"
+      },
+      {
+        "value": "Test uden login",
+        "label": "Alle ændringer gemmes lokalt i browseren, så kunder kan prøve frit"
+      }
+    ],
     "views": [
       {
         "step": "01",
@@ -120,22 +132,22 @@
         "type": "image",
         "src": "media/skovbryn-hero.webp",
         "alt": "Forsiden på Skovbryn Gårdbutik portefølje-demoen",
-        "caption": "Forside · Sæsonvarer, krogmodnet oksekød og stalddørssalg"
+        "caption": "Forside · Slagtedatoer, kødkasser og stalddørssalg"
       },
       {
         "step": "02",
         "label": "Admin-panel",
         "type": "video",
         "src": "media/skovbryn-admin.mp4",
-        "poster": "media/skovbryn-hero.webp",
+        "poster": "media/skovbryn-admin.webp",
         "alt": "Skærmoptagelse af det lokale ejer-panel på Skovbryn Gårdbutik",
-        "caption": "Lokalt ejer-panel · Ret varer, status og indbakke i browseren"
+        "caption": "Lokalt ejer-panel · Indstillinger, stalddørssalg og indbakke i brug"
       }
     ],
     "highlights": [
-      "Tydelig visning af sæsonvarer, udsolgt-status og åbningstider",
-      "Indbygget lokalt admin-panel til hurtig redigering i browseren",
-      "Let og hurtig opbygning uden tunge frameworks"
+      "Overblik over kommende slagtedatoer, ledige kødkasser og forudbestilling",
+      "Indbygget ejer-panel til at rette priser, melde udsolgt og bekræfte reservationer",
+      "Skrevet i ren HTML, CSS og JavaScript, klar til senere kobling på database"
     ],
     "links": {
       "live": "https://filip1809.github.io/skovbryn-gaardbutik/",
@@ -143,18 +155,18 @@
       "repo": ""
     },
     "process": {
-      "intro": "Projektet blev bygget som en konkret, fungerende demo, så lokale virksomheder kan prøve en skræddersyet løsning i hænderne frem for kun at se skitser.",
+      "intro": "Jeg byggede Skovbryn Gårdbutik for at have en levende demo, som lokale erhvervsdrivende selv kan klikke rundt i, i stedet for at kigge på statiske designforslag.",
       "challenges": [
-        "Demoen skulle kunne afprøves frit af alle besøgende uden login-mur eller risiko for at ødelægge en fælles database.",
-        "Admin-panelet skulle være så enkelt, at man straks forstår, hvordan man retter en pris eller markerer en vare som udsolgt.",
-        "Siden skulle bygges helt i ren HTML, CSS og JavaScript for at holde strukturen gennemskuelig og lynhurtig."
+        "Demoen skulle kunne afprøves frit af alle uden login-mur og uden risiko for, at besøgende overskriver hinandens data.",
+        "Ejer-panelet skulle være så selvforklarende, at man på ti sekunder kan oprette en ny vare eller markere en bestilling som bekræftet.",
+        "Hele løsningen skulle holdes i ren HTML, CSS og JavaScript for at vise, hvor hurtigt og enkelt moderne web kan bygges uden tunge lag."
       ],
       "decisions": [
-        "Brugte LocalStorage til at gemme ændringer lokalt i brugerens browser, med nem nulstilling til standardvarer.",
-        "Adskilte data og visning i ren JavaScript, så løsningen senere kan kobles på en rigtig backend uden omskrivning.",
-        "Fokuserede på høj læsbarhed, tydelige åbningstider og jordnær dansk formidling."
+        "Brugte LocalStorage som lokal datamotor, så brugeren straks ser sine egne ændringer slå igennem i butikken.",
+        "Samlende forudbestillingsformular og indbakke i samme flow, så en ny reservation dukker direkte op i ejer-panelet.",
+        "Strukturerede data-laget rent fra visningen, så demoen uden omskrivning kan kobles på Firebase i en rigtig kundeløsning."
       ],
-      "outcome": "En driftssikker portefølje-demo, der gør kundesamtaler langt mere konkrete og viser værdien af enkel, håndbygget frontend."
+      "outcome": "En håndgribelig demo, der gør det let for både kunder og tekniske læsere at se samspillet mellem enkelt design og praktisk funktionalitet."
     }
   }
 ]
