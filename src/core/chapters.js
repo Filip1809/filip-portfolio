@@ -29,7 +29,7 @@ function renderOpeningChapter(projects) {
     <section
       id="top"
       data-scroll-chapter="opening"
-      class="mx-auto flex min-h-[calc(100vh-65px)] max-w-6xl flex-col justify-between px-5 pt-14 pb-10 sm:px-8 sm:pt-20 sm:pb-14"
+      class="mx-auto max-w-6xl px-5 pt-14 pb-16 sm:px-8 sm:pt-20 sm:pb-20 lg:pt-24 lg:pb-24"
     >
       <div>
         <p data-reveal class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">
@@ -38,36 +38,34 @@ function renderOpeningChapter(projects) {
 
         <h1
           data-reveal
-          class="display-agency mt-6 max-w-4xl text-[clamp(2.15rem,5.2vw,4.35rem)] text-[var(--ink-primary)]"
+          class="display-agency mt-5 max-w-4xl text-[clamp(2.15rem,5.2vw,4.35rem)] text-[var(--ink-primary)]"
         >
           Hjemmesider med tyngde, fart og
           <span class="text-[var(--accent)]">håndværk.</span>
         </h1>
 
-        <div class="mt-10 grid gap-8 md:grid-cols-12 md:items-end">
-          <p
-            data-reveal
-            class="max-w-xl text-base leading-relaxed text-[var(--ink-secondary)] sm:text-lg md:col-span-7"
-          >
-            Jeg designer og bygger skarpe hjemmesider og enkle administrationsløsninger til mindre virksomheder. Skrevet rent fra bunden, hurtigt på mobilen og bygget til at blive brugt i hverdagen.
-          </p>
+        <p
+          data-reveal
+          class="mt-7 max-w-xl text-base leading-relaxed text-[var(--ink-secondary)] sm:text-lg"
+        >
+          Jeg designer og bygger skarpe hjemmesider og enkle administrationsløsninger til mindre virksomheder. Skrevet rent fra bunden, hurtigt på mobilen og bygget til at blive brugt i hverdagen.
+        </p>
 
-          <div data-reveal class="flex flex-wrap items-center gap-3 md:col-span-5 md:justify-end">
-            <a
-              href="#damsgaard-galloway"
-              data-action="scroll-to"
-              data-target="damsgaard-galloway"
-              class="btn-primary px-6 py-3.5 text-xs"
-            >
-              <span>Se udvalgt arbejde</span>
-              <span aria-hidden="true">&darr;</span>
-            </a>
-          </div>
+        <div data-reveal class="mt-8">
+          <a
+            href="#damsgaard-galloway"
+            data-action="scroll-to"
+            data-target="damsgaard-galloway"
+            class="btn-primary px-6 py-3.5 text-xs"
+          >
+            <span>Se udvalgt arbejde</span>
+            <span aria-hidden="true">&darr;</span>
+          </a>
         </div>
       </div>
 
       <!-- Direkte kapitel-indgang i bunden af åbningen -->
-      <div class="mt-16 grid gap-x-8 sm:grid-cols-2">
+      <div class="mt-14 grid gap-x-8 sm:mt-16 sm:grid-cols-2">
         ${indexLinks}
       </div>
     </section>
@@ -243,13 +241,14 @@ function renderFeaturedProjectChapter(project, activeBeatIndex) {
         <article
           data-story-beat="${index}"
           data-active="${isActive}"
-          class="story-beat py-2 pl-6 transition-opacity ${isActive ? 'opacity-100' : 'opacity-70 hover:opacity-100'}"
+          class="story-beat py-3 pl-6"
         >
           <button
             type="button"
             data-action="select-beat"
             data-beat-index="${index}"
-            class="block w-full text-left"
+            aria-pressed="${isActive}"
+            class="block w-full cursor-pointer pr-3 text-left"
           >
             <div class="flex items-center gap-3">
               <span class="text-xs font-bold text-[var(--accent-soft)]">${escapeHtml(beat.step)}</span>

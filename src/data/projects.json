@@ -15,7 +15,7 @@
     "image": "",
     "beforeImage": "",
     "afterImage": "",
-    "stack": ["JavaScript", "Tailwind CSS", "Firebase", "Cloudinary"],
+    "stack": ["HTML", "CSS", "JavaScript", "Firebase", "Cloudinary"],
     "links": {
       "live": "https://damsgaard-galloway.dk",
       "liveLabel": "Besøg side",

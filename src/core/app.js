@@ -13,13 +13,37 @@ export function initCore(root) {
     activeProcessProjectId: null,
   };
 
-  let beatObserver = null;
+  let lockedScrollY = null;
 
-  function syncScrollLock() {
+  function syncScrollLock(restoreScroll = true) {
     const shouldLock = state.mobileMenuOpen || Boolean(state.activeProcessProjectId);
-    const overflowValue = shouldLock ? 'hidden' : '';
-    document.documentElement.style.overflow = overflowValue;
-    document.body.style.overflow = overflowValue;
+
+    if (shouldLock && lockedScrollY === null) {
+      lockedScrollY = window.scrollY;
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+      document.body.style.position = 'fixed';
+      document.body.style.top = `-${lockedScrollY}px`;
+      document.body.style.left = '0';
+      document.body.style.right = '0';
+      document.body.style.width = '100%';
+      return;
+    }
+
+    if (!shouldLock && lockedScrollY !== null) {
+      const savedY = lockedScrollY;
+      lockedScrollY = null;
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.left = '';
+      document.body.style.right = '';
+      document.body.style.width = '';
+      if (restoreScroll) {
+        window.scrollTo({ top: savedY, behavior: 'instant' });
+      }
+    }
   }
 
   function syncActiveBeatUI(nextIndex) {
@@ -33,8 +57,11 @@ export function initCore(root) {
       const idx = Number(el.dataset.storyBeat);
       const isActive = idx === state.activeBeatIndex;
       el.dataset.active = String(isActive);
-      el.classList.toggle('opacity-100', isActive);
-      el.classList.toggle('opacity-70', !isActive);
+
+      const button = el.querySelector('button[data-action="select-beat"]');
+      if (button) {
+        button.setAttribute('aria-pressed', String(isActive));
+      }
     });
 
     const stage = root.querySelector('#featured-stage');
@@ -43,36 +70,7 @@ export function initCore(root) {
     }
   }
 
-  function observeStoryBeats() {
-    if (beatObserver) {
-      beatObserver.disconnect();
-      beatObserver = null;
-    }
-
-    const beatElements = root.querySelectorAll('[data-story-beat]');
-    if (!beatElements.length || typeof IntersectionObserver === 'undefined') return;
-
-    beatObserver = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-        if (visible.length > 0) {
-          const nextIndex = Number(visible[0].target.dataset.storyBeat);
-          syncActiveBeatUI(nextIndex);
-        }
-      },
-      {
-        rootMargin: '-32% 0px -42% 0px',
-        threshold: [0.25, 0.5, 0.75],
-      }
-    );
-
-    beatElements.forEach((el) => beatObserver.observe(el));
-  }
-
-  function render() {
+  function render(restoreScroll = true) {
     const processProject = projects.find((item) => item.id === state.activeProcessProjectId);
 
     root.innerHTML = `
@@ -83,8 +81,7 @@ export function initCore(root) {
       </div>
     `;
 
-    syncScrollLock();
-    observeStoryBeats();
+    syncScrollLock(restoreScroll);
   }
 
   function handleClick(event) {
@@ -133,7 +130,7 @@ export function initCore(root) {
         event.preventDefault();
         if (state.mobileMenuOpen) {
           state.mobileMenuOpen = false;
-          render();
+          render(true);
         }
         const freshTarget = document.getElementById(targetId);
         freshTarget?.scrollIntoView({ behavior: 'smooth', block: 'start' });

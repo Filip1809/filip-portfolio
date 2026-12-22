@@ -123,11 +123,19 @@
 /* Fortælletrin i scroll-kapitlet */
 .story-beat {
   border-left: 2px solid var(--border-subtle);
-  transition: border-color 180ms ease, opacity 180ms ease;
+  opacity: 0.72;
+  transition: border-color 160ms ease, opacity 160ms ease, background-color 160ms ease;
+}
+
+.story-beat:hover {
+  opacity: 1;
+  background-color: rgba(27, 29, 34, 0.35);
 }
 
 .story-beat[data-active="true"] {
   border-left-color: var(--accent);
+  background-color: rgba(27, 29, 34, 0.65);
+  opacity: 1;
 }
 
 /* Diskret scrollbar */
