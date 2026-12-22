@@ -1,4 +1,5 @@
 import projectsData from '../data/projects.json';
+import { CONTACT_CONFIG } from './site.js';
 import { renderHeader } from './header.js';
 import {
   renderChapters,
@@ -24,6 +25,7 @@ export function initCore(root) {
   };
 
   let lockedScrollY = null;
+  let copyResetTimer = null;
   const showcaseControllers = new Map();
 
   function clearShowcaseTimers(scope = root) {
@@ -86,7 +88,6 @@ export function initCore(root) {
             bar.dataset.state = 'done';
           } else if (idx === currentIndex) {
             bar.dataset.state = 'pending';
-            // Genstart fremdriftslinjens 60fps CSS-animation rent
             if (fill) {
               void fill.offsetWidth;
             }
@@ -237,6 +238,154 @@ export function initCore(root) {
     }
   }
 
+  async function handleCopyEmail(button) {
+    const email = CONTACT_CONFIG.email;
+    let copied = false;
+
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(email);
+        copied = true;
+      }
+    } catch {
+      copied = false;
+    }
+
+    if (!copied) {
+      const helper = document.createElement('textarea');
+      helper.value = email;
+      helper.setAttribute('readonly', '');
+      helper.style.position = 'fixed';
+      helper.style.opacity = '0';
+      document.body.appendChild(helper);
+      helper.select();
+      try {
+        copied = document.execCommand('copy');
+      } catch {
+        copied = false;
+      }
+      document.body.removeChild(helper);
+    }
+
+    if (copyResetTimer) {
+      window.clearTimeout(copyResetTimer);
+    }
+
+    button.textContent = copied ? 'Kopieret' : email;
+    button.style.borderColor = 'var(--accent)';
+    button.style.color = 'var(--ink-primary)';
+
+    copyResetTimer = window.setTimeout(() => {
+      if (document.body.contains(button)) {
+        button.textContent = 'Kopiér';
+        button.style.borderColor = '';
+        button.style.color = '';
+      }
+    }, 2000);
+  }
+
+  function setFormFeedback(feedbackEl, type, message) {
+    if (!feedbackEl) return;
+    feedbackEl.classList.remove(
+      'hidden',
+      'border-[var(--accent)]',
+      'bg-[var(--accent)]/10',
+      'text-[var(--ink-primary)]',
+      'border-red-500/60',
+      'bg-red-500/10',
+      'text-red-200'
+    );
+
+    if (type === 'error') {
+      feedbackEl.classList.add('border-red-500/60', 'bg-red-500/10', 'text-red-200');
+    } else {
+      feedbackEl.classList.add(
+        'border-[var(--accent)]',
+        'bg-[var(--accent)]/10',
+        'text-[var(--ink-primary)]'
+      );
+    }
+
+    feedbackEl.textContent = message;
+  }
+
+  async function handleContactSubmit(event) {
+    const form = event.target.closest('#contact-form');
+    if (!form) return;
+
+    event.preventDefault();
+
+    const feedbackEl = form.querySelector('#contact-feedback');
+    const submitBtn = form.querySelector('[data-contact-submit]');
+    const formData = new FormData(form);
+
+    const name = String(formData.get('name') || '').trim();
+    const contact = String(formData.get('contact') || '').trim();
+    const message = String(formData.get('message') || '').trim();
+
+    if (!name || !contact || !message) {
+      setFormFeedback(
+        feedbackEl,
+        'error',
+        'Udfyld venligst både navn, e-mail/telefon og en kort beskrivelse af opgaven.'
+      );
+      return;
+    }
+
+    // Statisk formular-integration (Formspree eller Web3Forms konfigureres i src/core/site.js)
+    if (!CONTACT_CONFIG.formEndpoint) {
+      setFormFeedback(
+        feedbackEl,
+        'success',
+        `Tak for beskeden, ${name}. Formularen er klar til opkobling ved lancering (se CONTACT_CONFIG i src/core/site.js). Indtil da kan du skrive direkte til ${CONTACT_CONFIG.email}.`
+      );
+      form.reset();
+      return;
+    }
+
+    const payload = {
+      name,
+      contact,
+      message,
+    };
+
+    if (CONTACT_CONFIG.web3FormsKey) {
+      payload.access_key = CONTACT_CONFIG.web3FormsKey;
+    }
+
+    try {
+      if (submitBtn) submitBtn.disabled = true;
+
+      const response = await fetch(CONTACT_CONFIG.formEndpoint, {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+
+      if (!response.ok) {
+        throw new Error('Request failed');
+      }
+
+      setFormFeedback(
+        feedbackEl,
+        'success',
+        `Tak for din besked, ${name}. Jeg vender tilbage hurtigst muligt.`
+      );
+      form.reset();
+    } catch {
+      setFormFeedback(
+        feedbackEl,
+        'error',
+        `Noget gik galt ved afsendelsen. Prøv igen, eller skriv direkte til ${CONTACT_CONFIG.email}.`
+      );
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  }
+
   function render(restoreScroll = true) {
     clearShowcaseTimers(root);
     const processProject = projects.find((item) => item.id === state.activeProcessProjectId);
@@ -331,6 +480,11 @@ export function initCore(root) {
       if (ctrl && !Number.isNaN(slideIndex)) {
         ctrl.goTo(slideIndex);
       }
+      return;
+    }
+
+    if (action === 'copy-email') {
+      handleCopyEmail(trigger);
     }
   }
 
@@ -350,6 +504,7 @@ export function initCore(root) {
   }
 
   root.addEventListener('click', handleClick);
+  root.addEventListener('submit', handleContactSubmit);
   window.addEventListener('keydown', handleKeydown);
 
   render();

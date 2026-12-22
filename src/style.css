@@ -6,7 +6,7 @@
   /* Soft Charcoal flader */
   --bg-base: #141518;
   --bg-surface: #1b1d22;
-  --bg-elevated: #22252c;
+  --bg-elevated: #22262f;
   --bg-overlay: #090b10;
 
   /* Skarpe, rolige linjer */
@@ -21,7 +21,6 @@
   /* Cobalt blue accent */
   --accent: #5a8df2;
   --accent-soft: #7aa7e0;
-  --accent-deep: #3d6ee0;
 
   /* Typografi */
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -49,9 +48,11 @@
   }
 
   a:focus-visible,
-  button:focus-visible {
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
     outline: 2px solid var(--accent);
-    outline-offset: 3px;
+    outline-offset: 2px;
   }
 }
 
@@ -76,6 +77,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
+  cursor: pointer;
   background-color: var(--ink-primary);
   color: var(--bg-base);
   font-weight: 700;
@@ -89,11 +91,17 @@
   color: #ffffff;
 }
 
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .btn-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  cursor: pointer;
   border: 1px solid var(--border-strong);
   color: var(--ink-primary);
   font-weight: 700;
@@ -105,6 +113,27 @@
 .btn-secondary:hover {
   border-color: var(--accent);
   background-color: rgba(90, 141, 242, 0.09);
+}
+
+/* Skifteknapper under Skovbryn-previewet */
+.stage-tab-btn {
+  cursor: pointer;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-base);
+  color: var(--ink-secondary);
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.stage-tab-btn:hover {
+  border-color: var(--accent-soft);
+  background-color: var(--bg-elevated);
+  color: var(--ink-primary);
+}
+
+.stage-tab-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background-color: var(--accent);
+  color: #ffffff;
 }
 
 /* Redaktionel visningsramme */
@@ -139,6 +168,10 @@
   z-index: 1;
 }
 
+.showcase-bar {
+  cursor: pointer;
+}
+
 .showcase-bar-fill {
   display: block;
   height: 100%;
@@ -157,6 +190,20 @@
 
 [data-showcase][data-paused="true"] .showcase-bar[data-state="active"] .showcase-bar-fill {
   animation-play-state: paused;
+}
+
+/* Diskret pause-indikator i caption-linjen ved hover */
+.showcase-pause-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  opacity: 0;
+  color: var(--accent-soft);
+  transition: opacity 150ms ease;
+}
+
+[data-showcase][data-paused="true"] .showcase-pause-badge {
+  opacity: 1;
 }
 
 @keyframes showcaseFill {
@@ -179,28 +226,78 @@
   }
 }
 
-/* Klikbare fortælletrin under fuldbredde-previewet */
+/* Klikbare fortælletrin under Damsgaard fuldbredde-previewet */
 .story-beat {
+  cursor: pointer;
   border: 1px solid var(--border-subtle);
   border-top-width: 2px;
   border-top-color: var(--border-subtle);
-  background-color: rgba(27, 29, 34, 0.35);
-  opacity: 0.78;
-  transition: border-color 160ms ease, opacity 160ms ease, background-color 160ms ease;
+  background-color: rgba(27, 29, 34, 0.38);
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
 }
 
 .story-beat:hover {
-  opacity: 1;
-  border-color: var(--border-strong);
-  border-top-color: var(--border-strong);
-  background-color: rgba(27, 29, 34, 0.75);
+  border-color: #4a5366;
+  border-top-color: var(--accent-soft);
+  background-color: var(--bg-elevated);
 }
 
 .story-beat[data-active="true"] {
-  border-color: var(--border-strong);
+  border-color: rgba(90, 141, 242, 0.52);
   border-top-color: var(--accent);
+  background: linear-gradient(180deg, rgba(90, 141, 242, 0.1) 0%, var(--bg-surface) 44%);
+}
+
+.story-beat .beat-cue-inactive {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--ink-muted);
+  transition: color 150ms ease, transform 150ms ease;
+}
+
+.story-beat:hover .beat-cue-inactive {
+  color: var(--accent-soft);
+  transform: translateX(2px);
+}
+
+.story-beat .beat-cue-active {
+  display: none;
+}
+
+.story-beat[data-active="true"] .beat-cue-inactive {
+  display: none;
+}
+
+.story-beat[data-active="true"] .beat-cue-active {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--accent-soft);
+}
+
+/* Formularfelter i Kontakt-sektionen */
+.ws-input {
+  width: 100%;
+  border: 1px solid var(--border-strong);
   background-color: var(--bg-surface);
-  opacity: 1;
+  color: var(--ink-primary);
+  padding: 0.75rem 0.9rem;
+  font-size: 0.875rem;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.ws-input::placeholder {
+  color: var(--ink-muted);
+}
+
+.ws-input:hover {
+  border-color: #4a5366;
+}
+
+.ws-input:focus {
+  border-color: var(--accent);
+  background-color: var(--bg-elevated);
 }
 
 /* Diskret scrollbar */

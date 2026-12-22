@@ -1,4 +1,4 @@
-import { SITE_PROFILE } from './site.js';
+import { CONTACT_CONFIG, SITE_PROFILE } from './site.js';
 import { escapeHtml } from './utils.js';
 
 function renderMediaContent(media, showcaseId) {
@@ -34,7 +34,7 @@ function renderMediaContent(media, showcaseId) {
           aria-label="Vis billede ${index + 1}: ${escapeHtml(slide.label || '')}"
           class="showcase-bar group flex-1 py-2 text-left"
         >
-          <span class="block h-[3px] w-full overflow-hidden bg-white/25 transition-colors group-hover:bg-white/45">
+          <span class="block h-[3px] w-full overflow-hidden bg-white/25 transition-colors group-hover:bg-white/50">
             <span class="showcase-bar-fill"></span>
           </span>
         </button>
@@ -54,11 +54,20 @@ function renderMediaContent(media, showcaseId) {
           ${slidesMarkup}
         </div>
 
-        <!-- Ren fremdriftslinje direkte under billedet, så intet på skærmbilledet dækkes -->
+        <!-- Ren fremdriftslinje direkte under billedet med diskret pause-indikator -->
         <div class="bg-[var(--bg-surface)]/80 px-4 py-2.5 sm:px-6">
-          <div class="flex items-center justify-between gap-2 text-[11px] font-semibold text-[var(--ink-secondary)]">
+          <div class="flex items-center justify-between gap-3 text-[11px] font-semibold text-[var(--ink-secondary)]">
             <span data-showcase-label>${escapeHtml(slides[0].label || '')}</span>
-            <span data-showcase-counter class="text-[var(--ink-muted)]">01 / ${String(slides.length).padStart(2, '0')}</span>
+            <div class="flex items-center gap-3">
+              <span class="showcase-pause-badge" aria-hidden="true">
+                <span class="inline-flex items-center gap-[2px]">
+                  <span class="block h-2 w-[2px] bg-current"></span>
+                  <span class="block h-2 w-[2px] bg-current"></span>
+                </span>
+                <span>På pause</span>
+              </span>
+              <span data-showcase-counter class="text-[var(--ink-muted)]">01 / ${String(slides.length).padStart(2, '0')}</span>
+            </div>
           </div>
           <div class="mt-1 flex items-center gap-2">
             ${progressBars}
@@ -68,33 +77,18 @@ function renderMediaContent(media, showcaseId) {
     `;
   }
 
-  if (media.type === 'video' && media.src) {
-    const posterAttr = media.poster ? `poster="${escapeHtml(media.poster)}"` : '';
-    return `
-      <video
-        src="${escapeHtml(media.src)}"
-        ${posterAttr}
-        autoplay
-        muted
-        loop
-        playsinline
-        preload="metadata"
-        aria-label="${escapeHtml(media.alt || '')}"
-        class="h-full w-full object-cover"
-      ></video>
-    `;
-  }
-
   if (!media.src) return '';
 
   return `
-    <img
-      src="${escapeHtml(media.src)}"
-      alt="${escapeHtml(media.alt || '')}"
-      loading="lazy"
-      decoding="async"
-      class="h-full w-full object-cover"
-    />
+    <div class="relative aspect-[16/10] w-full overflow-hidden bg-[var(--bg-base)]">
+      <img
+        src="${escapeHtml(media.src)}"
+        alt="${escapeHtml(media.alt || '')}"
+        loading="lazy"
+        decoding="async"
+        class="h-full w-full object-cover"
+      />
+    </div>
   `;
 }
 
@@ -145,43 +139,71 @@ function renderOpeningChapter(projects) {
     )
     .join('');
 
+  const heroFactsMarkup = SITE_PROFILE.heroFacts
+    .map(
+      (fact) => `
+      <div class="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-baseline sm:justify-between lg:flex-col lg:gap-1">
+        <dt class="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+          ${escapeHtml(fact.label)}
+        </dt>
+        <dd class="text-sm font-semibold ${fact.highlight ? 'flex items-center gap-2 text-[var(--accent-soft)]' : 'text-[var(--ink-primary)]'}">
+          ${fact.highlight ? '<span class="inline-block h-1.5 w-1.5 bg-[var(--accent)]" aria-hidden="true"></span>' : ''}
+          <span>${escapeHtml(fact.value)}</span>
+        </dd>
+      </div>
+    `
+    )
+    .join('');
+
   return `
     <section
       id="top"
       data-scroll-chapter="opening"
       class="mx-auto max-w-6xl px-5 pt-12 pb-14 sm:px-8 sm:pt-18 sm:pb-20 lg:pt-24 lg:pb-24"
     >
-      <div>
-        <p data-reveal class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">
-          ${escapeHtml(SITE_PROFILE.name)} · ${escapeHtml(SITE_PROFILE.base)}
-        </p>
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
+        <div class="lg:col-span-8">
+          <p data-reveal class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">
+            ${escapeHtml(SITE_PROFILE.name)} · ${escapeHtml(SITE_PROFILE.base)}
+          </p>
 
-        <h1
-          data-reveal
-          class="display-agency mt-5 max-w-4xl text-[clamp(2rem,5vw,4.25rem)] text-[var(--ink-primary)]"
-        >
-          Ærlige hjemmesider, der virker
-          <span class="text-[var(--accent)]">i hverdagen.</span>
-        </h1>
-
-        <p
-          data-reveal
-          class="mt-6 max-w-2xl text-base leading-relaxed text-[var(--ink-secondary)] sm:text-lg"
-        >
-          Jeg bygger hurtige hjemmesider og skærer alt det overflødige væk. Her finder du rigtige løsninger bygget til mennesker, der hellere vil passe deres forretning end slås med et tungt CMS.
-        </p>
-
-        <div data-reveal class="mt-8">
-          <a
-            href="#damsgaard-galloway"
-            data-action="scroll-to"
-            data-target="damsgaard-galloway"
-            class="btn-primary px-6 py-3.5 text-xs"
+          <h1
+            data-reveal
+            class="display-agency mt-5 max-w-4xl text-[clamp(2rem,4.9vw,4.15rem)] text-[var(--ink-primary)]"
           >
-            <span>Se udvalgt arbejde</span>
-            <span aria-hidden="true">&darr;</span>
-          </a>
+            Ærlige hjemmesider, der virker
+            <span class="text-[var(--accent)]">i hverdagen.</span>
+          </h1>
+
+          <p
+            data-reveal
+            class="mt-6 max-w-xl text-base leading-relaxed text-[var(--ink-secondary)] sm:text-lg"
+          >
+            Jeg bygger hurtige hjemmesider og skærer alt det overflødige væk. Her finder du rigtige løsninger bygget til mennesker, der hellere vil passe deres forretning end slås med et tungt CMS.
+          </p>
+
+          <div data-reveal class="mt-8">
+            <a
+              href="#damsgaard-galloway"
+              data-action="scroll-to"
+              data-target="damsgaard-galloway"
+              class="btn-primary px-6 py-3.5 text-xs"
+            >
+              <span>Se udvalgt arbejde</span>
+              <span aria-hidden="true">&darr;</span>
+            </a>
+          </div>
         </div>
+
+        <!-- Stramt, afdæmpet faktapanel på højre side af desktop-hero -->
+        <aside
+          aria-label="Kort overblik"
+          class="border border-[var(--border-subtle)] bg-[var(--bg-surface)]/55 px-5 py-1.5 lg:col-span-4"
+        >
+          <dl class="divide-y divide-[var(--border-subtle)]">
+            ${heroFactsMarkup}
+          </dl>
+        </aside>
       </div>
 
       <!-- Direkte kapitel-indgang i bunden af åbningen -->
@@ -223,11 +245,7 @@ export function renderSecondaryStageContent(project, activeViewIndex) {
         data-project-id="${escapeHtml(project.id)}"
         data-view-index="${index}"
         aria-pressed="${index === activeViewIndex}"
-        class="px-3.5 py-2 text-xs font-bold uppercase tracking-[0.06em] transition-colors ${
-          index === activeViewIndex
-            ? 'bg-[var(--accent)] text-white'
-            : 'border border-[var(--border-subtle)] text-[var(--ink-muted)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
-        }"
+        class="stage-tab-btn px-3.5 py-2 text-xs font-bold uppercase tracking-[0.06em]"
       >
         ${escapeHtml(view.step)} ${escapeHtml(view.label)}
       </button>
@@ -280,6 +298,17 @@ function renderFeaturedProjectChapter(project, activeBeatIndex) {
               <p class="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
                 ${escapeHtml(beat.text)}
               </p>
+            </div>
+
+            <div class="mt-5 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3.5 text-[11px] font-bold uppercase tracking-[0.08em]">
+              <span class="beat-cue-inactive">
+                <span>Vis trin</span>
+                <span aria-hidden="true">&rarr;</span>
+              </span>
+              <span class="beat-cue-active">
+                <span class="inline-block h-1.5 w-1.5 bg-[var(--accent)]" aria-hidden="true"></span>
+                <span>Aktiv visning</span>
+              </span>
             </div>
           </button>
         </article>
@@ -335,8 +364,14 @@ function renderFeaturedProjectChapter(project, activeBeatIndex) {
             ${renderFeaturedStageContent(project, activeBeatIndex)}
           </div>
 
+          <!-- Kort ledetekst så klikbarheden er tydelig med det samme -->
+          <div class="mt-5 flex items-center justify-between gap-3 text-xs text-[var(--ink-muted)]">
+            <span>Klik på et trin for at skifte visning</span>
+            <span class="hidden sm:inline">Hold musen over billedet for at pause</span>
+          </div>
+
           <!-- 3 klikbare fortælletrin i stram 3-kolonne-række der flugter med billedet -->
-          <div class="mt-4 grid gap-4 lg:grid-cols-3">
+          <div class="mt-3 grid gap-4 lg:grid-cols-3">
             ${beatsMarkup}
           </div>
 
@@ -576,6 +611,39 @@ function renderServicesChapter() {
             )
             .join('')}
         </div>
+
+        <!-- Rolig fuldbredde-blok om pris og rammer i samme stil som "Det laver jeg ikke" -->
+        <div class="mt-8 border border-[var(--border-strong)] bg-[var(--bg-surface)]/55 p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
+            <span class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">
+              Pris og rammer
+            </span>
+            <span class="text-xs text-[var(--ink-muted)]">Ingen binding eller skjulte gebyrer</span>
+          </div>
+
+          <div class="mt-6 grid gap-6 lg:grid-cols-12 lg:items-end">
+            <div class="lg:col-span-8">
+              <h3 class="heading-agency text-xl text-[var(--ink-primary)] sm:text-2xl">
+                Fast pris uden bureau-tillæg
+              </h3>
+              <p class="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
+                Fordi jeg bygger selvstændigt uden projektledere, sælgere og kontorhusleje, ligger prisen i et helt andet leje end hos et klassisk webbureau. Skriv kort om hvad du har brug for, så får du et uforpligtende bud på en fast pris, før vi går i gang. Ingen binding og ingen månedlige gebyrer.
+              </p>
+            </div>
+
+            <div class="lg:col-span-4 lg:text-right">
+              <a
+                href="#kontakt"
+                data-action="scroll-to"
+                data-target="kontakt"
+                class="inline-flex items-center gap-2 text-sm font-bold text-[var(--accent-soft)] transition-colors hover:text-[var(--ink-primary)]"
+              >
+                <span>Få et uforpligtende bud</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   `;
@@ -760,24 +828,18 @@ function renderAboutChapter() {
 }
 
 function renderContactChapter() {
-  const socialRows = SITE_PROFILE.socials
+  const email = CONTACT_CONFIG.email;
+  const secondarySocials = SITE_PROFILE.socials
     .map(
       (social) => `
-      <div class="flex items-center justify-between gap-4 py-4">
-        <dt class="text-xs font-bold uppercase tracking-[0.1em] text-[var(--ink-muted)]">
-          ${escapeHtml(social.label)}
-        </dt>
-        <dd class="text-sm font-semibold text-[var(--ink-primary)]">
-          <a
-            href="${escapeHtml(social.url)}"
-            target="_blank"
-            rel="noreferrer"
-            class="transition-colors hover:text-[var(--accent-soft)]"
-          >
-            ${escapeHtml(social.handle)} &nearr;
-          </a>
-        </dd>
-      </div>
+      <a
+        href="${escapeHtml(social.url)}"
+        target="_blank"
+        rel="noreferrer"
+        class="text-xs font-medium text-[var(--ink-muted)] transition-colors hover:text-[var(--ink-primary)]"
+      >
+        ${escapeHtml(social.label)} &nearr;
+      </a>
     `
     )
     .join('');
@@ -789,8 +851,9 @@ function renderContactChapter() {
       class="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/35"
     >
       <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24 lg:py-28">
-        <div class="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
-          <div class="lg:col-span-7">
+        <div class="grid gap-12 lg:grid-cols-12 lg:items-start">
+          <!-- Venstre: Direkte kontaktvej med e-mail øverst og nedtonede sociale links under -->
+          <div class="lg:col-span-5">
             <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">
               Kontakt
             </p>
@@ -801,23 +864,135 @@ function renderContactChapter() {
               Skal vi bygge noget, der
               <span class="text-[var(--accent)]">holder?</span>
             </h2>
-            <p class="mt-5 max-w-xl text-base leading-relaxed text-[var(--ink-secondary)]">
-              Skriv helt uformelt, hvad du går og overvejer eller bøvler med. Det behøver hverken være en færdig kravspecifikation eller et pænt oplæg. Jeg vender hurtigt tilbage med et ærligt svar, også hvis du bare vil vende en idé eller snakke kode og samarbejde.
+            <p class="mt-5 text-base leading-relaxed text-[var(--ink-secondary)]">
+              Skriv helt uformelt, hvad du går og overvejer eller bøvler med. Det behøver hverken være en færdig kravspecifikation eller et pænt oplæg. Jeg vender hurtigt tilbage med et ærligt svar.
             </p>
-          </div>
 
-          <div class="lg:col-span-5">
-            <dl class="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
-              <div class="flex items-center justify-between gap-4 py-4">
-                <dt class="text-xs font-bold uppercase tracking-[0.1em] text-[var(--ink-muted)]">Navn</dt>
-                <dd class="text-sm font-semibold text-[var(--ink-primary)]">${escapeHtml(SITE_PROFILE.name)}</dd>
+            <!-- Direkte kontaktliste med E-mail øverst -->
+            <dl class="mt-8 divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
+              <div class="py-4">
+                <dt class="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+                  E-mail
+                </dt>
+                <dd class="mt-2 flex flex-wrap items-center justify-between gap-3">
+                  <a
+                    href="mailto:${escapeHtml(email)}"
+                    class="text-sm font-bold text-[var(--ink-primary)] transition-colors hover:text-[var(--accent-soft)] sm:text-base"
+                  >
+                    ${escapeHtml(email)}
+                  </a>
+                  <button
+                    type="button"
+                    data-action="copy-email"
+                    class="cursor-pointer border border-[var(--border-strong)] bg-[var(--bg-base)] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--ink-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--ink-primary)]"
+                  >
+                    Kopiér
+                  </button>
+                </dd>
               </div>
-              ${socialRows}
-              <div class="flex items-center justify-between gap-4 py-4">
-                <dt class="text-xs font-bold uppercase tracking-[0.1em] text-[var(--ink-muted)]">E-mail</dt>
-                <dd class="text-sm text-[var(--ink-secondary)]">${escapeHtml(SITE_PROFILE.emailPlaceholder)}</dd>
+              <div class="flex items-center justify-between gap-4 py-3.5">
+                <dt class="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">Navn</dt>
+                <dd class="text-sm font-medium text-[var(--ink-secondary)]">${escapeHtml(SITE_PROFILE.name)}</dd>
               </div>
             </dl>
+
+            <!-- Nedtonede sekundære links -->
+            <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
+              ${secondarySocials}
+            </div>
+          </div>
+
+          <!-- Højre: Stilren 3-felters kontaktformular klar til Formspree / Web3Forms -->
+          <div class="lg:col-span-7">
+            <form
+              id="contact-form"
+              novalidate
+              class="border border-[var(--border-subtle)] bg-[var(--bg-base)] p-6 sm:p-8"
+            >
+              <div class="mb-6 flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
+                <span class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">
+                  Send en hurtig besked
+                </span>
+                <span class="text-xs text-[var(--ink-muted)]">Svar inden for 24 timer</span>
+              </div>
+
+              <div class="space-y-5">
+                <div class="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label
+                      for="contact-name"
+                      class="mb-2 block text-xs font-bold uppercase tracking-[0.08em] text-[var(--ink-secondary)]"
+                    >
+                      Navn
+                    </label>
+                    <input
+                      id="contact-name"
+                      name="name"
+                      type="text"
+                      required
+                      autocomplete="name"
+                      placeholder="Dit navn"
+                      class="ws-input"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      for="contact-reply"
+                      class="mb-2 block text-xs font-bold uppercase tracking-[0.08em] text-[var(--ink-secondary)]"
+                    >
+                      E-mail eller telefon
+                    </label>
+                    <input
+                      id="contact-reply"
+                      name="contact"
+                      type="text"
+                      required
+                      placeholder="din@mail.dk eller tlf. nr."
+                      class="ws-input"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    for="contact-message"
+                    class="mb-2 block text-xs font-bold uppercase tracking-[0.08em] text-[var(--ink-secondary)]"
+                  >
+                    Kort om opgaven
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows="4"
+                    required
+                    placeholder="Fortæl kort hvad du vil bygge, eller hvad du har brug for hjælp til."
+                    class="ws-input resize-y"
+                  ></textarea>
+                </div>
+
+                <div class="flex flex-col gap-4 pt-1 sm:flex-row sm:items-center sm:justify-between">
+                  <button
+                    type="submit"
+                    data-contact-submit
+                    class="btn-primary px-6 py-3.5 text-xs"
+                  >
+                    <span>Send besked</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </button>
+                  <p class="text-xs text-[var(--ink-muted)]">
+                    Helt uforpligtende, intet nyhedsbrev.
+                  </p>
+                </div>
+
+                <div
+                  id="contact-feedback"
+                  role="status"
+                  aria-live="polite"
+                  class="hidden border px-4 py-3 text-sm"
+                ></div>
+              </div>
+            </form>
           </div>
         </div>
       </div>

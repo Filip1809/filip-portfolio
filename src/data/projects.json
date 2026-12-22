@@ -8,12 +8,11 @@
     "year": "2026",
     "status": "I drift",
     "title": "Damsgaard Galloway",
-    "domain": "damsgaard-galloway.dk",
     "role": "Design, frontend og skræddersyet dansk CMS",
     "headline": "Fra klodset og forældet gårdside til hurtig hjemmeside, som ejeren selv opdaterer fra mobilen på under et minut.",
     "summary": "Komplet redesign af en vestjysk avlsgårds hjemmeside, koblet direkte på et specialbygget dansk redigeringspanel i Firebase og Cloudinary.",
     "image": "media/damsgaard-hero.webp",
-    "beforeImage": "media/damsgaard-before.webp",
+    "beforeImage": "media/damsgaard-before-1.webp",
     "afterImage": "media/damsgaard-hero.webp",
     "stack": ["HTML", "CSS", "JavaScript", "Firebase", "Cloudinary"],
     "impact": [
@@ -32,8 +31,7 @@
     ],
     "links": {
       "live": "https://filip1809.github.io/damsgaard-galloway/",
-      "liveLabel": "Besøg side",
-      "repo": ""
+      "liveLabel": "Besøg side"
     },
     "process": {
       "intro": "Gården havde brug for en troværdig side, hvor nye kalve, stamtavler og dyrskueresultater faktisk bliver lagt op i en travl hverdag uden teknisk bøvl.",
@@ -150,12 +148,9 @@
     "year": "2026",
     "status": "Klar til fremvisning",
     "title": "Skovbryn Gårdbutik",
-    "domain": "skovbryn-gaardbutik.demo",
     "role": "Koncept, design og lokalt ejer-panel",
     "headline": "Sådan får en lokal gårdbutik styr på kødkasser, stalddørssalg og reservationer uden en tung webshop.",
     "summary": "En fungerende demo af en økologisk gårdbutik med slagtedatoer, forudbestilling af kødkasser og et indbygget lokalt ejer-panel, hvor enhver besøgende kan teste at rette priser, melde varer udsolgt og behandle indkomne reservationer.",
-    "challenge": "Mindre lokale butikker betaler ofte for store webshop-løsninger, selvom de bare mangler et sted, hvor kunder kan se næste slagtning, åbningstider og ugens varer på frost.",
-    "solution": "Demoen kombinerer en rolig, salgsfokuseret forside med et skuffe-panel til ejeren, hvor indstillinger, stalddørssalg og kunde-indbakke styres uden ventetid.",
     "image": "media/skovbryn-hero.webp",
     "stack": ["HTML", "CSS", "JavaScript", "LocalStorage", "Admin-panel"],
     "impact": [
@@ -227,8 +222,7 @@
     ],
     "links": {
       "live": "https://filip1809.github.io/skovbryn-gaardbutik/",
-      "liveLabel": "Prøv live-demo",
-      "repo": ""
+      "liveLabel": "Prøv live-demo"
     },
     "process": {
       "intro": "Jeg byggede Skovbryn Gårdbutik for at have en levende demo, som lokale erhvervsdrivende selv kan klikke rundt i, i stedet for at kigge på statiske designforslag.",
