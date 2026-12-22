@@ -1,1 +1,80 @@
-[]
+[
+  {
+    "id": "damsgaard-galloway",
+    "code": "01",
+    "title": "Damsgaard Galloway",
+    "category": "hjemmeside",
+    "categoryLabel": "Hjemmeside",
+    "shortTag": "WEB",
+    "status": "I drift",
+    "year": "2026",
+    "role": "Design, frontend og CMS",
+    "previewUrl": "damsgaard-galloway.dk",
+    "summary": "Redesignet hjemmeside til et dansk kvægavlsbrug med et specialbygget dansk CMS i Firebase og billedhåndtering via Cloudinary.",
+    "challenge": "Den eksisterende løsning var besværlig at opdatere i hverdagen, og nye avlsdyr, billeder og nyheder krævede unødigt teknisk bøvl.",
+    "solution": "Jeg byggede en hurtig, overskuelig hjemmeside koblet på et skræddersyet dansk administrationspanel i Firebase. Ejeren kan logge ind og rette tekster, oprette opslag og uploade billeder direkte til Cloudinary uden at røre kode.",
+    "highlights": [
+      "Specialbygget dansk CMS skræddersyet til gårdens faste indholdstyper",
+      "Sikker login og realtidsdatabase med Firebase Auth og Firestore",
+      "Automatisk billedoptimering og upload gennem Cloudinary",
+      "Hurtig indlæsning og rent layout på både mobil og desktop"
+    ],
+    "stack": ["JavaScript", "HTML/CSS", "Firebase", "Cloudinary", "CMS"],
+    "links": {
+      "live": "",
+      "repo": ""
+    }
+  },
+  {
+    "id": "skovbryn-gaardbutik",
+    "code": "02",
+    "title": "Skovbryn Gårdbutik",
+    "category": "hjemmeside",
+    "categoryLabel": "Hjemmeside / Demo",
+    "shortTag": "DEMO",
+    "status": "Demo klar",
+    "year": "2026",
+    "role": "Koncept, UI og lokalt admin-panel",
+    "previewUrl": "skovbryn-gaardbutik.demo",
+    "summary": "Realistisk portefølje-demo af en dansk gårdbutik med stalddørssalg, sæsonvarer og et indbygget lokalt admin-panel.",
+    "challenge": "Mindre lokale butikker har ofte brug for en hjemmeside, der viser ugens varer og åbningstider tydeligt, men uden dyre abonnementer eller tunge webshop-systemer.",
+    "solution": "Skovbryn Gårdbutik viser, hvordan en let frontend kan kombineres med et lokalt admin-panel. Priser, lagerstatus og dagens udvalg kan opdateres på få sekunder direkte i browseren for at demonstrere arbejdsgangen for kommende kunder.",
+    "highlights": [
+      "Tydelig præsentation af sæsonvarer, åbningstider og stalddørssalg",
+      "Lokalt admin-panel til redigering af varer, priser og status direkte i browseren",
+      "Bygget med fokus på enkel betjening og hurtig reaktionstid",
+      "Fungerer som levende eksempel ved kundemøder om skræddersyede løsninger"
+    ],
+    "stack": ["JavaScript", "Tailwind CSS", "LocalStorage", "Admin-UI"],
+    "links": {
+      "live": "",
+      "repo": ""
+    }
+  },
+  {
+    "id": "personlig-budget-app",
+    "code": "03",
+    "title": "Personlig Budget-app",
+    "category": "vaerktoej",
+    "categoryLabel": "Værktøj",
+    "shortTag": "APP",
+    "status": "Aktivt værktøj",
+    "year": "2026",
+    "role": "Idé, interface og udvikling",
+    "previewUrl": "budget.lokal",
+    "summary": "Interaktiv dark-mode webapp til løbende sporing af udgifter på tværs af danske kroner (DKK) og japanske yen (JPY).",
+    "challenge": "Når man har faste og daglige udgifter i både Danmark og Japan, bliver regneark hurtigt uoverskuelige at opdatere fra telefonen på farten.",
+    "solution": "Jeg udviklede en let, mørk webapp med fokus på hurtig indtastning og klart overblik. Udgifter kan registreres i enten DKK eller JPY, omregnes samlet og grupperes pr. kategori uden ventetid.",
+    "highlights": [
+      "Direkte registrering og omregning mellem DKK og JPY",
+      "Kategorioverblik med løbende månedsstatus og balance",
+      "Stramt dark-mode interface optimeret til både PC og mobil",
+      "Letvægtsarkitektur uden tunge frameworks eller overflødige klik"
+    ],
+    "stack": ["JavaScript", "Dark UI", "DKK / JPY", "Webapp"],
+    "links": {
+      "live": "",
+      "repo": ""
+    }
+  }
+]
