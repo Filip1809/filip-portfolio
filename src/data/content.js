@@ -97,8 +97,8 @@ export const WORKBENCH_STEPS = [
     title: 'I drift uden binding eller låsning',
     text: 'Når du har godkendt siden, går den live på dit eget domæne med fuld gennemsigtighed. Du ejer al koden selv og betaler 0 kr. om måneden i faste låse-gebyrer.',
     deliverables: [
-      'Al kildekode afleveret i eget GitHub-repo',
-      'Domæne og DNS stående i dit eget navn',
+      'Du ejer selv hele koden uden binding',
+      'Dit eget domæne stående i dit eget navn',
       'Kort gennemgang så du er 100 % selvkørende',
     ],
   },

@@ -87,12 +87,25 @@ export function initSmoothScroll() {
   }
 
   document.addEventListener('click', handleAnchorClick, true);
+
+  function handleScrollToY(event) {
+    if (isPaused) return;
+    const top = event.detail?.top;
+    if (typeof top === 'number' && !Number.isNaN(top)) {
+      lenis.scrollTo(top);
+    }
+  }
+
+  window.addEventListener('portfolio:scroll-to-y', handleScrollToY);
+  window.__portfolioLenisActive = true;
   syncOverlayLock();
 
   return {
     lenis,
     destroy() {
       document.removeEventListener('click', handleAnchorClick, true);
+      window.removeEventListener('portfolio:scroll-to-y', handleScrollToY);
+      window.__portfolioLenisActive = false;
       modalObserver?.disconnect();
       bodyObserver.disconnect();
       gsap.ticker.remove(onTick);

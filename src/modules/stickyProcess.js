@@ -12,6 +12,35 @@ export function initStickyProcess() {
   const mm = gsap.matchMedia();
   const triggers = [];
   let feedbackTimer = null;
+  let jumpLockTimer = null;
+  let isJumpingQa = false;
+
+  function getDocumentTop(el) {
+    let top = 0;
+    let node = el;
+    while (node) {
+      top += node.offsetTop;
+      node = node.offsetParent;
+    }
+    return top;
+  }
+
+  function getQaSlotTargets() {
+    const column = document.querySelector('.qa-stack-column');
+    const slots = Array.from(document.querySelectorAll('[data-qa-slot]'));
+    if (!column || !slots.length) return [];
+
+    const colTop = getDocumentTop(column);
+    const gapPx = window.innerWidth >= 1024 ? 36 : 20;
+    const targets = [];
+    let offsetWithinCol = 0;
+
+    for (let i = 0; i < slots.length; i += 1) {
+      targets.push(Math.max(0, colTop + offsetWithinCol - (116 + i * 12)));
+      offsetWithinCol += slots[i].offsetHeight + gapPx;
+    }
+    return targets;
+  }
 
   function setActiveQaStep(activeIndex) {
     const progressWrap = document.querySelector('[data-qa-progress]');
@@ -89,7 +118,94 @@ export function initStickyProcess() {
     const prevBtn = wb.querySelector('[data-action="wb-prev"]');
     const nextBtn = wb.querySelector('[data-action="wb-next"]');
     if (prevBtn) prevBtn.disabled = clamped === 0;
-    if (nextBtn) nextBtn.disabled = clamped === total - 1;
+    if (nextBtn) {
+      nextBtn.disabled = false;
+      if (clamped === total - 1) {
+        nextBtn.innerHTML = `
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2.5 8a5.5 5.5 0 1 1 1.4 3.7" />
+            <path d="M2.5 4.5V8h3.5" />
+          </svg>
+          <span>Start forfra</span>
+        `;
+      } else {
+        nextBtn.innerHTML = '<span>Næste trin</span><span aria-hidden="true">&rarr;</span>';
+      }
+    }
+  }
+
+  function resetActiveSandbox() {
+    const wb = document.querySelector('[data-workbench]');
+    const activeStep = Number(wb?.dataset.activeStep || 0);
+
+    if (activeStep === 0) {
+      const defaults = new Set(['forside', 'admin', 'kontakt']);
+      const allBtns = document.querySelectorAll('[data-action="toggle-sitemap-module"]');
+      allBtns.forEach((btn) => {
+        const id = btn.dataset.moduleId;
+        const on = defaults.has(id);
+        btn.setAttribute('aria-pressed', String(on));
+        const node = document.querySelector(`[data-sitemap-node="${id}"]`);
+        if (node) node.dataset.active = String(on);
+      });
+      const countEl = document.querySelector('[data-sitemap-count]');
+      if (countEl) countEl.textContent = `3 / ${allBtns.length} moduler valgt`;
+      return;
+    }
+
+    if (activeStep === 1) {
+      const frame = document.querySelector('[data-reflow-frame]');
+      if (frame) {
+        frame.dataset.device = 'desktop';
+        frame.dataset.density = 'airy';
+      }
+      document.querySelectorAll('[data-action="set-preview-device"]').forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.device === 'desktop'));
+      });
+      const densityBtn = document.querySelector('[data-action="toggle-preview-density"]');
+      if (densityBtn) {
+        densityBtn.setAttribute('aria-pressed', 'false');
+        const label = densityBtn.querySelector('[data-density-label]');
+        if (label) label.textContent = 'Luftig';
+      }
+      return;
+    }
+
+    if (activeStep === 2) {
+      const defaultMsg = 'Stalddørssalg lørdag kl. 10-14';
+      const input = document.querySelector('[data-cms-headline-input]');
+      const liveHeadline = document.querySelector('[data-cms-live-headline]');
+      if (input) input.value = defaultMsg;
+      if (liveHeadline) liveHeadline.textContent = defaultMsg;
+
+      const statusBtn = document.querySelector('[data-action="toggle-demo-status"]');
+      if (statusBtn) {
+        statusBtn.setAttribute('aria-pressed', 'false');
+        const dotEl = statusBtn.querySelector('[data-demo-status-dot]');
+        const textEl = statusBtn.querySelector('[data-demo-status-text]');
+        if (textEl) textEl.textContent = 'Åben';
+        if (dotEl) {
+          dotEl.classList.add('bg-emerald-400');
+          dotEl.classList.remove('bg-[var(--ink-muted)]');
+        }
+      }
+      const liveBadge = document.querySelector('[data-cms-live-badge]');
+      const liveBadgeText = document.querySelector('[data-cms-live-badge-text]');
+      if (liveBadge) liveBadge.dataset.soldOut = 'false';
+      if (liveBadgeText) liveBadgeText.textContent = 'Åben nu';
+      return;
+    }
+
+    if (activeStep === 3) {
+      const allChecks = Array.from(
+        document.querySelectorAll('[data-action="toggle-ownership-check"]')
+      );
+      allChecks.forEach((btn) => btn.setAttribute('aria-pressed', 'true'));
+      const bar = document.querySelector('[data-ownership-bar]');
+      const label = document.querySelector('[data-ownership-label]');
+      if (bar) bar.style.width = '100%';
+      if (label) label.textContent = `${allChecks.length}/${allChecks.length} klar · 100 % dit ejerskab`;
+    }
   }
 
   function mountAnimations() {
@@ -108,8 +224,17 @@ export function initStickyProcess() {
         end: 'bottom 72%',
         onUpdate(self) {
           const p = self.progress;
-          const activeIdx = Math.min(total - 1, Math.floor(p * total));
-          setActiveQaStep(activeIdx);
+          if (!isJumpingQa) {
+            const targets = getQaSlotTargets();
+            const currentY = window.scrollY;
+            let activeIdx = 0;
+            for (let i = 0; i < targets.length; i += 1) {
+              if (currentY >= targets[i] - 90) {
+                activeIdx = i;
+              }
+            }
+            setActiveQaStep(activeIdx);
+          }
 
           if (prefersReducedMotion) return;
 
@@ -177,27 +302,33 @@ export function initStickyProcess() {
   }
 
   function handleClick(event) {
-    // 1. Hop til valgt kort fra venstre #ydelser fremdriftsindikator (bruger ikke-sticky kolonne-offset)
+    // 1. Hop til valgt kort fra venstre #ydelser fremdriftsindikator (delt ikke-sticky target-beregning + Lenis)
     const jumpBtn = event.target.closest('[data-action="jump-qa-card"]');
     if (jumpBtn) {
       const idx = Number(jumpBtn.dataset.qaIndex);
-      const column = document.querySelector('.qa-stack-column');
-      const slots = Array.from(document.querySelectorAll('[data-qa-slot]'));
-      if (column && slots[idx]) {
-        const colTop = column.getBoundingClientRect().top + window.scrollY;
-        const gapPx = window.innerWidth >= 1024 ? 36 : 20;
-        let offsetWithinCol = 0;
-        for (let i = 0; i < idx; i += 1) {
-          offsetWithinCol += slots[i].offsetHeight + gapPx;
-        }
-        const targetTop = colTop + offsetWithinCol - (116 + idx * 12);
+      const targets = getQaSlotTargets();
+      if (typeof targets[idx] === 'number') {
+        const targetTop = targets[idx];
+
+        isJumpingQa = true;
         setActiveQaStep(idx);
-        window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+        if (jumpLockTimer) window.clearTimeout(jumpLockTimer);
+        jumpLockTimer = window.setTimeout(() => {
+          isJumpingQa = false;
+        }, 1200);
+
+        if (window.__portfolioLenisActive) {
+          window.dispatchEvent(
+            new CustomEvent('portfolio:scroll-to-y', { detail: { top: targetTop } })
+          );
+        } else {
+          window.scrollTo({ top: targetTop, behavior: 'smooth' });
+        }
       }
       return;
     }
 
-    // 2. #tilgang arbejdsbænk: trin-tabs og Forrige / Næste trin
+    // 2. #tilgang arbejdsbænk: trin-tabs, Forrige / Næste trin / Start forfra og Nulstil
     const tabBtn = event.target.closest('[data-action="select-workbench-step"]');
     if (tabBtn) {
       const idx = Number(tabBtn.dataset.stepIndex);
@@ -216,8 +347,15 @@ export function initStickyProcess() {
 
     if (event.target.closest('[data-action="wb-next"]')) {
       const wb = document.querySelector('[data-workbench]');
+      const tabs = wb?.querySelectorAll('[data-action="select-workbench-step"]');
+      const total = tabs?.length || 4;
       const current = Number(wb?.dataset.activeStep || 0);
-      selectWorkbenchStep(current + 1);
+      selectWorkbenchStep(current >= total - 1 ? 0 : current + 1);
+      return;
+    }
+
+    if (event.target.closest('[data-action="wb-reset"]')) {
+      resetActiveSandbox();
       return;
     }
 
@@ -390,6 +528,7 @@ export function initStickyProcess() {
       document.removeEventListener('input', handleInput);
       document.removeEventListener('keydown', handleKeydown);
       if (feedbackTimer) window.clearTimeout(feedbackTimer);
+      if (jumpLockTimer) window.clearTimeout(jumpLockTimer);
       mm.revert();
       triggers.forEach((st) => st.kill());
       triggers.length = 0;

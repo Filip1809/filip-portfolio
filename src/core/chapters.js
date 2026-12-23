@@ -943,10 +943,10 @@ function renderWorkbenchSandbox(stepId) {
   }
 
   const handoverChecks = [
-    { id: 'github', label: 'Kode i dit eget GitHub-repo' },
-    { id: 'dns', label: 'Domæne og DNS i dit navn' },
+    { id: 'code', label: 'Du ejer selv hele koden' },
+    { id: 'domain', label: 'Dit eget domæne i dit navn' },
     { id: 'nolock', label: '0 kr./md. i fast binding' },
-    { id: 'clean', label: 'Ren kode uden tunge plugins' },
+    { id: 'clean', label: 'Hurtig kode uden tunge plugins' },
   ];
 
   return `
@@ -1186,8 +1186,25 @@ function renderProcessChapter() {
 
             <!-- Højre kolonne: Spilbar Vanilla JS-sandkasse -->
             <div class="border-t border-[var(--border-subtle)] p-5 sm:p-7 lg:col-span-7 lg:border-t-0 lg:border-l">
-              <div class="wb-sandbox-frame h-full p-4 sm:p-5">
-                ${sandboxPanelsMarkup}
+              <div class="wb-sandbox-frame flex h-full flex-col justify-between p-4 sm:p-5">
+                <div>
+                  ${sandboxPanelsMarkup}
+                </div>
+
+                <div class="mt-4 flex items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-3">
+                  <span class="text-[11px] text-[var(--ink-muted)]">Interaktiv forhåndsvisning</span>
+                  <button
+                    type="button"
+                    data-action="wb-reset"
+                    class="ui-control-radius inline-flex min-h-[32px] items-center gap-1.5 border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-semibold text-[var(--ink-secondary)] transition-colors hover:border-[var(--card-accent)] hover:text-[var(--ink-primary)]"
+                  >
+                    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M2.5 8a5.5 5.5 0 1 1 1.4 3.7" />
+                      <path d="M2.5 4.5V8h3.5" />
+                    </svg>
+                    <span>Nulstil</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
