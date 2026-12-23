@@ -14,8 +14,15 @@ export function initStickyProcess() {
   let feedbackTimer = null;
 
   function setActiveQaStep(activeIndex) {
+    const progressWrap = document.querySelector('[data-qa-progress]');
     const counter = document.querySelector('[data-qa-progress-counter]');
     const pills = document.querySelectorAll('[data-action="jump-qa-card"]');
+    const activePill = pills[activeIndex];
+    const activeAccent = activePill?.dataset.accent || 'cobalt';
+
+    if (progressWrap) {
+      progressWrap.dataset.accent = activeAccent;
+    }
     if (counter) {
       counter.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(pills.length || 4).padStart(2, '0')}`;
     }

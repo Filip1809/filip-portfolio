@@ -1,40 +1,47 @@
-export const SERVICES_QA_ITEMS = [
+export const SERVICES_ITEMS = [
   {
     num: '01',
+    accent: 'cobalt',
     icon: 'browser',
     tag: 'Til lokale virksomheder',
-    question: 'Kan du bygge en ny hjemmeside helt fra bunden?',
-    answer:
-      'Ja. Jeg bygger en hurtig og overskuelig side direkte til din forretning, uden standardtemaer der ligner naboen. Strukturen er skåret til fra start, så rigtige kunder straks finder priser, billeder og kontakt.',
-    tags: ['Bygget fra bunden', 'Hurtig indlæsning', 'Klar struktur'],
+    title: 'Hjemmesider fra bunden',
+    description:
+      'Hurtige, overskuelige sider kodet rent i HTML, CSS og JavaScript uden tunge færdigtemaer. Strukturen er skåret til fra start, så dine besøgende straks finder priser, billeder og kontakt.',
+    highlight: 'I praksis: En let, lynhurtig side der står skarpt på både computer og telefon uden plugins der går i stykker.',
+    tags: ['Ren kode', 'Hurtig indlæsning', 'Bygget til rigtige kunder'],
   },
   {
     num: '02',
+    accent: 'emerald',
     icon: 'sliders',
     tag: 'Slut med tunge CMS-systemer',
-    question: 'Kan jeg selv rette tekst, priser og billeder bagefter?',
-    answer:
-      'Ja, og det tager under et minut. Jeg bygger et enkelt dansk admin-panel med præcis de knapper, du bruger i hverdagen: ret en åbningstid, slå en vare udsolgt eller upload nye billeder, som automatisk komprimeres.',
-    tags: ['Dansk admin-panel', 'Opdateret på sekunder', '0 kr. i tema-gebyr'],
+    title: 'Eget dansk admin-panel',
+    description:
+      'Ret priser, tekst, billeder og lagerstatus selv på under et minut uden at ringe til en udvikler. Du får kun de få knapper og felter, du faktisk bruger i hverdagen, på almindeligt dansk.',
+    highlight: 'I praksis: Nye billeder komprimeres automatisk via Cloudinary, og ændringer slår igennem på siden med det samme.',
+    tags: ['Dansk admin-panel', 'Ret på 30 sek.', 'Ingen teknisk snilde'],
   },
   {
     num: '03',
+    accent: 'amber',
     icon: 'wrench',
     tag: 'Til konkrete opgaver',
-    question: 'Bygger du også mindre webværktøjer til hverdagen?',
-    answer:
-      'Ja. Hvis du bruger tid på et rodet regneark, manuelle forudbestillinger eller en prisberegner, bygger jeg et lille fokuseret værktøj direkte i browseren, der sparer klik og fejl hver eneste uge.',
-    tags: ['Forudbestilling & lister', 'Ren JavaScript', 'Ingen unødige klik'],
+    title: 'Små praktiske webværktøjer',
+    description:
+      'Skræddersyede beregnere, forudbestilling, tjeklister eller interne værktøjer der sparer tid i hverdagen. Perfekt når et rodet regneark eller manuelle mails begynder at stjæle for mange timer.',
+    highlight: 'I praksis: Et fokuseret værktøj direkte i browseren, bygget præcis omkring din egen arbejdsgang.',
+    tags: ['Tilpasset din drift', 'Ingen spildtid', 'Enkel betjening'],
   },
   {
     num: '04',
+    accent: 'coral',
     icon: 'shield',
     tag: 'Klare linjer fra start',
-    question: 'Det laver jeg ikke',
-    answer:
-      'Jeg lapper ikke på tunge WordPress-temaer fyldt med plugins, der går i stykker ved næste opdatering, og jeg binder dig ikke i dyre månedlige abonnementer. Du får ren kode og fuldt ejerskab fra dag ét.',
-    tags: ['Ingen tunge temaer', '0 kr./md.', 'Fuldt ejerskab'],
-    isBoundary: true,
+    title: 'Det laver jeg ikke',
+    description:
+      'Ingen tunge WordPress-temaer, ingen månedlige låse-abonnementer og intet uigennemskueligt bureau-sprog. Du ejer både domæne og kode fra dag ét og får altid lige ud besked på jævnt dansk.',
+    highlight: 'I praksis: Du betaler for løsningen én gang og er aldrig låst til et dyrt fast abonnement.',
+    tags: ['0 kr./md. låsning', 'Fuldt ejerskab', 'Klar snak'],
   },
 ];
 

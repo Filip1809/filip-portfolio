@@ -1,7 +1,7 @@
 import { CONTACT_CONFIG, SITE_PROFILE } from './site.js';
 import { escapeHtml, renderRollLabel } from './utils.js';
 import {
-  SERVICES_QA_ITEMS,
+  SERVICES_ITEMS,
   PROCESS_STEPS,
   FAQ_ITEMS,
 } from '../data/content.js';
@@ -553,14 +553,17 @@ function renderServiceIcon(iconKey) {
 }
 
 function renderServicesChapter() {
-  const qaStepPills = SERVICES_QA_ITEMS.map(
+  const firstAccent = SERVICES_ITEMS[0]?.accent || 'cobalt';
+
+  const serviceStepPills = SERVICES_ITEMS.map(
     (item, index) => `
       <button
         type="button"
         data-action="jump-qa-card"
         data-qa-index="${index}"
+        data-accent="${escapeHtml(item.accent)}"
         data-active="${index === 0}"
-        aria-label="Hop til svar ${escapeHtml(item.num)}"
+        aria-label="Hop til ydelse ${escapeHtml(item.num)}: ${escapeHtml(item.title)}"
         class="qa-progress-pill"
       >
         <span>${escapeHtml(item.num)}</span>
@@ -568,56 +571,42 @@ function renderServicesChapter() {
     `
   ).join('');
 
-  const qaCardsMarkup = SERVICES_QA_ITEMS.map(
+  const serviceCardsMarkup = SERVICES_ITEMS.map(
     (item, index) => `
       <div
         id="ydelser-kort-${index + 1}"
         data-qa-slot="${index}"
+        data-accent="${escapeHtml(item.accent)}"
         class="qa-stack-slot"
         style="--stack-index: ${index}"
       >
         <article
           data-qa-card="${index}"
-          class="qa-card p-6 sm:p-7 ${item.isBoundary ? 'qa-card-boundary' : ''}"
+          data-accent="${escapeHtml(item.accent)}"
+          class="qa-card service-accent-card p-6 sm:p-7"
         >
           <div class="flex items-center justify-between gap-3">
             <div class="flex items-center gap-2.5">
-              <span class="inline-flex h-7 items-center rounded-full border border-[var(--accent)]/45 bg-[var(--accent)]/12 px-2.5 text-xs font-bold text-[var(--accent-soft)]">
+              <span class="service-step-badge inline-flex h-7 items-center rounded-full px-2.5 text-xs font-bold">
                 ${escapeHtml(item.num)}
               </span>
-              <span class="inline-flex h-7 w-7 items-center justify-center rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-base)] text-[var(--ink-secondary)]">
+              <span class="service-icon-box inline-flex h-8 w-8 items-center justify-center rounded-[8px]">
                 ${renderServiceIcon(item.icon)}
               </span>
             </div>
             <span class="text-xs font-medium text-[var(--ink-muted)]">${escapeHtml(item.tag)}</span>
           </div>
 
-          <h3 class="mt-4 text-xl font-extrabold tracking-[-0.025em] text-[var(--ink-primary)] sm:text-2xl">
-            ${escapeHtml(item.question)}
+          <h3 class="mt-5 text-xl font-extrabold tracking-[-0.025em] text-[var(--ink-primary)] sm:text-2xl">
+            ${escapeHtml(item.title)}
           </h3>
 
-          <div class="mt-5 border-t border-[var(--border-subtle)] pt-5">
-            <div class="rounded-[9px] border border-[var(--border-subtle)] bg-[var(--bg-base)]/85 p-4 sm:p-5">
-              <div class="flex items-start gap-3.5">
-                <div class="mt-0.5 h-10 w-10 shrink-0 overflow-hidden rounded-full border border-[var(--accent)]/60 bg-[var(--bg-surface)]">
-                  <img
-                    src="${escapeHtml(SITE_PROFILE.portrait)}"
-                    alt="${escapeHtml(SITE_PROFILE.shortName)}"
-                    loading="lazy"
-                    decoding="async"
-                    class="h-full w-full object-cover object-top"
-                  />
-                </div>
-                <div class="min-w-0">
-                  <div class="text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--accent-soft)]">
-                    Filip
-                  </div>
-                  <p class="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-[15px]">
-                    ${escapeHtml(item.answer)}
-                  </p>
-                </div>
-              </div>
-            </div>
+          <p class="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-[15px]">
+            ${escapeHtml(item.description)}
+          </p>
+
+          <div class="service-highlight-line mt-5 rounded-[8px] px-4 py-3 text-xs leading-relaxed text-[var(--ink-secondary)] sm:text-[13px]">
+            ${escapeHtml(item.highlight)}
           </div>
 
           <div class="mt-5 flex flex-wrap gap-2">
@@ -647,7 +636,7 @@ function renderServicesChapter() {
           <!-- Fastlåst venstre side på desktop (>= 1024px) -->
           <div class="lg:sticky lg:top-[116px] lg:col-span-5 lg:self-start">
             <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">
-              Hvad jeg kan hjælpe med
+              Ydelser
             </p>
             <h2
               data-reveal
@@ -670,14 +659,19 @@ function renderServicesChapter() {
               </p>
             </div>
 
-            <!-- Aktiv fremdriftsindikator for kortstakken på desktop -->
-            <div class="mt-6 hidden lg:block" aria-label="Aktivt spørgsmål i oversigten">
+            <!-- Aktiv fremdriftsindikator for kortstakken på desktop (skifter farve med det aktive kort) -->
+            <div
+              data-qa-progress
+              data-accent="${escapeHtml(firstAccent)}"
+              class="mt-6 hidden lg:block"
+              aria-label="Aktiv ydelse i oversigten"
+            >
               <div class="mb-2 flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--ink-muted)]">
-                <span>Spørgsmål & svar</span>
-                <span data-qa-progress-counter class="text-[var(--accent-soft)]">01 / 04</span>
+                <span>Hvad jeg bygger</span>
+                <span data-qa-progress-counter class="qa-progress-counter">01 / 04</span>
               </div>
               <div class="qa-progress-bar grid grid-cols-4 gap-1.5 p-1">
-                ${qaStepPills}
+                ${serviceStepPills}
               </div>
             </div>
 
@@ -696,7 +690,7 @@ function renderServicesChapter() {
 
           <!-- Overlappende sticky kortstak på desktop, normal 1-kolonne på mobil -->
           <div class="qa-stack-column lg:col-span-7">
-            ${qaCardsMarkup}
+            ${serviceCardsMarkup}
 
             <!-- Mobil/tablet CTA under 4. kort (< 1024px) -->
             <div class="pt-4 lg:hidden">

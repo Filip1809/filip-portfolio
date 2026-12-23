@@ -697,15 +697,14 @@
 
 .tech-pill-icon {
   display: inline-flex;
-  height: 15px;
-  width: 15px;
+  height: 16px;
+  width: 16px;
   flex-shrink: 0;
-  color: var(--ink-muted);
-  transition: color 180ms ease;
 }
 
-.tech-pill:hover .tech-pill-icon {
-  color: var(--accent-soft);
+.tech-pill-icon svg {
+  height: 100%;
+  width: 100%;
 }
 
 @keyframes marqueeLoop {
@@ -717,12 +716,37 @@
   }
 }
 
-/* Fase 3, Trin 4: Overlappende Ydelser-kortstak, 4 proceskort med deep-cobalt hover-sweep, FAQ og animeret mobilmenu */
+/* Fase 3, Trin 4: Farvekodede Ydelser-kort i overlappende stak, 4 proceskort med deep-cobalt hover-sweep, FAQ og animeret mobilmenu */
+[data-accent="cobalt"] {
+  --card-accent: #5a8df2;
+  --card-accent-rgb: 90, 141, 242;
+}
+
+[data-accent="emerald"] {
+  --card-accent: #34d399;
+  --card-accent-rgb: 52, 211, 153;
+}
+
+[data-accent="amber"] {
+  --card-accent: #f59e0b;
+  --card-accent-rgb: 245, 158, 11;
+}
+
+[data-accent="coral"] {
+  --card-accent: #fb7185;
+  --card-accent-rgb: 251, 113, 133;
+}
+
 .qa-price-note {
   border-radius: var(--radius-card);
   border: 1px solid var(--border-subtle);
   background-color: rgba(27, 29, 34, 0.85);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.qa-progress-counter {
+  color: var(--card-accent, var(--accent-soft));
+  transition: color 220ms ease;
 }
 
 .qa-progress-bar {
@@ -738,10 +762,11 @@
   align-items: center;
   justify-content: center;
   border-radius: 6px;
+  border: 1px solid transparent;
   font-size: 0.75rem;
   font-weight: 700;
   color: var(--ink-muted);
-  transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
 }
 
 .qa-progress-pill:hover {
@@ -749,9 +774,10 @@
 }
 
 .qa-progress-pill[data-active="true"] {
-  background-color: var(--bg-elevated);
-  color: var(--accent-soft);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  background-color: rgba(var(--card-accent-rgb, 90, 141, 242), 0.14);
+  border-color: rgba(var(--card-accent-rgb, 90, 141, 242), 0.42);
+  color: var(--card-accent, var(--accent-soft));
+  box-shadow: inset 0 1px 0 rgba(var(--card-accent-rgb, 90, 141, 242), 0.28);
 }
 
 .qa-stack-column {
@@ -780,16 +806,43 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
     0 14px 32px rgba(0, 0, 0, 0.34);
   transform-origin: center top;
-  transition: border-color 180ms ease;
+  transition: border-color 200ms ease;
 }
 
-.qa-card:hover {
-  border-color: var(--border-strong);
+.service-accent-card {
+  background:
+    radial-gradient(
+      ellipse 72% 58% at 92% 0%,
+      rgba(var(--card-accent-rgb, 90, 141, 242), 0.11) 0%,
+      transparent 72%
+    ),
+    var(--bg-surface);
+  border-color: rgba(var(--card-accent-rgb, 90, 141, 242), 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(var(--card-accent-rgb, 90, 141, 242), 0.36),
+    0 14px 34px rgba(0, 0, 0, 0.36);
 }
 
-.qa-card-boundary {
-  border-color: var(--border-strong);
-  background-color: #17191f;
+.service-accent-card:hover {
+  border-color: rgba(var(--card-accent-rgb, 90, 141, 242), 0.48);
+}
+
+.service-step-badge {
+  border: 1px solid rgba(var(--card-accent-rgb, 90, 141, 242), 0.42);
+  background-color: rgba(var(--card-accent-rgb, 90, 141, 242), 0.12);
+  color: var(--card-accent, var(--accent-soft));
+}
+
+.service-icon-box {
+  border: 1px solid rgba(var(--card-accent-rgb, 90, 141, 242), 0.3);
+  background-color: rgba(var(--card-accent-rgb, 90, 141, 242), 0.1);
+  color: var(--card-accent, var(--accent-soft));
+}
+
+.service-highlight-line {
+  border: 1px solid var(--border-subtle);
+  border-left: 2px solid var(--card-accent, var(--accent));
+  background-color: rgba(20, 21, 24, 0.72);
 }
 
 /* Blød animeret fuldskærms-mobilmenu */
