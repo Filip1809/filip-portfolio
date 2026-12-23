@@ -79,7 +79,7 @@ export function initSmoothScroll() {
 
     event.preventDefault();
     event.stopImmediatePropagation();
-    const offset = targetId === 'top' ? 0 : -80;
+    const offset = targetId === 'top' ? 0 : -108;
     lenis.scrollTo(targetEl, { offset });
   }
 

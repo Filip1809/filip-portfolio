@@ -430,6 +430,13 @@ export function initCore(root) {
     }
   }
 
+  function syncHeaderScroll() {
+    const header = root.querySelector('[data-site-header]');
+    if (!header) return;
+    const currentY = lockedScrollY !== null ? lockedScrollY : window.scrollY;
+    header.dataset.scrolled = String(currentY >= 40);
+  }
+
   function render(restoreScroll = true) {
     clearShowcaseTimers(root);
 
@@ -441,6 +448,7 @@ export function initCore(root) {
     `;
 
     syncScrollLock(restoreScroll);
+    syncHeaderScroll();
     setupShowcases(root);
   }
 
@@ -565,6 +573,7 @@ export function initCore(root) {
   modalRoot?.addEventListener('click', handleClick);
   root.addEventListener('submit', handleContactSubmit);
   window.addEventListener('keydown', handleKeydown);
+  window.addEventListener('scroll', syncHeaderScroll, { passive: true });
 
   render();
   renderModal(false);

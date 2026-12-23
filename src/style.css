@@ -51,6 +51,16 @@
     color: #ffffff;
   }
 
+  #arbejde,
+  #damsgaard-galloway,
+  #skovbryn-gaardbutik,
+  #ydelser,
+  #tilgang,
+  #om-mig,
+  #kontakt {
+    scroll-margin-top: 108px;
+  }
+
   button:not(:disabled),
   [role="button"] {
     cursor: pointer;
@@ -84,11 +94,23 @@
   line-height: 1.07;
 }
 
-/* Svævende desktop-topbar med 1px topkant-highlight og centreret portræt */
+/* Åben topbar ved load -> kompakt w-fit mørk dock med 1px topkant-highlight ved scroll */
 .floating-nav-pill {
+  background-color: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+  transition:
+    background-color 240ms ease,
+    border-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+[data-site-header][data-scrolled="true"] .floating-nav-pill {
+  background-color: rgba(24, 26, 32, 0.96);
+  border-color: var(--border-subtle);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 12px 32px rgba(0, 0, 0, 0.42);
+    0 12px 32px rgba(0, 0, 0, 0.44);
 }
 
 .nav-avatar-ring {
@@ -139,6 +161,10 @@
 .btn-primary:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+.btn-pill {
+  border-radius: 9999px;
 }
 
 .btn-secondary {
@@ -293,13 +319,15 @@
   color: var(--accent-soft);
 }
 
-/* Skulpturel diagonal Cobalt Blue lysbølge hen over #top (Fase 3, Trin 2) */
+/* Skulpturel diagonal Cobalt Blue lysbølge hen over #top med blød bundfade (Fase 3, Trin 2) */
 .hero-aurora-layer {
   position: absolute;
   inset: 0;
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 66%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 66%, transparent 100%);
 }
 
 .hero-wave {
@@ -308,15 +336,31 @@
   will-change: transform;
 }
 
+.hero-wave-upper {
+  left: -14%;
+  right: -12%;
+  top: -10%;
+  height: min(380px, 46vw);
+  background: radial-gradient(
+    ellipse 66% 48% at 38% 42%,
+    rgba(24, 48, 104, 0.32) 0%,
+    rgba(74, 118, 210, 0.1) 46%,
+    transparent 74%
+  );
+  filter: blur(84px);
+  transform: rotate(-13deg);
+  animation: waveDriftUpper 30s ease-in-out infinite alternate;
+}
+
 .hero-wave-navy {
   left: -18%;
   right: -14%;
-  bottom: -26%;
-  height: min(460px, 56vw);
+  bottom: -14%;
+  height: min(440px, 52vw);
   background: radial-gradient(
-    ellipse 76% 52% at 54% 58%,
-    rgba(20, 48, 112, 0.54) 0%,
-    rgba(18, 40, 92, 0.26) 48%,
+    ellipse 76% 52% at 54% 56%,
+    rgba(20, 48, 112, 0.52) 0%,
+    rgba(18, 40, 92, 0.24) 48%,
     transparent 74%
   );
   filter: blur(74px);
@@ -327,12 +371,12 @@
 .hero-wave-cobalt {
   left: -10%;
   right: -16%;
-  bottom: -18%;
-  height: min(340px, 44vw);
+  bottom: -8%;
+  height: min(320px, 42vw);
   background: radial-gradient(
     ellipse 70% 44% at 62% 52%,
-    rgba(90, 141, 242, 0.28) 0%,
-    rgba(90, 141, 242, 0.11) 46%,
+    rgba(90, 141, 242, 0.26) 0%,
+    rgba(90, 141, 242, 0.1) 46%,
     transparent 72%
   );
   filter: blur(56px);
@@ -343,12 +387,12 @@
 .hero-wave-highlight {
   left: 4%;
   right: -12%;
-  bottom: -8%;
-  height: min(170px, 24vw);
+  bottom: 2%;
+  height: min(160px, 22vw);
   background: radial-gradient(
     ellipse 64% 38% at 66% 50%,
-    rgba(196, 218, 255, 0.16) 0%,
-    rgba(122, 167, 224, 0.05) 48%,
+    rgba(196, 218, 255, 0.14) 0%,
+    rgba(122, 167, 224, 0.04) 48%,
     transparent 74%
   );
   filter: blur(36px);
@@ -360,9 +404,9 @@
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    ellipse 58% 52% at 50% 42%,
-    rgba(20, 21, 24, 0.52) 0%,
-    transparent 75%
+    ellipse 56% 48% at 50% 44%,
+    rgba(20, 21, 24, 0.46) 0%,
+    transparent 74%
   );
 }
 
@@ -372,18 +416,15 @@
   opacity: 0.05;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-  -webkit-mask-image: linear-gradient(
-    180deg,
-    transparent 0%,
-    rgba(0, 0, 0, 0.45) 42%,
-    rgba(0, 0, 0, 0.9) 100%
-  );
-  mask-image: linear-gradient(
-    180deg,
-    transparent 0%,
-    rgba(0, 0, 0, 0.45) 42%,
-    rgba(0, 0, 0, 0.9) 100%
-  );
+}
+
+@keyframes waveDriftUpper {
+  0% {
+    transform: rotate(-13deg) translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: rotate(-11deg) translate3d(24px, 14px, 0) scale(1.05);
+  }
 }
 
 @keyframes waveDriftNavy {

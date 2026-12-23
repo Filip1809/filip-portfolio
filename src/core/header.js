@@ -44,7 +44,11 @@ export function renderHeader(state) {
     .join('');
 
   return `
-    <header class="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[#141518] md:pointer-events-none md:top-4 md:border-b-0 md:bg-transparent md:px-6">
+    <header
+      data-site-header
+      data-scrolled="false"
+      class="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[#141518] md:pointer-events-none md:top-4 md:border-b-0 md:bg-transparent md:px-6"
+    >
       <!-- Mobil topbar (< md) -->
       <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-8 md:hidden">
         <a
@@ -67,9 +71,9 @@ export function renderHeader(state) {
         </button>
       </div>
 
-      <!-- Svævende mørk desktop-topbar med centreret cirkulært portræt (md+) -->
-      <div class="floating-nav-pill pointer-events-auto mx-auto hidden max-w-[680px] items-center justify-between gap-4 rounded-full border border-[var(--border-subtle)] bg-[#181a20] px-5 py-2 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-5 lg:max-w-[720px] lg:px-6">
-        <nav aria-label="Venstre navigation" class="flex items-center justify-start gap-6">
+      <!-- Åben desktop-topbar ved load -> kompakt w-fit mørk dock ved scroll (md+) -->
+      <div class="floating-nav-pill pointer-events-auto mx-auto hidden w-fit items-center gap-7 rounded-full px-5 py-2 md:flex lg:gap-9 lg:px-6">
+        <nav aria-label="Venstre navigation" class="flex items-center gap-6 lg:gap-7">
           <a
             href="#arbejde"
             data-action="scroll-to"
@@ -93,9 +97,9 @@ export function renderHeader(state) {
           data-action="scroll-to"
           data-target="top"
           aria-label="Filip Damsgaard, til toppen"
-          class="nav-avatar-trigger relative flex items-center justify-center rounded-full"
+          class="nav-avatar-trigger relative flex shrink-0 items-center justify-center rounded-full"
         >
-          <span class="nav-avatar-ring block h-10 w-10 overflow-hidden rounded-full border border-[var(--border-subtle)] bg-[var(--bg-base)]">
+          <span class="nav-avatar-ring block h-11 w-11 overflow-hidden rounded-full border border-[var(--border-subtle)] bg-[var(--bg-base)]">
             <img
               src="${escapeHtml(SITE_PROFILE.portrait)}"
               alt="${escapeHtml(SITE_PROFILE.shortName)}"
@@ -106,7 +110,7 @@ export function renderHeader(state) {
           </span>
         </a>
 
-        <div class="flex items-center justify-end gap-6">
+        <div class="flex items-center gap-6 lg:gap-7">
           <a
             href="#om-mig"
             data-action="scroll-to"
@@ -119,7 +123,7 @@ export function renderHeader(state) {
             href="#kontakt"
             data-action="scroll-to"
             data-target="kontakt"
-            class="btn-primary rounded-full px-4 py-2 text-xs"
+            class="btn-primary btn-pill px-5 py-2 text-xs"
           >
             ${renderRollLabel('Kontakt')}
           </a>

@@ -131,19 +131,20 @@ function renderOpeningChapter() {
     >
       <div data-module-slot="hero-ambient" aria-hidden="true"></div>
 
-      <div class="relative z-10 mx-auto flex max-w-4xl flex-col items-center justify-center px-5 pt-16 pb-16 text-center sm:px-8 sm:pt-24 sm:pb-24 lg:min-h-[80vh] lg:pt-24 lg:pb-20">
+      <div class="relative z-10 mx-auto flex max-w-5xl flex-col items-center justify-center px-5 pt-16 pb-16 text-center sm:px-8 sm:pt-24 sm:pb-24 lg:min-h-[80vh] lg:pt-24 lg:pb-20">
         <p
           data-reveal
           data-hero-enter
-          class="text-xs font-semibold tracking-[0.06em] text-[var(--ink-muted)]"
+          class="inline-flex items-center gap-2 text-xs font-medium tracking-[0.04em] text-[var(--ink-secondary)]"
         >
-          Filip Damsgaard · Webudvikler
+          <span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+          <span>Filip Damsgaard · Webudvikler</span>
         </p>
 
         <h1
           data-reveal
           data-hero-enter
-          class="hero-sentence-headline mt-6 max-w-3xl text-[clamp(2.25rem,5.4vw,4.35rem)] font-extrabold tracking-[-0.035em] text-[var(--ink-primary)]"
+          class="hero-sentence-headline mt-6 max-w-4xl text-[clamp(2.15rem,4.7vw,3.95rem)] font-extrabold tracking-[-0.035em] text-[var(--ink-primary)]"
         >
           En hjemmeside burde være nemmere at opdatere end et
           <em class="font-bold italic text-[var(--accent-soft)]">regneark</em>.
@@ -184,7 +185,7 @@ function renderStatementChapter() {
     <section
       id="statement"
       data-scroll-chapter="statement"
-      class="border-t border-[var(--border-subtle)]"
+      class="bg-[var(--bg-base)]"
     >
       <div class="mx-auto max-w-4xl px-5 py-20 sm:px-8 sm:py-28 lg:py-36">
         <p
