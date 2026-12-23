@@ -58,7 +58,19 @@
   #tilgang,
   #om-mig,
   #kontakt {
-    scroll-margin-top: 108px;
+    scroll-margin-top: 16px;
+  }
+
+  @media (min-width: 768px) {
+    #arbejde,
+    #damsgaard-galloway,
+    #skovbryn-gaardbutik,
+    #ydelser,
+    #tilgang,
+    #om-mig,
+    #kontakt {
+      scroll-margin-top: 0px;
+    }
   }
 
   button:not(:disabled),

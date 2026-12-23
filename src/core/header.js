@@ -47,7 +47,7 @@ export function renderHeader(state) {
     <header
       data-site-header
       data-scrolled="false"
-      class="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[#141518] md:pointer-events-none md:top-4 md:border-b-0 md:bg-transparent md:px-6"
+      class="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[#141518] md:fixed md:inset-x-0 md:top-4 md:pointer-events-none md:border-b-0 md:bg-transparent md:px-6"
     >
       <!-- Mobil topbar (< md) -->
       <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-8 md:hidden">
