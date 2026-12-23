@@ -732,7 +732,7 @@ function renderWorkbenchSandbox(stepId) {
           <span data-sitemap-count class="rounded-full border border-[var(--accent)]/40 bg-[var(--accent)]/12 px-2.5 py-0.5 text-[11px] font-bold text-[var(--accent-soft)]">3 / 4 moduler valgt</span>
         </div>
 
-        <div class="mt-4 grid gap-2 sm:grid-cols-2">
+        <div class="mt-3 grid grid-cols-2 gap-1.5 sm:mt-4 sm:gap-2">
           ${modules
             .map(
               (mod) => `
@@ -741,10 +741,10 @@ function renderWorkbenchSandbox(stepId) {
                 data-action="toggle-sitemap-module"
                 data-module-id="${mod.id}"
                 aria-pressed="${mod.active}"
-                class="wb-toggle-chip flex min-h-[44px] items-center justify-between gap-2 px-3 py-2 text-left text-xs font-semibold"
+                class="wb-toggle-chip flex min-h-[40px] items-center justify-between gap-2 px-2.5 py-1.5 text-left text-[11px] font-semibold sm:min-h-[44px] sm:px-3 sm:py-2 sm:text-xs"
               >
-                <span>${escapeHtml(mod.label)}</span>
-                <span class="wb-chip-dot" aria-hidden="true"></span>
+                <span class="truncate">${escapeHtml(mod.label)}</span>
+                <span class="wb-chip-dot shrink-0" aria-hidden="true"></span>
               </button>
             `
             )
@@ -752,20 +752,20 @@ function renderWorkbenchSandbox(stepId) {
         </div>
 
         <!-- Mini visuelt sitemap-diagram -->
-        <div class="mt-5 rounded-[9px] border border-[var(--border-subtle)] bg-[var(--bg-surface)]/75 p-4">
+        <div class="mt-3 rounded-[9px] border border-[var(--border-subtle)] bg-[var(--bg-surface)]/75 p-2.5 sm:mt-5 sm:p-4">
           <div class="flex flex-col items-center">
             <div class="rounded-[6px] border border-[var(--accent)]/60 bg-[var(--accent)]/15 px-3 py-1 text-[11px] font-bold text-[var(--ink-primary)]">
               ditdomæne.dk
             </div>
-            <div class="h-4 w-px bg-[var(--border-strong)]" aria-hidden="true"></div>
-            <div class="grid w-full grid-cols-2 gap-2 sm:grid-cols-4">
+            <div class="h-3 w-px bg-[var(--border-strong)] sm:h-4" aria-hidden="true"></div>
+            <div class="grid w-full grid-cols-2 gap-1.5 sm:grid-cols-4 sm:gap-2">
               ${modules
                 .map(
                   (mod) => `
                   <div
                     data-sitemap-node="${mod.id}"
                     data-active="${mod.active}"
-                    class="wb-sitemap-node rounded-[6px] border px-2 py-2 text-center"
+                    class="wb-sitemap-node rounded-[6px] border px-2 py-1.5 text-center sm:py-2"
                   >
                     <div class="text-[10px] font-bold text-[var(--ink-primary)]">${escapeHtml(mod.path)}</div>
                     <div class="mt-0.5 truncate text-[10px] text-[var(--ink-muted)]">${escapeHtml(mod.label)}</div>
@@ -873,14 +873,14 @@ function renderWorkbenchSandbox(stepId) {
           </span>
         </div>
 
-        <div class="mt-4 grid gap-3.5 sm:grid-cols-2">
+        <div class="mt-3 grid gap-2.5 sm:mt-4 sm:grid-cols-2 sm:gap-3.5">
           <!-- Venstre mini-rude: Admin-kontrol -->
-          <div class="rounded-[9px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5">
+          <div class="rounded-[9px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2.5 sm:p-3.5">
             <div class="text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">
               Dit admin-panel
             </div>
 
-            <label for="wb-cms-input" class="mt-3 block text-[11px] font-semibold text-[var(--ink-secondary)]">
+            <label for="wb-cms-input" class="mt-2 block text-[11px] font-semibold text-[var(--ink-secondary)] sm:mt-3">
               Dagens besked på forsiden
             </label>
             <input
@@ -889,14 +889,14 @@ function renderWorkbenchSandbox(stepId) {
               maxlength="40"
               value="Stalddørssalg lørdag kl. 10-14"
               data-cms-headline-input
-              class="ws-input mt-1.5 !py-2 !text-xs"
+              class="ws-input mt-1 !py-1.5 !text-xs sm:mt-1.5 sm:!py-2"
             />
 
             <button
               type="button"
               data-action="toggle-demo-status"
               aria-pressed="false"
-              class="demo-status-switch mt-3 flex min-h-[44px] w-full items-center justify-between gap-2 rounded-[7px] border border-[var(--border-strong)] bg-[var(--bg-base)] px-3 py-2 text-left transition-colors hover:border-emerald-400"
+              class="demo-status-switch mt-2 flex min-h-[40px] w-full items-center justify-between gap-2 rounded-[7px] border border-[var(--border-strong)] bg-[var(--bg-base)] px-3 py-1.5 text-left transition-colors hover:border-emerald-400 sm:mt-3 sm:min-h-[44px] sm:py-2"
             >
               <span class="min-w-0">
                 <span class="block text-[10px] font-bold uppercase tracking-[0.1em] text-[var(--ink-muted)]">Status</span>
@@ -912,9 +912,9 @@ function renderWorkbenchSandbox(stepId) {
           </div>
 
           <!-- Højre mini-rude: Live forside-visning -->
-          <div class="flex flex-col justify-between rounded-[9px] border border-[var(--border-subtle)] bg-[var(--bg-base)] p-3.5">
+          <div class="flex flex-col justify-between rounded-[9px] border border-[var(--border-subtle)] bg-[var(--bg-base)] p-2.5 sm:p-3.5">
             <div>
-              <div class="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
+              <div class="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2 sm:pb-2.5">
                 <span class="text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">Live forside</span>
                 <span
                   data-cms-live-badge
@@ -926,20 +926,20 @@ function renderWorkbenchSandbox(stepId) {
                 </span>
               </div>
 
-              <div class="mt-3.5">
+              <div class="mt-2 sm:mt-3.5">
                 <div class="text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--ink-muted)]">
                   Aktuelt på gården
                 </div>
                 <p
                   data-cms-live-headline
-                  class="mt-1.5 text-sm font-bold leading-snug text-[var(--ink-primary)]"
+                  class="mt-1 text-sm font-bold leading-snug text-[var(--ink-primary)] sm:mt-1.5"
                 >
                   Stalddørssalg lørdag kl. 10-14
                 </p>
               </div>
             </div>
 
-            <div class="mt-4 border-t border-[var(--border-subtle)] pt-2.5 text-[10px] text-[var(--ink-muted)]">
+            <div class="mt-2.5 hidden border-t border-[var(--border-subtle)] pt-2.5 text-[10px] text-[var(--ink-muted)] sm:mt-4 sm:block">
               Opdaterer øjeblikkeligt på hvert tastetryk
             </div>
           </div>
@@ -970,7 +970,7 @@ function renderWorkbenchSandbox(stepId) {
         ></div>
       </div>
 
-      <div class="mt-4 space-y-2">
+      <div class="mt-3 space-y-1.5 sm:mt-4 sm:space-y-2">
         ${handoverChecks
           .map(
             (check) => `
@@ -979,7 +979,7 @@ function renderWorkbenchSandbox(stepId) {
               data-action="toggle-ownership-check"
               data-check-id="${check.id}"
               aria-pressed="true"
-              class="wb-check-row flex min-h-[44px] w-full items-center justify-between gap-3 rounded-[8px] border px-3.5 py-2 text-left text-xs font-semibold"
+              class="wb-check-row flex min-h-[38px] w-full items-center justify-between gap-3 rounded-[8px] border px-3 py-1.5 text-left text-xs font-semibold sm:min-h-[44px] sm:px-3.5 sm:py-2"
             >
               <span>${escapeHtml(check.label)}</span>
               <span class="wb-check-box inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px]" aria-hidden="true">
@@ -1012,9 +1012,9 @@ function renderProcessChapter() {
         data-step-index="${index}"
         data-accent="${escapeHtml(step.accent)}"
         data-active="${index === 0}"
-        class="wb-timeline-tab flex min-h-[44px] items-center gap-2 px-2.5 py-2 text-left sm:min-h-[48px] sm:gap-2.5 sm:px-3.5 sm:py-2.5"
+        class="wb-timeline-tab flex min-h-[40px] items-center gap-1.5 px-2.5 py-1.5 text-left sm:min-h-[48px] sm:gap-2.5 sm:px-3.5 sm:py-2.5"
       >
-        <span class="wb-tab-num inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold">
+        <span class="wb-tab-num inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold sm:h-6 sm:w-6 sm:text-[11px]">
           ${escapeHtml(step.num)}
         </span>
         <span class="text-xs font-bold tracking-[0.02em] sm:text-sm">${escapeHtml(step.tabLabel)}</span>
@@ -1032,23 +1032,26 @@ function renderProcessChapter() {
         data-active="${index === 0}"
         class="wb-panel ${index === 0 ? '' : 'hidden'}"
       >
-        <div class="flex flex-wrap items-center gap-2.5">
-          <span class="service-step-badge inline-flex h-7 items-center rounded-full px-3 text-xs font-bold">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="service-step-badge inline-flex h-6 items-center rounded-full px-2.5 text-[11px] font-bold sm:h-7 sm:px-3 sm:text-xs">
             ${escapeHtml(step.num)} / 04
           </span>
-          <span class="inline-flex h-7 items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-base)] px-3 text-xs font-semibold text-[var(--ink-secondary)]">
+          <span class="inline-flex h-6 items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-base)] px-2.5 text-[11px] font-semibold text-[var(--ink-secondary)] sm:h-7 sm:px-3 sm:text-xs">
             ${escapeHtml(step.timeframe)}
           </span>
         </div>
 
-        <h3 class="mt-4 text-xl font-extrabold tracking-[-0.025em] text-[var(--ink-primary)] sm:mt-5 sm:text-2xl lg:text-[1.7rem]">
+        <h3 class="mt-2.5 text-lg font-extrabold tracking-[-0.025em] text-[var(--ink-primary)] sm:mt-5 sm:text-2xl lg:text-[1.7rem]">
           ${escapeHtml(step.title)}
         </h3>
-        <p class="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)] sm:mt-3 sm:text-[15px]">
+        <p class="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)] sm:hidden">
+          ${escapeHtml(step.shortText || step.text)}
+        </p>
+        <p class="mt-3 hidden text-sm leading-relaxed text-[var(--ink-secondary)] sm:block sm:text-[15px]">
           ${escapeHtml(step.text)}
         </p>
 
-        <div class="mt-5 border-t border-[var(--border-subtle)] pt-4 sm:mt-6 sm:pt-5">
+        <div class="mt-6 hidden border-t border-[var(--border-subtle)] pt-5 sm:block">
           <div class="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">
             Det får du i hånden:
           </div>
@@ -1121,7 +1124,7 @@ function renderProcessChapter() {
       data-scroll-chapter="craft"
       class="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/35"
     >
-      <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24 lg:py-28">
+      <div class="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-24 lg:py-28">
         <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div class="lg:col-span-8">
             <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">
@@ -1129,9 +1132,10 @@ function renderProcessChapter() {
             </p>
             <h2
               data-reveal
-              class="heading-agency mt-3 text-3xl text-[var(--ink-primary)] sm:text-4xl lg:text-[2.75rem]"
+              class="heading-agency mt-2 text-2xl leading-[1.12] text-[var(--ink-primary)] sm:mt-3 sm:text-4xl lg:text-[2.75rem]"
             >
-              Mindre støj. Mere tydelighed. Løsninger, der faktisk virker i praksis.
+              <span class="sm:hidden">Løsninger, der virker i praksis.</span>
+              <span class="hidden sm:inline">Mindre støj. Mere tydelighed. Løsninger, der faktisk virker i praksis.</span>
             </h2>
           </div>
           <p class="hidden text-sm leading-relaxed text-[var(--ink-secondary)] lg:col-span-4 lg:block">
@@ -1145,14 +1149,14 @@ function renderProcessChapter() {
           data-workbench
           data-active-step="0"
           data-accent="${escapeHtml(firstStep.accent)}"
-          class="mt-8 sm:mt-12"
+          class="mt-5 sm:mt-12"
         >
           <!-- Sammenhængende interaktiv trin-bjælke (01 til 04) -->
-          <div class="wb-timeline-shell p-1.5">
-            <div role="tablist" aria-label="Arbejdsproces i 4 trin" class="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+          <div class="wb-timeline-shell p-1 sm:p-1.5">
+            <div role="tablist" aria-label="Arbejdsproces i 4 trin" class="grid grid-cols-2 gap-1 sm:grid-cols-4 sm:gap-1.5">
               ${timelineTabsMarkup}
             </div>
-            <div class="mt-2 h-[3px] w-full overflow-hidden rounded-full bg-[var(--bg-base)]">
+            <div class="mt-1.5 h-[3px] w-full overflow-hidden rounded-full bg-[var(--bg-base)] sm:mt-2">
               <div
                 data-wb-progress-fill
                 class="wb-progress-fill h-full rounded-full"
@@ -1162,19 +1166,19 @@ function renderProcessChapter() {
           </div>
 
           <!-- Bred 50/50 scene -->
-          <div class="wb-stage mt-4 grid lg:grid-cols-12">
+          <div class="wb-stage mt-2.5 grid sm:mt-4 lg:grid-cols-12">
             <!-- Venstre kolonne: Trin-info og leverancer -->
-            <div class="flex flex-col justify-between p-5 sm:p-8 lg:col-span-5">
+            <div class="flex flex-col justify-between p-3.5 sm:p-8 lg:col-span-5">
               <div>
                 ${leftPanelsMarkup}
               </div>
 
-              <div class="mt-6 flex items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-5 sm:gap-3 lg:mt-8">
+              <div class="mt-3.5 flex items-center justify-between gap-1.5 border-t border-[var(--border-subtle)] pt-3 sm:mt-6 sm:gap-3 sm:pt-5 lg:mt-8">
                 <button
                   type="button"
                   data-action="wb-prev"
                   disabled
-                  class="ui-control-radius inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap border border-[var(--border-subtle)] bg-[var(--bg-base)] px-2.5 py-2 text-xs font-bold text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] disabled:cursor-not-allowed disabled:opacity-40 sm:flex-none sm:px-4"
+                  class="ui-control-radius inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap border border-[var(--border-subtle)] bg-[var(--bg-base)] px-2.5 py-1.5 text-xs font-bold text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] disabled:cursor-not-allowed disabled:opacity-40 sm:min-h-[44px] sm:flex-none sm:px-4 sm:py-2"
                 >
                   <span aria-hidden="true">&larr;</span>
                   <span>Forrige</span>
@@ -1183,7 +1187,7 @@ function renderProcessChapter() {
                   type="button"
                   data-action="wb-reset"
                   aria-label="Nulstil dette trin"
-                  class="ui-control-radius inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-2 text-xs font-bold text-[var(--ink-secondary)] transition-colors hover:border-[var(--card-accent)] hover:text-[var(--ink-primary)] sm:flex-none sm:px-4"
+                  class="ui-control-radius inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs font-bold text-[var(--ink-secondary)] transition-colors hover:border-[var(--card-accent)] hover:text-[var(--ink-primary)] sm:min-h-[44px] sm:flex-none sm:px-4 sm:py-2"
                 >
                   <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M2.5 8a5.5 5.5 0 1 1 1.4 3.7" />
@@ -1194,7 +1198,7 @@ function renderProcessChapter() {
                 <button
                   type="button"
                   data-action="wb-next"
-                  class="ui-control-radius inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap border border-[var(--border-strong)] bg-[var(--bg-base)] px-2.5 py-2 text-xs font-bold text-[var(--ink-primary)] transition-colors hover:border-[var(--card-accent)] sm:flex-none sm:px-4"
+                  class="ui-control-radius inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap border border-[var(--border-strong)] bg-[var(--bg-base)] px-2.5 py-1.5 text-xs font-bold text-[var(--ink-primary)] transition-colors hover:border-[var(--card-accent)] sm:min-h-[44px] sm:flex-none sm:px-4 sm:py-2"
                 >
                   <span>Næste<span class="hidden sm:inline"> trin</span></span>
                   <span aria-hidden="true">&rarr;</span>
@@ -1203,8 +1207,8 @@ function renderProcessChapter() {
             </div>
 
             <!-- Højre kolonne: Spilbar Vanilla JS-sandkasse -->
-            <div class="border-t border-[var(--border-subtle)] p-3 sm:p-7 lg:col-span-7 lg:border-t-0 lg:border-l">
-              <div class="wb-sandbox-frame h-full p-3.5 sm:p-5">
+            <div class="border-t border-[var(--border-subtle)] p-2.5 sm:p-7 lg:col-span-7 lg:border-t-0 lg:border-l">
+              <div class="wb-sandbox-frame h-full p-2.5 sm:p-5">
                 ${sandboxPanelsMarkup}
               </div>
             </div>

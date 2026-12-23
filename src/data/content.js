@@ -57,6 +57,7 @@ export const WORKBENCH_STEPS = [
     accent: 'cobalt',
     timeframe: 'Dag 1-2',
     title: 'Vi skærer opgaven ind til benet',
+    shortText: 'Kort snak om de få sider, der giver værdi. Slå moduler til og fra herunder.',
     text: 'Vi tager en kort, uformel snak om hvad dine kunder leder efter, og hvilke få sider der faktisk giver værdi. Prøv selv at slå moduler til og fra i oversigten.',
     deliverables: [
       'Klar sideoversigt uden fyldsider',
@@ -71,6 +72,7 @@ export const WORKBENCH_STEPS = [
     accent: 'amber',
     timeframe: 'Dag 3-5',
     title: 'Klikbar prototype i rigtig kode',
+    shortText: 'Klikbart testlink før opkobling. Skift mellem Desktop og Mobil herunder.',
     text: 'I stedet for statiske skitser får du hurtigt et rigtigt link, du kan klikke rundt i og teste på både skærm og telefon. Skift mellem Desktop og Mobil i forhåndsvisningen.',
     deliverables: [
       'Levende udkast på privat testlink',
@@ -85,6 +87,7 @@ export const WORKBENCH_STEPS = [
     accent: 'emerald',
     timeframe: 'Uge 2',
     title: 'Dit eget enkle danske admin-panel',
+    shortText: 'Skriv i feltet eller vip kontakten og se forsiden opdatere live.',
     text: 'Når design og tekst sidder i skabet, kobler jeg rigtige data og dit eget danske panel på. Skriv i feltet eller vip kontakten i demoen og se forsiden opdatere live.',
     deliverables: [
       'Kun de felter og knapper du bruger i hverdagen',
@@ -99,6 +102,7 @@ export const WORKBENCH_STEPS = [
     accent: 'coral',
     timeframe: 'Klar til drift',
     title: 'I drift uden binding eller låsning',
+    shortText: 'Du ejer selv hele koden og betaler 0 kr./md. i fast binding.',
     text: 'Når du har godkendt siden, går den live på dit eget domæne med fuld gennemsigtighed. Du ejer al koden selv og betaler 0 kr. om måneden i faste låse-gebyrer.',
     deliverables: [
       'Du ejer selv hele koden uden binding',
