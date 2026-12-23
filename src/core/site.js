@@ -2,8 +2,8 @@
 // KONTAKT- OG FORMULARKONFIGURATION (Opdatér disse to steder før lancering)
 // ============================================================================
 export const CONTACT_CONFIG = {
-  // 1. Indsæt din rigtige kontakt-e-mail her før lancering:
-  email: 'kontakt@filipdamsgaard.dk',
+  // 1. Kontakt-e-mail (bruges i mailto-link, Kopiér-knap og formular-beskeder):
+  email: 'Fdj@newlines.dk',
 
   // 2. Indsæt dit statiske formular-endpoint her før lancering:
   //    - Formspree: 'https://formspree.io/f/DIN-FORM-ID'
