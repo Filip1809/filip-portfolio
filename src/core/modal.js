@@ -33,7 +33,7 @@ export function renderProcessModal(project) {
         class="fixed inset-0 cursor-default"
       ></button>
 
-      <div class="relative z-10 max-h-[90vh] w-full max-w-2xl overflow-y-auto border border-[var(--border-strong)] bg-[var(--bg-surface)]">
+      <div class="ui-card-radius relative z-10 max-h-[90vh] w-full max-w-2xl overflow-y-auto border border-[var(--border-strong)] bg-[var(--bg-surface)]">
         <!-- Modal-top -->
         <div class="sticky top-0 flex items-center justify-between gap-4 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-6 py-5 sm:px-8">
           <div>
@@ -51,7 +51,7 @@ export function renderProcessModal(project) {
           <button
             type="button"
             data-action="close-process"
-            class="border border-[var(--border-strong)] px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.08em] text-[var(--ink-primary)] transition-colors hover:border-[var(--accent)]"
+            class="ui-control-radius border border-[var(--border-strong)] px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.08em] text-[var(--ink-primary)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--bg-elevated)] hover:text-[var(--accent-soft)]"
           >
             Luk
           </button>

@@ -22,6 +22,10 @@
   --accent: #5a8df2;
   --accent-soft: #7aa7e0;
 
+  /* Bløde, venlige hjørner (nemme at justere samlet) */
+  --radius-control: 7px;
+  --radius-card: 11px;
+
   /* Typografi */
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
@@ -76,6 +80,14 @@
   line-height: 1.06;
 }
 
+.ui-control-radius {
+  border-radius: var(--radius-control);
+}
+
+.ui-card-radius {
+  border-radius: var(--radius-card);
+}
+
 /* Knapper */
 .btn-primary {
   display: inline-flex;
@@ -83,6 +95,7 @@
   justify-content: center;
   gap: 0.55rem;
   cursor: pointer;
+  border-radius: var(--radius-control);
   background-color: var(--ink-primary);
   color: var(--bg-base);
   font-weight: 700;
@@ -107,6 +120,7 @@
   justify-content: center;
   gap: 0.5rem;
   cursor: pointer;
+  border-radius: var(--radius-control);
   border: 1px solid var(--border-strong);
   color: var(--ink-primary);
   font-weight: 700;
@@ -123,6 +137,7 @@
 /* Skifteknapper under Skovbryn-previewet */
 .stage-tab-btn {
   cursor: pointer;
+  border-radius: var(--radius-control);
   border: 1px solid var(--border-strong);
   background-color: var(--bg-base);
   color: var(--ink-secondary);
@@ -144,12 +159,14 @@
 /* Redaktionel visningsramme */
 .stage-frame {
   position: relative;
+  border-radius: var(--radius-card);
   background: linear-gradient(155deg, #21242c 0%, #191b20 55%, #15171b 100%);
   border: 1px solid var(--border-subtle);
 }
 
 .stage-frame-accent {
   position: relative;
+  border-radius: var(--radius-card);
   background: linear-gradient(155deg, #202634 0%, #191c24 52%, #15171b 100%);
   border: 1px solid var(--border-subtle);
 }
@@ -202,9 +219,95 @@
   animation-play-state: paused;
 }
 
+.showcase-pause-btn {
+  border-radius: var(--radius-control);
+}
+
 .showcase-pause-btn[aria-pressed="true"] {
   border-color: var(--accent);
   color: var(--accent-soft);
+}
+
+/* Rolig, afdæmpet Cobalt Blue glød lavt i højre hjørne bag #top (Fase 3, Trin 2) */
+.hero-aurora-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(88px);
+  will-change: transform;
+}
+
+.hero-aurora-blob-navy {
+  right: -8%;
+  bottom: -28%;
+  width: min(720px, 66vw);
+  height: min(520px, 54vw);
+  background: radial-gradient(
+    circle,
+    rgba(24, 56, 122, 0.34) 0%,
+    rgba(19, 41, 88, 0.14) 46%,
+    transparent 72%
+  );
+  animation: auroraDriftNavy 26s ease-in-out infinite alternate;
+}
+
+.hero-aurora-blob-cobalt {
+  right: 2%;
+  bottom: -18%;
+  width: min(500px, 46vw);
+  height: min(370px, 40vw);
+  background: radial-gradient(
+    circle,
+    rgba(90, 141, 242, 0.17) 0%,
+    rgba(90, 141, 242, 0.06) 45%,
+    transparent 72%
+  );
+  animation: auroraDriftCobalt 22s ease-in-out infinite alternate;
+}
+
+.hero-aurora-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.055;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  -webkit-mask-image: radial-gradient(
+    ellipse 64% 72% at 86% 88%,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.25) 48%,
+    transparent 76%
+  );
+  mask-image: radial-gradient(
+    ellipse 64% 72% at 86% 88%,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.25) 48%,
+    transparent 76%
+  );
+}
+
+@keyframes auroraDriftNavy {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-28px, -18px, 0) scale(1.06);
+  }
+}
+
+@keyframes auroraDriftCobalt {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(20px, -24px, 0) scale(1.08);
+  }
 }
 
 @keyframes showcaseFill {
@@ -225,11 +328,15 @@
     animation: none;
     width: 100%;
   }
+  .hero-aurora-blob {
+    animation: none;
+  }
 }
 
 /* Klikbare fortælletrin under Damsgaard fuldbredde-previewet */
 .story-beat {
   cursor: pointer;
+  border-radius: var(--radius-card);
   border: 1px solid var(--border-subtle);
   border-top-width: 2px;
   border-top-color: var(--border-subtle);
@@ -280,6 +387,7 @@
 /* Formularfelter i Kontakt-sektionen */
 .ws-input {
   width: 100%;
+  border-radius: var(--radius-control);
   border: 1px solid var(--border-strong);
   background-color: var(--bg-surface);
   color: var(--ink-primary);
