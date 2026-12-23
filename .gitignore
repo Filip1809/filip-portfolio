@@ -3,6 +3,7 @@ node_modules/
 dist/
 dist-ssr/
 media-raw/
+inspiration-raw/
 
 # Logs
 logs/
