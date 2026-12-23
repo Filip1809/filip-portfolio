@@ -47,7 +47,7 @@
   }
 
   ::selection {
-    background-color: rgba(90, 141, 242, 0.34);
+    background-color: var(--accent);
     color: #ffffff;
   }
 
@@ -78,6 +78,52 @@
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.06;
+}
+
+.hero-sentence-headline {
+  line-height: 1.07;
+}
+
+/* Centreret cirkulært portræt og diskret hover-tooltip i desktop-topbaren */
+.nav-avatar-ring {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.nav-avatar-trigger:hover .nav-avatar-ring,
+.nav-avatar-trigger:focus-visible .nav-avatar-ring {
+  transform: scale(1.09) rotate(-4deg);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(90, 141, 242, 0.28);
+}
+
+.nav-avatar-tooltip {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-4px);
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  padding: 0.35rem 0.65rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  transition: opacity 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-avatar-trigger:hover .nav-avatar-tooltip,
+.nav-avatar-trigger:focus-visible .nav-avatar-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.scroll-reveal-word {
+  display: inline;
+  will-change: opacity;
 }
 
 .ui-control-radius {
@@ -228,7 +274,7 @@
   color: var(--accent-soft);
 }
 
-/* Rolig, afdæmpet Cobalt Blue glød lavt i højre hjørne bag #top (Fase 3, Trin 2) */
+/* Skulpturel diagonal Cobalt Blue lysbølge hen over #top (Fase 3, Trin 2) */
 .hero-aurora-layer {
   position: absolute;
   inset: 0;
@@ -237,76 +283,114 @@
   pointer-events: none;
 }
 
-.hero-aurora-blob {
+.hero-wave {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(88px);
   will-change: transform;
 }
 
-.hero-aurora-blob-navy {
-  right: -8%;
-  bottom: -28%;
-  width: min(720px, 66vw);
-  height: min(520px, 54vw);
+.hero-wave-navy {
+  left: -18%;
+  right: -14%;
+  bottom: -26%;
+  height: min(460px, 56vw);
   background: radial-gradient(
-    circle,
-    rgba(24, 56, 122, 0.34) 0%,
-    rgba(19, 41, 88, 0.14) 46%,
-    transparent 72%
+    ellipse 76% 52% at 54% 58%,
+    rgba(20, 48, 112, 0.54) 0%,
+    rgba(18, 40, 92, 0.26) 48%,
+    transparent 74%
   );
-  animation: auroraDriftNavy 26s ease-in-out infinite alternate;
+  filter: blur(74px);
+  transform: rotate(-11deg);
+  animation: waveDriftNavy 26s ease-in-out infinite alternate;
 }
 
-.hero-aurora-blob-cobalt {
-  right: 2%;
+.hero-wave-cobalt {
+  left: -10%;
+  right: -16%;
   bottom: -18%;
-  width: min(500px, 46vw);
-  height: min(370px, 40vw);
+  height: min(340px, 44vw);
   background: radial-gradient(
-    circle,
-    rgba(90, 141, 242, 0.17) 0%,
-    rgba(90, 141, 242, 0.06) 45%,
+    ellipse 70% 44% at 62% 52%,
+    rgba(90, 141, 242, 0.28) 0%,
+    rgba(90, 141, 242, 0.11) 46%,
     transparent 72%
   );
-  animation: auroraDriftCobalt 22s ease-in-out infinite alternate;
+  filter: blur(56px);
+  transform: rotate(-10deg);
+  animation: waveDriftCobalt 22s ease-in-out infinite alternate;
+}
+
+.hero-wave-highlight {
+  left: 4%;
+  right: -12%;
+  bottom: -8%;
+  height: min(170px, 24vw);
+  background: radial-gradient(
+    ellipse 64% 38% at 66% 50%,
+    rgba(196, 218, 255, 0.16) 0%,
+    rgba(122, 167, 224, 0.05) 48%,
+    transparent 74%
+  );
+  filter: blur(36px);
+  transform: rotate(-9deg);
+  animation: waveDriftHighlight 28s ease-in-out infinite alternate;
+}
+
+.hero-wave-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 58% 52% at 50% 42%,
+    rgba(20, 21, 24, 0.52) 0%,
+    transparent 75%
+  );
 }
 
 .hero-aurora-grain {
   position: absolute;
   inset: 0;
-  opacity: 0.055;
+  opacity: 0.05;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-  -webkit-mask-image: radial-gradient(
-    ellipse 64% 72% at 86% 88%,
-    rgba(0, 0, 0, 0.9) 0%,
-    rgba(0, 0, 0, 0.25) 48%,
-    transparent 76%
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.45) 42%,
+    rgba(0, 0, 0, 0.9) 100%
   );
-  mask-image: radial-gradient(
-    ellipse 64% 72% at 86% 88%,
-    rgba(0, 0, 0, 0.9) 0%,
-    rgba(0, 0, 0, 0.25) 48%,
-    transparent 76%
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.45) 42%,
+    rgba(0, 0, 0, 0.9) 100%
   );
 }
 
-@keyframes auroraDriftNavy {
+@keyframes waveDriftNavy {
   0% {
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: rotate(-11deg) translate3d(0, 0, 0) scale(1);
   }
   100% {
-    transform: translate3d(-28px, -18px, 0) scale(1.06);
+    transform: rotate(-9deg) translate3d(-28px, -16px, 0) scale(1.05);
   }
 }
 
-@keyframes auroraDriftCobalt {
+@keyframes waveDriftCobalt {
   0% {
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: rotate(-10deg) translate3d(0, 0, 0) scale(1);
   }
   100% {
-    transform: translate3d(20px, -24px, 0) scale(1.08);
+    transform: rotate(-12deg) translate3d(26px, -20px, 0) scale(1.06);
+  }
+}
+
+@keyframes waveDriftHighlight {
+  0% {
+    transform: rotate(-9deg) translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: rotate(-11deg) translate3d(-22px, -14px, 0) scale(1.04);
   }
 }
 
@@ -328,8 +412,12 @@
     animation: none;
     width: 100%;
   }
-  .hero-aurora-blob {
+  .hero-wave {
     animation: none;
+  }
+  .nav-avatar-ring,
+  .nav-avatar-tooltip {
+    transition: none;
   }
 }
 

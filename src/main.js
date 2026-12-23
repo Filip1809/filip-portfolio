@@ -3,6 +3,7 @@ import { initCore } from './core/app.js';
 import { initSmoothScroll } from './modules/smoothScroll.js';
 import { initHeroAurora } from './modules/heroAurora.js';
 import { initHeroEntrance } from './modules/heroEntrance.js';
+import { initScrollRevealText } from './modules/scrollRevealText.js';
 
 const root = document.querySelector('#app');
 
@@ -13,4 +14,5 @@ if (root) {
   initSmoothScroll();
   initHeroAurora();
   initHeroEntrance();
+  initScrollRevealText();
 }

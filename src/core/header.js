@@ -44,19 +44,32 @@ export function renderHeader(state) {
     .join('');
 
   return `
-    <header class="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[#141518]">
-      <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-8 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-4">
+    <header class="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[#141518] md:pointer-events-none md:top-4 md:border-b-0 md:bg-transparent md:px-6">
+      <!-- Mobil topbar (< md) -->
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-8 md:hidden">
         <a
           href="#top"
           data-action="scroll-to"
           data-target="top"
-          class="justify-self-start text-sm font-extrabold tracking-[-0.03em] uppercase text-[var(--ink-primary)] transition-colors hover:text-[var(--accent-soft)]"
+          class="text-sm font-extrabold tracking-[-0.03em] uppercase text-[var(--ink-primary)] transition-colors hover:text-[var(--accent-soft)]"
         >
           ${escapeHtml(SITE_PROFILE.shortName)}
         </a>
 
-        <!-- Centreret desktop-navigation -->
-        <nav aria-label="Hovednavigation" class="hidden items-center justify-center gap-7 md:flex">
+        <button
+          type="button"
+          data-action="toggle-mobile-menu"
+          aria-expanded="${state.mobileMenuOpen}"
+          aria-controls="mobile-overlay"
+          class="ui-control-radius border border-[var(--border-strong)] px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.08em] text-[var(--ink-primary)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--bg-elevated)] hover:text-[var(--accent-soft)]"
+        >
+          Menu
+        </button>
+      </div>
+
+      <!-- Svævende mørk desktop-topbar med centreret cirkulært portræt (md+) -->
+      <div class="pointer-events-auto mx-auto hidden max-w-[680px] items-center justify-between gap-4 rounded-full border border-[var(--border-subtle)] bg-[#181a20] px-5 py-2 shadow-[0_12px_32px_rgba(0,0,0,0.42)] md:grid md:grid-cols-[1fr_auto_1fr] md:gap-5 lg:max-w-[720px] lg:px-6">
+        <nav aria-label="Venstre navigation" class="flex items-center justify-start gap-6">
           <a
             href="#arbejde"
             data-action="scroll-to"
@@ -73,14 +86,28 @@ export function renderHeader(state) {
           >
             Ydelser
           </a>
-          <a
-            href="#tilgang"
-            data-action="scroll-to"
-            data-target="tilgang"
-            class="text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink-primary)]"
-          >
-            Arbejdsgang
-          </a>
+        </nav>
+
+        <a
+          href="#top"
+          data-action="scroll-to"
+          data-target="top"
+          aria-label="Filip Damsgaard, til toppen"
+          class="nav-avatar-trigger relative flex items-center justify-center rounded-full"
+        >
+          <span class="nav-avatar-ring block h-10 w-10 overflow-hidden rounded-full border border-[var(--border-subtle)] bg-[var(--bg-base)]">
+            <img
+              src="${escapeHtml(SITE_PROFILE.portrait)}"
+              alt="${escapeHtml(SITE_PROFILE.shortName)}"
+              loading="eager"
+              decoding="async"
+              class="h-full w-full object-cover object-top"
+            />
+          </span>
+          <span class="nav-avatar-tooltip" aria-hidden="true">Hej, det er mig</span>
+        </a>
+
+        <div class="flex items-center justify-end gap-6">
           <a
             href="#om-mig"
             data-action="scroll-to"
@@ -89,30 +116,15 @@ export function renderHeader(state) {
           >
             Om mig
           </a>
-        </nav>
-
-        <!-- Kompakt solid hvid CTA-knap til højre på desktop -->
-        <div class="hidden items-center justify-end md:flex">
           <a
             href="#kontakt"
             data-action="scroll-to"
             data-target="kontakt"
-            class="btn-primary px-4 py-2 text-xs"
+            class="btn-primary rounded-full px-4 py-2 text-xs"
           >
             Kontakt
           </a>
         </div>
-
-        <!-- Mobil-menuknap -->
-        <button
-          type="button"
-          data-action="toggle-mobile-menu"
-          aria-expanded="${state.mobileMenuOpen}"
-          aria-controls="mobile-overlay"
-          class="ui-control-radius border border-[var(--border-strong)] px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.08em] text-[var(--ink-primary)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--bg-elevated)] hover:text-[var(--accent-soft)] md:hidden"
-        >
-          Menu
-        </button>
       </div>
     </header>
 

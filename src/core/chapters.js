@@ -131,101 +131,71 @@ function renderOpeningChapter() {
     >
       <div data-module-slot="hero-ambient" aria-hidden="true"></div>
 
-      <div class="relative z-10 mx-auto flex max-w-6xl flex-col justify-center px-5 py-14 sm:px-8 sm:py-20 lg:min-h-[80vh] lg:py-20">
-        <div class="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
-          <div class="lg:col-span-8">
-            <p
-              data-reveal
-              data-hero-enter
-              class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]"
-            >
-              ${escapeHtml(SITE_PROFILE.name)} · ${escapeHtml(SITE_PROFILE.base)}
-            </p>
+      <div class="relative z-10 mx-auto flex max-w-4xl flex-col items-center justify-center px-5 pt-16 pb-16 text-center sm:px-8 sm:pt-24 sm:pb-24 lg:min-h-[80vh] lg:pt-24 lg:pb-20">
+        <div
+          data-reveal
+          data-hero-enter
+          class="inline-flex items-center gap-2.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 px-4 py-1.5 text-xs font-medium text-[var(--ink-secondary)]"
+        >
+          <span class="inline-block h-2 w-2 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+          <span>Hej, jeg er Filip · Åben for nye projekter</span>
+        </div>
 
-            <h1
-              data-reveal
-              data-hero-enter
-              class="display-agency mt-5 max-w-4xl text-[clamp(2rem,4.9vw,4.15rem)] text-[var(--ink-primary)]"
-            >
-              Ærlige hjemmesider, der virker
-              <span class="text-[var(--accent)]">i hverdagen.</span>
-            </h1>
+        <h1
+          data-reveal
+          data-hero-enter
+          class="hero-sentence-headline mt-7 max-w-3xl text-[clamp(2.35rem,5.8vw,4.6rem)] font-extrabold tracking-[-0.035em] text-[var(--ink-primary)]"
+        >
+          Jeg bygger hjemmesider, der virker i
+          <em class="font-bold italic text-[var(--accent-soft)]">hverdagen</em>.
+        </h1>
 
-            <p
-              data-reveal
-              data-hero-enter
-              class="mt-6 max-w-xl text-base leading-relaxed text-[var(--ink-secondary)] sm:text-lg"
-            >
-              Jeg bygger hurtige hjemmesider og skærer alt det overflødige væk. Her finder du rigtige løsninger bygget til mennesker, der hellere vil passe deres forretning end slås med et tungt CMS.
-            </p>
-
-            <div data-reveal data-hero-enter class="mt-8">
-              <a
-                href="#arbejde"
-                data-action="scroll-to"
-                data-target="arbejde"
-                class="btn-primary px-6 py-3.5 text-xs"
-              >
-                <span>Se udvalgt arbejde</span>
-                <span aria-hidden="true">&darr;</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Varmt, personligt hilsenkort til højre på desktop-hero -->
-          <aside
-            data-hero-enter
-            aria-label="Hilsen fra Filip"
-            class="ui-card-radius border border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 p-6 lg:col-span-4"
+        <div
+          data-reveal
+          data-hero-enter
+          class="mt-10 flex w-full flex-col items-center justify-center gap-3.5 sm:w-auto sm:flex-row"
+        >
+          <a
+            href="#arbejde"
+            data-action="scroll-to"
+            data-target="arbejde"
+            class="btn-primary w-full px-6 py-3.5 text-xs sm:w-auto"
           >
-            <div class="flex items-center gap-3.5">
-              <div class="h-14 w-14 shrink-0 overflow-hidden rounded-full border border-[var(--border-strong)] bg-[var(--bg-base)]">
-                <img
-                  src="${escapeHtml(SITE_PROFILE.portrait)}"
-                  alt="Portræt af ${escapeHtml(SITE_PROFILE.name)}"
-                  loading="eager"
-                  decoding="async"
-                  class="h-full w-full object-cover object-top"
-                />
-              </div>
-              <div>
-                <div class="text-sm font-bold text-[var(--ink-primary)]">
-                  ${escapeHtml(SITE_PROFILE.shortName)}
-                </div>
-                <div class="mt-0.5 text-xs text-[var(--ink-muted)]">
-                  Selvlært webudvikler
-                </div>
-              </div>
-            </div>
-
-            <p class="mt-4 text-sm leading-relaxed text-[var(--ink-secondary)]">
-              Hej, jeg er Filip. Jeg bygger hjemmesider, der er lette at bruge og nemme at snakke om.
-            </p>
-
-            <div class="mt-5 border-t border-[var(--border-subtle)] pt-4">
-              <div class="flex items-center gap-2 text-xs font-semibold text-[var(--ink-primary)]">
-                <span class="inline-block h-2 w-2 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
-                <span>Åben for nye projekter</span>
-              </div>
-              <p class="mt-1.5 text-xs text-[var(--ink-muted)]">
-                Danmark · fast pris · direkte kontakt
-              </p>
-              <a
-                href="#kontakt"
-                data-action="scroll-to"
-                data-target="kontakt"
-                class="mt-3.5 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.08em] text-[var(--accent-soft)] transition-colors hover:text-[var(--ink-primary)]"
-              >
-                <span>Skriv direkte</span>
-                <span aria-hidden="true">&darr;</span>
-              </a>
-            </div>
-          </aside>
+            <span>Se udvalgt arbejde</span>
+            <span aria-hidden="true">&darr;</span>
+          </a>
+          <a
+            href="#ydelser"
+            data-action="scroll-to"
+            data-target="ydelser"
+            class="btn-secondary w-full bg-[var(--bg-surface)]/65 px-6 py-3.5 text-xs sm:w-auto"
+          >
+            <span>Sådan hjælper jeg</span>
+          </a>
         </div>
       </div>
 
       <!-- Generisk slot klar til det glidende billedbånd i Fase 3, Trin 3 -->
       <div data-module-slot="top-strip"></div>
+    </section>
+  `;
+}
+
+function renderStatementChapter() {
+  return `
+    <section
+      id="statement"
+      data-scroll-chapter="statement"
+      class="border-t border-[var(--border-subtle)]"
+    >
+      <div class="mx-auto max-w-4xl px-5 py-20 sm:px-8 sm:py-28 lg:py-36">
+        <p
+          data-scroll-reveal-text
+          class="text-2xl font-bold leading-[1.32] tracking-[-0.025em] text-[var(--ink-primary)] sm:text-4xl lg:text-[2.65rem]"
+        >
+          En god hjemmeside skal ikke bare se pæn ud. Den skal være nem at rette i hverdagen, hurtig på mobilen og bygget uden faste abonnementer.
+        </p>
+      </div>
     </section>
   `;
 }
@@ -1070,6 +1040,7 @@ export function renderChapters(state, projects) {
   return `
     <main>
       ${renderOpeningChapter()}
+      ${renderStatementChapter()}
       <div id="arbejde" data-module-slot="work-stack">
         ${projectSections}
       </div>

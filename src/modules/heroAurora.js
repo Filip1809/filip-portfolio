@@ -6,8 +6,10 @@ function mountAurora() {
   slot.className = 'hero-aurora-layer';
   slot.setAttribute('aria-hidden', 'true');
   slot.innerHTML = `
-    <div class="hero-aurora-blob hero-aurora-blob-navy"></div>
-    <div class="hero-aurora-blob hero-aurora-blob-cobalt"></div>
+    <div class="hero-wave hero-wave-navy"></div>
+    <div class="hero-wave hero-wave-cobalt"></div>
+    <div class="hero-wave hero-wave-highlight"></div>
+    <div class="hero-wave-vignette"></div>
     <div class="hero-aurora-grain"></div>
   `;
 }
