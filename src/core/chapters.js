@@ -2,7 +2,7 @@ import { CONTACT_CONFIG, SITE_PROFILE } from './site.js';
 import { escapeHtml, renderRollLabel } from './utils.js';
 import {
   SERVICES_ITEMS,
-  PROCESS_STEPS,
+  WORKBENCH_STEPS,
   FAQ_ITEMS,
 } from '../data/content.js';
 
@@ -710,16 +710,64 @@ function renderServicesChapter() {
   `;
 }
 
-function renderProcessMiniPreview(stepId) {
-  if (stepId === 'snak') {
+function renderWorkbenchSandbox(stepId) {
+  if (stepId === 'struktur') {
+    const modules = [
+      { id: 'forside', label: 'Forside & ydelser', path: '/ydelser', active: true },
+      { id: 'admin', label: 'Dansk admin-panel', path: '/admin', active: true },
+      { id: 'priser', label: 'Prisliste / varer', path: '/priser', active: false },
+      { id: 'kontakt', label: 'Kontakt & kort', path: '/kontakt', active: true },
+    ];
+
     return `
-      <div class="process-mini-preview" aria-hidden="true">
-        <div class="space-y-2">
-          <div class="w-11/12 rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-[11px] leading-snug text-[var(--ink-secondary)]">
-            Jeg kan ikke selv rette priserne på vores side.
-          </div>
-          <div class="ml-auto w-11/12 rounded-[7px] border border-[var(--accent)]/40 bg-[var(--accent)]/12 px-3 py-2 text-[11px] leading-snug text-[var(--ink-primary)]">
-            Det løser vi med et enkelt dansk panel.
+      <div class="workbench-sandbox-inner">
+        <div class="flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
+          <span class="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">Live sidestruktur</span>
+          <span data-sitemap-count class="rounded-full border border-[var(--accent)]/40 bg-[var(--accent)]/12 px-2.5 py-0.5 text-[11px] font-bold text-[var(--accent-soft)]">3 / 4 moduler valgt</span>
+        </div>
+
+        <div class="mt-4 grid gap-2 sm:grid-cols-2">
+          ${modules
+            .map(
+              (mod) => `
+              <button
+                type="button"
+                data-action="toggle-sitemap-module"
+                data-module-id="${mod.id}"
+                aria-pressed="${mod.active}"
+                class="wb-toggle-chip flex min-h-[44px] items-center justify-between gap-2 px-3 py-2 text-left text-xs font-semibold"
+              >
+                <span>${escapeHtml(mod.label)}</span>
+                <span class="wb-chip-dot" aria-hidden="true"></span>
+              </button>
+            `
+            )
+            .join('')}
+        </div>
+
+        <!-- Mini visuelt sitemap-diagram -->
+        <div class="mt-5 rounded-[9px] border border-[var(--border-subtle)] bg-[var(--bg-surface)]/75 p-4">
+          <div class="flex flex-col items-center">
+            <div class="rounded-[6px] border border-[var(--accent)]/60 bg-[var(--accent)]/15 px-3 py-1 text-[11px] font-bold text-[var(--ink-primary)]">
+              ditdomæne.dk
+            </div>
+            <div class="h-4 w-px bg-[var(--border-strong)]" aria-hidden="true"></div>
+            <div class="grid w-full grid-cols-2 gap-2 sm:grid-cols-4">
+              ${modules
+                .map(
+                  (mod) => `
+                  <div
+                    data-sitemap-node="${mod.id}"
+                    data-active="${mod.active}"
+                    class="wb-sitemap-node rounded-[6px] border px-2 py-2 text-center"
+                  >
+                    <div class="text-[10px] font-bold text-[var(--ink-primary)]">${escapeHtml(mod.path)}</div>
+                    <div class="mt-0.5 truncate text-[10px] text-[var(--ink-muted)]">${escapeHtml(mod.label)}</div>
+                  </div>
+                `
+                )
+                .join('')}
+            </div>
           </div>
         </div>
       </div>
@@ -728,18 +776,77 @@ function renderProcessMiniPreview(stepId) {
 
   if (stepId === 'prototype') {
     return `
-      <div class="process-mini-preview" aria-hidden="true">
-        <div class="flex items-center gap-1.5 border-b border-[var(--border-subtle)] pb-2">
-          <span class="h-1.5 w-1.5 rounded-full bg-[var(--border-strong)]"></span>
-          <span class="h-1.5 w-1.5 rounded-full bg-[var(--border-strong)]"></span>
-          <span class="ml-1 rounded bg-[var(--bg-surface)] px-2 py-0.5 text-[10px] font-medium text-[var(--ink-muted)]">udkast.link</span>
+      <div class="workbench-sandbox-inner">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
+          <div class="inline-flex rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-0.5" role="group" aria-label="Skift skærmstørrelse">
+            <button
+              type="button"
+              data-action="set-preview-device"
+              data-device="desktop"
+              aria-pressed="true"
+              class="wb-seg-btn min-h-[36px] px-3 py-1.5 text-xs font-bold"
+            >
+              Desktop
+            </button>
+            <button
+              type="button"
+              data-action="set-preview-device"
+              data-device="mobile"
+              aria-pressed="false"
+              class="wb-seg-btn min-h-[36px] px-3 py-1.5 text-xs font-bold"
+            >
+              Mobil
+            </button>
+          </div>
+
+          <button
+            type="button"
+            data-action="toggle-preview-density"
+            aria-pressed="false"
+            class="ui-control-radius min-h-[36px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-[11px] font-semibold text-[var(--ink-secondary)] transition-colors hover:border-[var(--card-accent)] hover:text-[var(--ink-primary)]"
+          >
+            Tæthed: <span data-density-label class="text-[var(--ink-primary)]">Luftig</span>
+          </button>
         </div>
-        <div class="mt-2.5 space-y-2">
-          <div class="h-2 w-2/3 rounded-full bg-[var(--ink-primary)]/80"></div>
-          <div class="h-1.5 w-4/5 rounded-full bg-[var(--ink-muted)]/45"></div>
-          <div class="mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-[10px] font-semibold text-[var(--ink-secondary)]">
-            <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent)]"></span>
-            <span>Klikbar prototype klar</span>
+
+        <div class="mt-4 flex justify-center">
+          <div
+            data-reflow-frame
+            data-device="desktop"
+            data-density="airy"
+            class="wb-reflow-frame"
+          >
+            <div class="flex items-center justify-between border-b border-[var(--border-subtle)] px-3 py-2">
+              <div class="flex items-center gap-1.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[var(--border-strong)]"></span>
+                <span class="h-1.5 w-1.5 rounded-full bg-[var(--border-strong)]"></span>
+              </div>
+              <span class="text-[10px] font-medium text-[var(--ink-muted)]">udkast.link</span>
+              <span class="h-2 w-8 rounded-full bg-[var(--card-accent)]/70"></span>
+            </div>
+
+            <div class="wb-reflow-body">
+              <div class="rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-base)] p-3">
+                <div class="h-2 w-1/3 rounded-full bg-[var(--card-accent)]/75"></div>
+                <div class="mt-2 h-2.5 w-4/5 rounded-full bg-[var(--ink-primary)]/85"></div>
+                <div class="mt-1.5 h-1.5 w-3/5 rounded-full bg-[var(--ink-muted)]/50"></div>
+              </div>
+
+              <div class="wb-reflow-grid">
+                <div class="rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-base)] p-2.5">
+                  <div class="h-1.5 w-1/2 rounded-full bg-[var(--ink-primary)]/70"></div>
+                  <div class="mt-1.5 h-1.5 w-4/5 rounded-full bg-[var(--ink-muted)]/45"></div>
+                </div>
+                <div class="rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-base)] p-2.5">
+                  <div class="h-1.5 w-2/3 rounded-full bg-[var(--ink-primary)]/70"></div>
+                  <div class="mt-1.5 h-1.5 w-3/4 rounded-full bg-[var(--ink-muted)]/45"></div>
+                </div>
+                <div class="rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-base)] p-2.5">
+                  <div class="h-1.5 w-1/2 rounded-full bg-[var(--ink-primary)]/70"></div>
+                  <div class="mt-1.5 h-1.5 w-4/5 rounded-full bg-[var(--ink-muted)]/45"></div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -748,79 +855,223 @@ function renderProcessMiniPreview(stepId) {
 
   if (stepId === 'panel') {
     return `
-      <div class="process-mini-preview">
-        <button
-          type="button"
-          data-action="toggle-demo-status"
-          aria-pressed="false"
-          class="demo-status-switch flex min-h-[44px] w-full items-center justify-between gap-2 rounded-[7px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-left transition-colors hover:border-[var(--accent)]"
-        >
-          <span class="min-w-0">
-            <span class="block text-[10px] font-bold uppercase tracking-[0.1em] text-[var(--ink-muted)]">Stalddørssalg</span>
-            <span class="mt-0.5 flex items-center gap-1.5 text-xs font-bold text-[var(--ink-primary)]">
-              <span data-demo-status-dot class="inline-block h-2 w-2 rounded-full bg-emerald-400"></span>
-              <span data-demo-status-text>Åben</span>
-            </span>
+      <div class="workbench-sandbox-inner">
+        <div class="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
+          <span class="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">Live split-screen Mini-CMS</span>
+          <span
+            data-demo-status-feedback
+            aria-live="polite"
+            class="rounded-full border border-emerald-400/40 bg-emerald-400/12 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300 opacity-0 transition-opacity duration-200"
+          >
+            Gemt live
           </span>
-          <span data-demo-switch-track class="demo-switch-track" aria-hidden="true">
-            <span class="demo-switch-thumb"></span>
-          </span>
-        </button>
-        <div
-          data-demo-status-feedback
-          aria-live="polite"
-          class="mt-2 min-h-[16px] text-[11px] font-medium text-[var(--accent-soft)] opacity-0 transition-opacity duration-200"
-        >
-          Opdateret på 0,4 sek.
+        </div>
+
+        <div class="mt-4 grid gap-3.5 sm:grid-cols-2">
+          <!-- Venstre mini-rude: Admin-kontrol -->
+          <div class="rounded-[9px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5">
+            <div class="text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+              Dit admin-panel
+            </div>
+
+            <label for="wb-cms-input" class="mt-3 block text-[11px] font-semibold text-[var(--ink-secondary)]">
+              Dagens besked på forsiden
+            </label>
+            <input
+              id="wb-cms-input"
+              type="text"
+              maxlength="40"
+              value="Stalddørssalg lørdag kl. 10-14"
+              data-cms-headline-input
+              class="ws-input mt-1.5 !py-2 !text-xs"
+            />
+
+            <button
+              type="button"
+              data-action="toggle-demo-status"
+              aria-pressed="false"
+              class="demo-status-switch mt-3 flex min-h-[44px] w-full items-center justify-between gap-2 rounded-[7px] border border-[var(--border-strong)] bg-[var(--bg-base)] px-3 py-2 text-left transition-colors hover:border-emerald-400"
+            >
+              <span class="min-w-0">
+                <span class="block text-[10px] font-bold uppercase tracking-[0.1em] text-[var(--ink-muted)]">Status</span>
+                <span class="mt-0.5 flex items-center gap-1.5 text-xs font-bold text-[var(--ink-primary)]">
+                  <span data-demo-status-dot class="inline-block h-2 w-2 rounded-full bg-emerald-400"></span>
+                  <span data-demo-status-text>Åben</span>
+                </span>
+              </span>
+              <span class="demo-switch-track" aria-hidden="true">
+                <span class="demo-switch-thumb"></span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Højre mini-rude: Live forside-visning -->
+          <div class="flex flex-col justify-between rounded-[9px] border border-[var(--border-subtle)] bg-[var(--bg-base)] p-3.5">
+            <div>
+              <div class="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
+                <span class="text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">Live forside</span>
+                <span
+                  data-cms-live-badge
+                  data-sold-out="false"
+                  class="wb-live-badge inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-bold"
+                >
+                  <span class="wb-live-badge-dot h-1.5 w-1.5 rounded-full"></span>
+                  <span data-cms-live-badge-text>Åben nu</span>
+                </span>
+              </div>
+
+              <div class="mt-3.5">
+                <div class="text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--ink-muted)]">
+                  Aktuelt på gården
+                </div>
+                <p
+                  data-cms-live-headline
+                  class="mt-1.5 text-sm font-bold leading-snug text-[var(--ink-primary)]"
+                >
+                  Stalddørssalg lørdag kl. 10-14
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-4 border-t border-[var(--border-subtle)] pt-2.5 text-[10px] text-[var(--ink-muted)]">
+              Opdaterer øjeblikkeligt på hvert tastetryk
+            </div>
+          </div>
         </div>
       </div>
     `;
   }
 
+  const handoverChecks = [
+    { id: 'github', label: 'Kode i dit eget GitHub-repo' },
+    { id: 'dns', label: 'Domæne og DNS i dit navn' },
+    { id: 'nolock', label: '0 kr./md. i fast binding' },
+    { id: 'clean', label: 'Ren kode uden tunge plugins' },
+  ];
+
   return `
-    <div class="process-mini-preview" aria-hidden="true">
-      <div class="flex items-center justify-between gap-2 rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2">
-        <span class="text-[11px] font-semibold text-[var(--ink-primary)]">Fuldt ejerskab</span>
-        <span class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[var(--accent)]/20 text-[11px] font-bold text-[var(--accent-soft)]">&#10003;</span>
+    <div class="workbench-sandbox-inner">
+      <div class="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
+        <span class="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">Overlevering & ejerskab</span>
+        <span data-ownership-label class="text-xs font-bold text-emerald-400">4/4 klar · 100 % dit ejerskab</span>
       </div>
-      <div class="mt-2 flex items-center justify-between px-1 text-[11px]">
-        <span class="text-[var(--ink-muted)]">Fast systemgebyr</span>
-        <span class="font-bold text-[var(--ink-primary)]">0 kr./md.</span>
+
+      <div class="mt-3.5 h-2 w-full overflow-hidden rounded-full bg-[var(--bg-surface)]">
+        <div
+          data-ownership-bar
+          class="h-full rounded-full bg-emerald-400 transition-all duration-300"
+          style="width: 100%"
+        ></div>
+      </div>
+
+      <div class="mt-4 space-y-2">
+        ${handoverChecks
+          .map(
+            (check) => `
+            <button
+              type="button"
+              data-action="toggle-ownership-check"
+              data-check-id="${check.id}"
+              aria-pressed="true"
+              class="wb-check-row flex min-h-[44px] w-full items-center justify-between gap-3 rounded-[8px] border px-3.5 py-2 text-left text-xs font-semibold"
+            >
+              <span>${escapeHtml(check.label)}</span>
+              <span class="wb-check-box inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px]" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2.2 6.2L4.8 8.8L9.8 3.2" />
+                </svg>
+              </span>
+            </button>
+          `
+          )
+          .join('')}
       </div>
     </div>
   `;
 }
 
 function renderProcessChapter() {
-  const stepNodesMarkup = PROCESS_STEPS.map(
-    (step) => `
-      <div data-process-node class="relative z-10 flex flex-col items-center">
-        <span class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[var(--accent)]/60 bg-[var(--bg-base)] text-[11px] font-bold text-[var(--accent-soft)] shadow-[0_0_0_4px_rgba(90,141,242,0.12)]">
+  const firstStep = WORKBENCH_STEPS[0];
+
+  const timelineTabsMarkup = WORKBENCH_STEPS.map(
+    (step, index) => `
+      <button
+        type="button"
+        role="tab"
+        id="wb-tab-${escapeHtml(step.id)}"
+        aria-selected="${index === 0}"
+        aria-controls="wb-panel-${escapeHtml(step.id)}"
+        tabindex="${index === 0 ? '0' : '-1'}"
+        data-action="select-workbench-step"
+        data-step-index="${index}"
+        data-accent="${escapeHtml(step.accent)}"
+        data-active="${index === 0}"
+        class="wb-timeline-tab flex min-h-[48px] items-center gap-2.5 px-3.5 py-2.5 text-left"
+      >
+        <span class="wb-tab-num inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold">
           ${escapeHtml(step.num)}
         </span>
+        <span class="text-xs font-bold tracking-[0.02em] sm:text-sm">${escapeHtml(step.tabLabel)}</span>
+      </button>
+    `
+  ).join('');
+
+  const leftPanelsMarkup = WORKBENCH_STEPS.map(
+    (step, index) => `
+      <div
+        id="wb-panel-${escapeHtml(step.id)}"
+        role="tabpanel"
+        aria-labelledby="wb-tab-${escapeHtml(step.id)}"
+        data-wb-info-panel="${index}"
+        data-active="${index === 0}"
+        class="wb-panel ${index === 0 ? '' : 'hidden'}"
+      >
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="service-step-badge inline-flex h-7 items-center rounded-full px-3 text-xs font-bold">
+            ${escapeHtml(step.num)} / 04
+          </span>
+          <span class="inline-flex h-7 items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-base)] px-3 text-xs font-semibold text-[var(--ink-secondary)]">
+            ${escapeHtml(step.timeframe)}
+          </span>
+        </div>
+
+        <h3 class="mt-5 text-2xl font-extrabold tracking-[-0.025em] text-[var(--ink-primary)] sm:text-[1.7rem]">
+          ${escapeHtml(step.title)}
+        </h3>
+        <p class="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-[15px]">
+          ${escapeHtml(step.text)}
+        </p>
+
+        <div class="mt-6 border-t border-[var(--border-subtle)] pt-5">
+          <div class="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+            Det får du i hånden:
+          </div>
+          <ul class="mt-3 space-y-2.5">
+            ${step.deliverables
+              .map(
+                (item) => `
+                <li class="flex items-start gap-2.5 text-sm text-[var(--ink-secondary)]">
+                  <span class="wb-bullet-dot mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" aria-hidden="true"></span>
+                  <span>${escapeHtml(item)}</span>
+                </li>
+              `
+              )
+              .join('')}
+          </ul>
+        </div>
       </div>
     `
   ).join('');
 
-  const processCardsMarkup = PROCESS_STEPS.map(
-    (step) => `
-      <article data-process-card class="process-card flex flex-col justify-between p-5 sm:p-6">
-        <div class="relative z-10 flex h-full flex-col">
-          <div class="mb-4 flex items-center justify-between gap-2">
-            <span class="process-step-badge text-xs font-bold tracking-[0.08em] text-[var(--accent-soft)]">${escapeHtml(step.num)}</span>
-            <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent)]/70" aria-hidden="true"></span>
-          </div>
-
-          ${renderProcessMiniPreview(step.id)}
-
-          <h3 class="mt-5 text-base font-bold tracking-[-0.015em] text-[var(--ink-primary)]">
-            ${escapeHtml(step.title)}
-          </h3>
-          <p class="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
-            ${escapeHtml(step.text)}
-          </p>
-        </div>
-      </article>
+  const sandboxPanelsMarkup = WORKBENCH_STEPS.map(
+    (step, index) => `
+      <div
+        data-wb-sandbox-panel="${index}"
+        data-active="${index === 0}"
+        class="wb-sandbox-panel ${index === 0 ? '' : 'hidden'}"
+      >
+        ${renderWorkbenchSandbox(step.id)}
+      </div>
     `
   ).join('');
 
@@ -878,25 +1129,72 @@ function renderProcessChapter() {
             </h2>
           </div>
           <p class="text-sm leading-relaxed text-[var(--ink-secondary)] lg:col-span-4">
-            En enkel proces i fire trin, så du hele tiden kan følge med og mærke løsningen i hænderne undervejs.
+            Klik gennem de fire trin og prøv selv, hvordan strukturen, prototypen og dit eget admin-panel fungerer i praksis.
           </p>
         </div>
 
-        <div id="tilgang-grid">
-          <!-- Sammenhængende vandret trin-linje på desktop (01 til 04) -->
-          <div class="relative mt-12 mb-5 hidden lg:grid lg:grid-cols-4 lg:gap-5" aria-hidden="true">
-            <div class="absolute top-1/2 right-[12.5%] left-[12.5%] h-px -translate-y-1/2 bg-[var(--border-subtle)]"></div>
-            ${stepNodesMarkup}
+        <!-- Interaktiv trin-tidslinje + bred 50/50 mørk arbejdsbænk -->
+        <div
+          id="tilgang-workbench"
+          data-workbench
+          data-active-step="0"
+          data-accent="${escapeHtml(firstStep.accent)}"
+          class="mt-12"
+        >
+          <!-- Sammenhængende interaktiv trin-bjælke (01 til 04) -->
+          <div class="wb-timeline-shell p-1.5">
+            <div role="tablist" aria-label="Arbejdsproces i 4 trin" class="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+              ${timelineTabsMarkup}
+            </div>
+            <div class="mt-2 h-[3px] w-full overflow-hidden rounded-full bg-[var(--bg-base)]">
+              <div
+                data-wb-progress-fill
+                class="wb-progress-fill h-full rounded-full"
+                style="width: 25%"
+              ></div>
+            </div>
           </div>
 
-          <!-- 4 visuelle proceskort med deep-cobalt hover-sweep og klikbar kontakt i kort 03 -->
-          <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-0 lg:grid-cols-4">
-            ${processCardsMarkup}
+          <!-- Bred 50/50 scene -->
+          <div class="wb-stage mt-4 grid lg:grid-cols-12">
+            <!-- Venstre kolonne: Trin-info og leverancer -->
+            <div class="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
+              <div>
+                ${leftPanelsMarkup}
+              </div>
+
+              <div class="mt-8 flex items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-5">
+                <button
+                  type="button"
+                  data-action="wb-prev"
+                  disabled
+                  class="ui-control-radius inline-flex min-h-[44px] items-center gap-1.5 border border-[var(--border-subtle)] bg-[var(--bg-base)] px-4 py-2 text-xs font-bold text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <span aria-hidden="true">&larr;</span>
+                  <span>Forrige</span>
+                </button>
+                <button
+                  type="button"
+                  data-action="wb-next"
+                  class="ui-control-radius inline-flex min-h-[44px] items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-base)] px-4 py-2 text-xs font-bold text-[var(--ink-primary)] transition-colors hover:border-[var(--card-accent)]"
+                >
+                  <span>Næste trin</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Højre kolonne: Spilbar Vanilla JS-sandkasse -->
+            <div class="border-t border-[var(--border-subtle)] p-5 sm:p-7 lg:col-span-7 lg:border-t-0 lg:border-l">
+              <div class="wb-sandbox-frame h-full p-4 sm:p-5">
+                ${sandboxPanelsMarkup}
+              </div>
+            </div>
           </div>
         </div>
 
         <!-- Skulptureret dansk FAQ-harmonika -->
-        <div id="faq" class="mt-16 border-t border-[var(--border-subtle)] pt-14 sm:mt-20 sm:pt-16">
+        <div id="faq" data-step4-replay class="mt-16 border-t border-[var(--border-subtle)] pt-14 sm:mt-20 sm:pt-16">
           <div class="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
             <div class="lg:col-span-4">
               <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">

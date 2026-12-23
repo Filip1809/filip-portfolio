@@ -45,30 +45,62 @@ export const SERVICES_ITEMS = [
   },
 ];
 
-export const PROCESS_STEPS = [
+export const WORKBENCH_STEPS = [
   {
     num: '01',
-    id: 'snak',
-    title: 'Ærlig snak om hverdagen',
-    text: 'Vi starter med, hvad der faktisk skal virke hos dig, og hvad dine kunder spørger om. Ingen lange workshops eller smarte buzzwords.',
+    id: 'struktur',
+    tabLabel: 'Struktur',
+    accent: 'cobalt',
+    timeframe: 'Dag 1-2',
+    title: 'Vi skærer opgaven ind til benet',
+    text: 'Vi tager en kort, uformel snak om hvad dine kunder leder efter, og hvilke få sider der faktisk giver værdi. Prøv selv at slå moduler til og fra til højre.',
+    deliverables: [
+      'Klar sideoversigt uden fyldsider',
+      'Fast pris på skrift før opstart',
+      'Aftale om billeder og tekst på jævnt dansk',
+    ],
   },
   {
     num: '02',
     id: 'prototype',
-    title: 'Hurtig, klikbar prototype',
-    text: 'I stedet for at tale i løse skitser får du hurtigt en levende version på et link, som du selv kan klikke rundt i og mærke i hænderne.',
+    tabLabel: 'Prototype',
+    accent: 'amber',
+    timeframe: 'Dag 3-5',
+    title: 'Klikbar prototype i rigtig kode',
+    text: 'I stedet for statiske skitser får du hurtigt et rigtigt link, du kan klikke rundt i og teste på både skærm og telefon. Skift mellem Desktop og Mobil til højre.',
+    deliverables: [
+      'Levende udkast på privat testlink',
+      'Gennemtestet layout på store og små skærme',
+      'Hurtige rettelser direkte inden endelig opkobling',
+    ],
   },
   {
     num: '03',
     id: 'panel',
-    title: 'Bygget med enkelt panel',
-    text: 'Når design og tekst sidder i skabet, kobler jeg rigtige data og eventuelt dit eget danske admin-panel på, så du selv har styringen.',
+    tabLabel: 'Eget panel',
+    accent: 'emerald',
+    timeframe: 'Uge 2',
+    title: 'Dit eget enkle danske admin-panel',
+    text: 'Når design og tekst sidder i skabet, kobler jeg rigtige data og dit eget danske panel på. Skriv i feltet eller vip kontakten til højre og se forsiden opdatere live.',
+    deliverables: [
+      'Kun de felter og knapper du bruger i hverdagen',
+      'Automatisk billedkomprimering i Cloudinary',
+      'Øjeblikkelig opdatering uden teknisk bøvl',
+    ],
   },
   {
     num: '04',
-    id: 'drift',
-    title: 'I drift uden låsning',
-    text: 'Du ejer din kode og din side. Ingen dyre månedlige licenser for at få lov til at rette en åbningstid eller lægge et billede op.',
+    id: 'ejerskab',
+    tabLabel: 'Ejerskab',
+    accent: 'coral',
+    timeframe: 'Klar til drift',
+    title: 'I drift uden binding eller låsning',
+    text: 'Når du har godkendt siden, går den live på dit eget domæne med fuld gennemsigtighed. Du ejer al koden selv og betaler 0 kr. om måneden i faste låse-gebyrer.',
+    deliverables: [
+      'Al kildekode afleveret i eget GitHub-repo',
+      'Domæne og DNS stående i dit eget navn',
+      'Kort gennemgang så du er 100 % selvkørende',
+    ],
   },
 ];
 
