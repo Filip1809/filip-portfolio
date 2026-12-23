@@ -45,7 +45,35 @@
         "Byggede et dedikeret `/admin`-panel med Firebase Auth og Firestore med faste skemaer til dyr, nyheder, kalender og dyrskuer.",
         "Koblede Cloudinary på billed-upload og tilføjede PDF-stamtavler samt forudfyldt forespørgselsformular direkte fra hvert salgsdyr."
       ],
-      "outcome": "Ejeren opdaterer nu selv hele besætningen på sekunder fra telefonen, og besøgende kan klikke ind på et salgsdyr, se stamtavlen og sende en forudfyldt forespørgsel med to klik."
+      "outcome": "Ejeren opdaterer nu selv hele besætningen på sekunder fra telefonen, og besøgende kan klikke ind på et salgsdyr, se stamtavlen og sende en forudfyldt forespørgsel med to klik.",
+      "gallery": [
+        {
+          "src": "./media/damsgaard-before-1.webp",
+          "label": "Før",
+          "caption": "Tidligere side med stort banner og tunge grå flader."
+        },
+        {
+          "src": "./media/damsgaard-hero.webp",
+          "label": "Efter",
+          "caption": "Ny rolig forside med fokus på dyrene og hurtig navigation."
+        },
+        {
+          "src": "./media/damsgaard-cms-1.webp",
+          "label": "Admin",
+          "caption": "Skræddersyet dansk panel til dyr, nyheder og dyrskuer."
+        }
+      ],
+      "designNote": "Jeg fjernede visuel støj, samlede navigationen omkring de få ting besøgende faktisk leder efter, og gav hvert salgsdyr sin egen rolige visning med PDF-stamtavle og direkte forespørgsel.",
+      "architecture": [
+        { "title": "Besøgende & ejer", "detail": "Hurtig adgang på både mobil og skærm" },
+        { "title": "Ren HTML / CSS / JS", "detail": "Ingen tunge temaer eller plugins" },
+        { "title": "Firebase & Cloudinary", "detail": "Live database, login og lette billeder" }
+      ],
+      "outcomeCards": [
+        { "value": "Under 1 min.", "label": "Nyt salgsdyr online fra mobilen" },
+        { "value": "2 klik", "label": "Fra salgsdyr til udfyldt forespørgsel" },
+        { "value": "0 kr./md.", "label": "Ingen tema- eller CMS-abonnementer" }
+      ]
     },
     "beats": [
       {
@@ -53,6 +81,7 @@
         "step": "01",
         "title": "Udgangspunktet",
         "stageLabel": "Før redesign",
+        "teaser": "Forældet udtryk og tung opdatering.",
         "text": "Den gamle side havde et forældet udtryk, et stort pixibog-banner i toppen og brede grå tomrum. Det var besværligt at holde besætningen opdateret, så mange ændringer endte med at blive udskudt.",
         "media": {
           "type": "reel",
@@ -81,6 +110,7 @@
         "step": "02",
         "title": "Redesignet",
         "stageLabel": "Efter redesign",
+        "teaser": "Hurtigt overblik, stamtavler og forespørgsel.",
         "text": "Den nye side giver ro omkring dyrene og naturen. Besøgende finder straks ledige salgsdyr, kan åbne detaljer og PDF-stamtavle i en hurtig visning og sende en forudfyldt forespørgsel uden at lede efter en mailadresse.",
         "media": {
           "type": "reel",
@@ -120,6 +150,7 @@
         "step": "03",
         "title": "Det danske CMS",
         "stageLabel": "Firebase + Cloudinary",
+        "teaser": "Opdater dyr og billeder på under et minut.",
         "text": "Bag forsiden ligger et specialbygget dansk redigeringspanel. Ejeren slår et dyr til eller fra salg med én knap, opdaterer dyrskueresultater og uploader billeder direkte fra telefonen gennem Cloudinary.",
         "media": {
           "type": "reel",
@@ -252,7 +283,35 @@
         "Samlede forudbestillingsformular og indbakke i samme flow, så en ny reservation dukker direkte op i ejer-panelet.",
         "Strukturerede data-laget rent fra visningen, så demoen uden omskrivning kan kobles på Firebase i en rigtig kundeløsning."
       ],
-      "outcome": "En håndgribelig demo, der gør det let for både kunder og tekniske læsere at se samspillet mellem enkelt design og praktisk funktionalitet."
+      "outcome": "En håndgribelig demo, der gør det let for både kunder og tekniske læsere at se samspillet mellem enkelt design og praktisk funktionalitet.",
+      "gallery": [
+        {
+          "src": "./media/skovbryn-hero.webp",
+          "label": "Butik",
+          "caption": "Overskuelig forside med slagtedatoer og kødkasser."
+        },
+        {
+          "src": "./media/skovbryn-reservation.webp",
+          "label": "Booking",
+          "caption": "Enkel forudbestilling uden tunge webshop-trin."
+        },
+        {
+          "src": "./media/skovbryn-admin-1.webp",
+          "label": "Ejer-panel",
+          "caption": "Ret priser, meld udsolgt og se reservationer samlet."
+        }
+      ],
+      "designNote": "Flowet er skåret helt ind til benet, så en kunde forstår næste slagtning på fem sekunder, og ejeren kan teste hele kontrolpanelet uden at skulle logge ind først.",
+      "architecture": [
+        { "title": "Gårdbutik-forside", "detail": "Viser kasser, status og priser live" },
+        { "title": "Ejer-panel", "detail": "Indstillinger, varer og indbakke" },
+        { "title": "LocalStorage-synk", "detail": "Øjeblikkelig lokal opdatering uden login" }
+      ],
+      "outcomeCards": [
+        { "value": "3 faner", "label": "Alt samlet i ét simpelt panel" },
+        { "value": "1 klik", "label": "Fra ledig til udsolgt på forsiden" },
+        { "value": "Klar til drift", "label": "Data-laget kan nemt kobles på Firebase" }
+      ]
     }
   }
 ]

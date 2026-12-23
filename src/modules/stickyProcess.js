@@ -271,29 +271,7 @@ export function initStickyProcess() {
       triggers.push(stackTrigger);
     });
 
-    // Rolig scroll-indgang for hvert #ydelser-kort på alle skærmstørrelser (genafspilles ved scroll op/ned)
-    if (!prefersReducedMotion) {
-      document.querySelectorAll('.qa-stack-slot').forEach((slot) => {
-        const tween = gsap.fromTo(
-          slot,
-          { opacity: 0, y: 28 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.6,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: slot,
-              start: 'top 88%',
-              toggleActions: 'play none none reset',
-            },
-          }
-        );
-        if (tween.scrollTrigger) {
-          triggers.push(tween.scrollTrigger);
-        }
-      });
-    }
+    // #ydelser-kortstakken holdes synlig fra start (opacity: 1), ingen forsinket indgang der skjuler kort 01
 
     // Genafspilbare scroll-indgange for Trin 4-sektioner (toggleActions: play none none reset)
     if (!prefersReducedMotion) {

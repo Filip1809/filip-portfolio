@@ -1621,6 +1621,172 @@
     0 24px 52px rgba(0, 0, 0, 0.38);
 }
 
+/* Uendelig blød CSS-marquee til "Værktøjerne i min hverdag" */
+.skills-marquee-track {
+  animation: marqueeLoop 30s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    padding: 0 1rem;
+  }
+  .skills-marquee-track .marquee-clone {
+    display: none;
+  }
+  .skills-card-viewport {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* Mørkt redaktionelt portræt i #om-mig */
+.editorial-portrait-card {
+  border-radius: calc(var(--radius-card) + 2px);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 20px 44px rgba(0, 0, 0, 0.38);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease;
+  will-change: transform;
+}
+
+.editorial-portrait-card:hover {
+  border-color: rgba(90, 141, 242, 0.45);
+}
+
+.editorial-portrait-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    ellipse 72% 58% at 50% 34%,
+    rgba(90, 141, 242, 0.22) 0%,
+    transparent 74%
+  );
+  pointer-events: none;
+}
+
+.editorial-portrait-spot {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    240px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(90, 141, 242, 0.14),
+    transparent 70%
+  );
+  transition: opacity 220ms ease;
+}
+
+.editorial-portrait-card:hover .editorial-portrait-spot {
+  opacity: 1;
+}
+
+.editorial-portrait-fade {
+  position: absolute;
+  inset: 0;
+  z-index: 16;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent 48%,
+    rgba(20, 21, 24, 0.62) 76%,
+    rgba(20, 21, 24, 0.94) 100%
+  );
+}
+
+.editorial-cross {
+  position: absolute;
+  z-index: 21;
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 400;
+  color: rgba(243, 244, 246, 0.28);
+  pointer-events: none;
+}
+
+.editorial-cross-tl { top: 10px; left: 11px; }
+.editorial-cross-tr { top: 10px; right: 11px; }
+.editorial-cross-bl { bottom: 10px; left: 11px; }
+.editorial-cross-br { bottom: 10px; right: 11px; }
+
+/* Animeret case-study modal ("Læs processen") + ren mørk scrollbar */
+.process-modal-backdrop {
+  background-color: rgba(9, 11, 16, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: modalFadeIn 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.process-modal-panel {
+  border-radius: calc(var(--radius-card) + 4px) calc(var(--radius-card) + 4px) 0 0;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 28px 70px rgba(0, 0, 0, 0.62);
+  animation: modalPanelIn 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 640px) {
+  .process-modal-panel {
+    border-radius: calc(var(--radius-card) + 4px);
+  }
+}
+
+.process-modal-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #363c4a #141518;
+}
+
+.process-modal-scroll::-webkit-scrollbar {
+  width: 7px;
+}
+
+.process-modal-scroll::-webkit-scrollbar-track {
+  background: #141518;
+}
+
+.process-modal-scroll::-webkit-scrollbar-thumb {
+  background: #363c4a;
+  border-radius: 9999px;
+}
+
+.process-modal-scroll::-webkit-scrollbar-thumb:hover {
+  background: #4f586c;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .process-modal-backdrop,
+  .process-modal-panel,
+  .editorial-portrait-card {
+    animation: none;
+    transition: none;
+    transform: none !important;
+  }
+}
+
 /* Diskret scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

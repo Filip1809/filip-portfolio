@@ -228,6 +228,36 @@ export function initCaseShowcase() {
     }
   }
 
+  // Rolig cursor-reaktiv spotlight/tilt på #om-mig redaktionelt portræt (kun desktop + ikke reduced motion)
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
+
+  function bindPortraitTilt() {
+    if (prefersReducedMotion || !hasFinePointer) return;
+    document.querySelectorAll('[data-editorial-portrait]').forEach((card) => {
+      if (card.dataset.tiltBound === 'true') return;
+      card.dataset.tiltBound = 'true';
+
+      card.addEventListener('pointermove', (event) => {
+        const rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const px = (event.clientX - rect.left) / rect.width;
+        const py = (event.clientY - rect.top) / rect.height;
+        card.style.setProperty('--spot-x', `${(px * 100).toFixed(1)}%`);
+        card.style.setProperty('--spot-y', `${(py * 100).toFixed(1)}%`);
+        const rotY = (px - 0.5) * 4.5;
+        const rotX = (0.5 - py) * 4.5;
+        card.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+      });
+
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
+
+  bindPortraitTilt();
+
   document.addEventListener('click', handleJumpClick);
   document.addEventListener('keydown', handleAboutTabKeydown);
 

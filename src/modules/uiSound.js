@@ -79,7 +79,7 @@ export function initUiSound() {
     if (!enabled) return;
 
     const interactive = event.target.closest(
-      'header [data-action="scroll-to"], .btn-primary, .btn-secondary, [data-action="jump-qa-card"], [data-action="select-workbench-step"], [data-action="wb-prev"], [data-action="wb-next"], [data-action="wb-reset"], [data-action="toggle-sitemap-module"], [data-action="set-preview-device"], [data-action="toggle-preview-density"], [data-action="toggle-demo-status"], [data-action="toggle-ownership-check"], [data-action="toggle-faq"], [data-action="select-beat"], [data-action="select-project-view"], [data-action="select-about-tab"], [data-action="copy-email"], [data-work-jump]'
+      'header [data-action="scroll-to"], .btn-primary, .btn-secondary, [data-action="jump-qa-card"], [data-action="select-workbench-step"], [data-action="wb-prev"], [data-action="wb-next"], [data-action="wb-reset"], [data-action="toggle-sitemap-module"], [data-action="set-preview-device"], [data-action="toggle-preview-density"], [data-action="toggle-demo-status"], [data-action="toggle-ownership-check"], [data-action="toggle-faq"], [data-action="select-beat"], [data-action="select-project-view"], [data-action="select-about-tab"], [data-action="open-process"], [data-action="close-process"], [data-action="copy-email"], [data-work-jump]'
     );
     if (interactive) {
       playTick(interactive.classList.contains('btn-primary') ? 680 : 560, 0.03);

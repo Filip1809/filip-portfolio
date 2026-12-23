@@ -168,14 +168,42 @@ export const ABOUT_PERSPECTIVES = [
     id: 'short',
     label: 'Kort sagt',
     headline: 'Enkelt håndværk uden bureau-sprog.',
-    body: 'Jeg ser en hjemmeside som et arbejdsredskab, ikke et dyrt pynteprojekt. Du får hurtig og ærlig snak på jævnt dansk, en fast pris på skrift og en side, der er nem at rette i hverdagen.',
+    body: 'Jeg ser en hjemmeside som et arbejdsredskab, ikke et dyrt pynteprojekt. Når man ved, hvor travlt der er på gulvet eller i stalden, har man nul tålmodighed med langsomme systemer og smart konsulentsnak. Du får lige ud besked og en løsning, der bare kører.',
+    points: [
+      {
+        title: 'Praktisk arbejdsgang',
+        text: 'Kun de sider og knapper du rent faktisk bruger i hverdagen.',
+      },
+      {
+        title: 'Direkte kontakt',
+        text: 'Du snakker direkte med mig fra første mail til færdig side.',
+      },
+      {
+        title: 'Fuldt ejerskab',
+        text: 'Fast pris på skrift, dit eget domæne og ingen låste abonnementer.',
+      },
+    ],
     chips: ['Direkte kontakt', 'Fast pris', 'Let at rette selv'],
   },
   {
     id: 'tech',
     label: 'Lidt mere nørdet',
     headline: 'Ren kode uden tunge lag eller låsning.',
-    body: 'Jeg bygger primært i semantisk HTML, CSS og Vanilla JS med Vite, Firebase og Cloudinary. Ingen tunge færdigtemaer eller overflødige plugins, kun hurtig indlæsning, fuldt ejerskab og kode der er let at vedligeholde.',
-    chips: ['HTML / CSS / Vanilla JS', 'Vite & Tailwind', 'Firebase & Cloudinary'],
+    body: 'Jeg bygger primært i semantisk HTML, CSS og Vanilla JS med Vite som build-værktøj. Det giver fuld kontrol over ydeevne, tilgængelighed og vedligeholdelse uden at skulle slæbe på et tungt framework eller 30 plugins, der går i stykker ved næste opdatering.',
+    points: [
+      {
+        title: 'Hurtig frontend',
+        text: 'HTML, CSS, Vanilla JS og Tailwind v4 samlet i et let Vite-build.',
+      },
+      {
+        title: 'Letvægts-backend',
+        text: 'Firebase Auth/Firestore og Cloudinary til live data og billeder.',
+      },
+      {
+        title: 'Nulløsning uden plugins',
+        text: 'Ingen skjulte tema-afhængigheder, ren arkitektur der er let at udvide.',
+      },
+    ],
+    chips: ['HTML / CSS / Vanilla JS', 'Vite & Tailwind v4', 'Firebase & Cloudinary'],
   },
 ];

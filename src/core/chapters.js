@@ -318,15 +318,15 @@ function renderBeatsProjectChapter(project, activeBeatIndex, index) {
                 <span class="text-xs font-bold text-[var(--accent-soft)]">${escapeHtml(beat.step)}</span>
                 <span class="text-[11px] font-medium text-[var(--ink-muted)]">${escapeHtml(beat.stageLabel || '')}</span>
               </div>
-              <h3 class="mt-2 text-sm font-extrabold tracking-[-0.02em] uppercase text-[var(--ink-primary)] sm:text-base">
+              <h3 class="mt-1.5 text-sm font-extrabold tracking-[-0.02em] uppercase text-[var(--ink-primary)] sm:text-[15px]">
                 ${escapeHtml(beat.title)}
               </h3>
-              <p class="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)] sm:text-[13px]">
-                ${escapeHtml(beat.text)}
+              <p class="mt-1 text-xs leading-snug text-[var(--ink-secondary)]">
+                ${escapeHtml(beat.teaser || beat.text)}
               </p>
             </div>
 
-            <div class="mt-3.5 flex items-center justify-between border-t border-[var(--border-subtle)] pt-2.5 text-[11px] font-bold uppercase tracking-[0.08em]">
+            <div class="mt-3 flex items-center justify-between border-t border-[var(--border-subtle)] pt-2 text-[10px] font-bold uppercase tracking-[0.08em]">
               <span class="beat-cue-inactive">
                 <span>Vis trin</span>
                 <span aria-hidden="true">&rarr;</span>
@@ -517,18 +517,17 @@ function renderViewsProjectChapter(project, activeViewIndex, index) {
               ${renderViewsStageContent(project, activeViewIndex)}
             </div>
 
-            <!-- Stram 2-kolonne-række under billedet der flugter fra kant til kant -->
-            <div class="mt-7 grid gap-7 border-t border-[var(--border-subtle)] pt-6 lg:grid-cols-12 lg:items-start lg:gap-10">
-              <div class="lg:col-span-6">
-                <p class="text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
-                  ${escapeHtml(project.summary)}
+            <!-- Stram bundrække uden overflødig "Det viser demoen"-boks -->
+            <div class="mt-6 flex flex-col gap-5 border-t border-[var(--border-subtle)] pt-5 lg:flex-row lg:items-center lg:justify-between">
+              <div class="flex flex-col gap-3">
+                <p class="max-w-2xl text-sm leading-relaxed text-[var(--ink-secondary)]">
+                  Fungerende demo med slagtedatoer, forudbestilling af kødkasser og lokalt ejer-panel, hvor du kan teste at rette priser og melde varer udsolgt uden login.
                 </p>
-
-                <div class="mt-5 flex flex-col gap-3">
-                  <div class="text-xs text-[var(--ink-muted)]">
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <span class="text-xs text-[var(--ink-muted)]">
                     <span class="font-bold uppercase tracking-[0.08em]">Rolle:</span>
                     <span class="ml-1.5 text-[var(--ink-secondary)]">${escapeHtml(project.role)}</span>
-                  </div>
+                  </span>
                   <div class="flex flex-wrap gap-1.5">
                     ${project.stack
                       .map(
@@ -541,42 +540,33 @@ function renderViewsProjectChapter(project, activeViewIndex, index) {
                       .join('')}
                   </div>
                 </div>
+              </div>
 
-                <div class="mt-6 flex flex-wrap gap-3">
-                  ${
-                    project.links?.live
-                      ? `
-                      <a
-                        href="${escapeHtml(project.links.live)}"
-                        target="_blank"
-                        rel="noreferrer"
-                        class="btn-primary px-5 py-3 text-xs"
-                      >
-                        ${renderRollLabel(project.links.liveLabel || 'Prøv live-demo', '&nearr;')}
-                      </a>
-                    `
-                      : ''
-                  }
-                  <button
-                    type="button"
-                    data-action="open-process"
-                    data-project-id="${escapeHtml(project.id)}"
-                    class="btn-secondary px-5 py-3 text-xs"
+              <div class="flex shrink-0 flex-wrap gap-3">
+                ${
+                  project.links?.live
+                    ? `
+                    <a
+                      href="${escapeHtml(project.links.live)}"
+                      target="_blank"
+                      rel="noreferrer"
+                      class="btn-primary px-5 py-3 text-xs"
+                    >
+                      ${renderRollLabel(project.links.liveLabel || 'Prøv live-demo', '&nearr;')}
+                    </a>
+                  `
+                    : ''
+                }
+                <button
+                  type="button"
+                  data-action="open-process"
+                  data-project-id="${escapeHtml(project.id)}"
+                  class="btn-secondary px-5 py-3 text-xs"
                 >
                   ${renderRollLabel('Læs processen')}
                 </button>
               </div>
             </div>
-
-            <div class="ui-card-radius border border-[var(--border-subtle)] bg-[var(--bg-base)]/75 p-5 sm:p-6 lg:col-span-6">
-              <div class="mb-4 text-xs font-bold uppercase tracking-[0.12em] text-[var(--accent-soft)]">
-                Det viser demoen
-              </div>
-              <ul>
-                ${highlightsMarkup}
-              </ul>
-            </div>
-          </div>
           </div>
         </div>
       </div>
@@ -1170,22 +1160,17 @@ function renderProcessChapter() {
       class="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/35"
     >
       <div class="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
-        <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <div class="lg:col-span-8">
-            <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">
-              Sådan arbejder jeg
-            </p>
-            <h2
-              data-reveal
-              class="heading-agency mt-2 text-2xl leading-[1.12] text-[var(--ink-primary)] sm:mt-3 sm:text-4xl lg:text-[2.75rem]"
-            >
-              <span class="sm:hidden">Løsninger, der virker i praksis.</span>
-              <span class="hidden sm:inline">Mindre støj. Mere tydelighed. Løsninger, der faktisk virker i praksis.</span>
-            </h2>
-          </div>
-          <p class="hidden text-sm leading-relaxed text-[var(--ink-secondary)] lg:col-span-4 lg:block">
-            Klik gennem de fire trin og prøv selv, hvordan strukturen, prototypen og dit eget admin-panel fungerer i praksis.
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">
+            Sådan arbejder jeg
           </p>
+          <h2
+            data-reveal
+            class="heading-agency mt-2 max-w-4xl text-2xl leading-[1.12] text-[var(--ink-primary)] sm:mt-3 sm:text-4xl lg:text-[2.75rem]"
+          >
+            <span class="sm:hidden">Løsninger, der virker i praksis.</span>
+            <span class="hidden sm:inline">Mindre støj. Mere tydelighed. Løsninger, der faktisk virker i praksis.</span>
+          </h2>
         </div>
 
         <!-- Interaktiv trin-tidslinje + bred 50/50 mørk arbejdsbænk -->
@@ -1377,6 +1362,22 @@ function renderAboutChapter() {
         <p class="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
           ${escapeHtml(tab.body)}
         </p>
+        ${
+          Array.isArray(tab.points) && tab.points.length > 0
+            ? `<div class="mt-4 grid gap-2.5 sm:grid-cols-3">
+                ${tab.points
+                  .map(
+                    (pt) => `
+                    <div class="rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-base)]/80 p-3">
+                      <div class="text-xs font-bold text-[var(--ink-primary)]">${escapeHtml(pt.title)}</div>
+                      <p class="mt-1 text-[11px] leading-snug text-[var(--ink-secondary)]">${escapeHtml(pt.text)}</p>
+                    </div>
+                  `
+                  )
+                  .join('')}
+              </div>`
+            : ''
+        }
         <div class="mt-4 flex flex-wrap gap-1.5">
           ${tab.chips
             .map(
@@ -1400,28 +1401,41 @@ function renderAboutChapter() {
     >
       <div class="mx-auto max-w-6xl px-5 pt-14 pb-12 sm:px-8 sm:pt-24 sm:pb-16 lg:pt-28 lg:pb-20">
         <div class="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
-          <!-- Venstre: Fast 4:5 portræt med sømløst udskåret hjørne og status-badge -->
+          <!-- Venstre: Mørkt redaktionelt portræt med blå bagglød, bundfade og svage hjørne-sigtekorn -->
           <div class="lg:col-span-5">
             <div
               data-module-slot="about-portrait"
-              class="about-cutout-frame relative aspect-[4/5] w-full max-w-xs sm:max-w-sm lg:max-w-md"
+              data-editorial-portrait
+              class="editorial-portrait-card relative aspect-[4/5] w-full max-w-xs overflow-hidden sm:max-w-sm lg:max-w-md"
             >
-              <div class="about-photo-wrap h-full w-full overflow-hidden rounded-[var(--radius-card)] bg-[var(--bg-surface)]">
-                <img
-                  src="${escapeHtml(SITE_PROFILE.portrait)}"
-                  alt="Portræt af ${escapeHtml(SITE_PROFILE.name)}"
-                  loading="lazy"
-                  decoding="async"
-                  class="h-full w-full object-cover object-top"
-                />
-              </div>
+              <!-- Subtil Cobalt Blue bagglød -->
+              <div class="editorial-portrait-glow" aria-hidden="true"></div>
+              <!-- Diskrete arkitektoniske hjørne-kryds (+) -->
+              <span class="editorial-cross editorial-cross-tl" aria-hidden="true">+</span>
+              <span class="editorial-cross editorial-cross-tr" aria-hidden="true">+</span>
+              <span class="editorial-cross editorial-cross-bl" aria-hidden="true">+</span>
+              <span class="editorial-cross editorial-cross-br" aria-hidden="true">+</span>
 
-              <!-- Sømløst udskåret hjørne (ingen rammekant der skærer gennem hakket) -->
-              <div class="about-corner-notch">
-                <span class="inline-flex items-center gap-2 rounded-full border border-emerald-400/35 bg-[#1B1D22] px-3 py-1.5 text-[11px] font-semibold text-[var(--ink-primary)] shadow-sm">
-                  <span class="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
-                  <span>Klar til nye opgaver</span>
-                </span>
+              <img
+                src="${escapeHtml(SITE_PROFILE.portrait)}"
+                alt="Portræt af ${escapeHtml(SITE_PROFILE.name)}"
+                loading="lazy"
+                decoding="async"
+                class="relative z-10 h-full w-full object-cover object-top"
+              />
+
+              <!-- Cursor-reaktiv spotlight overlay -->
+              <div class="editorial-portrait-spot" aria-hidden="true"></div>
+
+              <!-- Mørk bundfade + rolig redaktionel signatur -->
+              <div class="editorial-portrait-fade" aria-hidden="true"></div>
+              <div class="absolute inset-x-0 bottom-0 z-20 px-5 pb-4 pt-10">
+                <div class="text-sm font-bold tracking-[-0.01em] text-[var(--ink-primary)]">
+                  ${escapeHtml(SITE_PROFILE.shortName)}
+                </div>
+                <div class="mt-0.5 text-xs text-[var(--ink-secondary)]">
+                  Webudvikler · ${escapeHtml(SITE_PROFILE.base)}
+                </div>
               </div>
             </div>
           </div>
