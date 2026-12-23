@@ -2,7 +2,7 @@ import { SITE_PROFILE } from './site.js';
 import { escapeHtml } from './utils.js';
 
 const MOBILE_NAV_ITEMS = [
-  { num: '01', label: 'Arbejde', target: 'damsgaard-galloway' },
+  { num: '01', label: 'Arbejde', target: 'arbejde' },
   { num: '02', label: 'Ydelser', target: 'ydelser' },
   { num: '03', label: 'Arbejdsgang', target: 'tilgang' },
   { num: '04', label: 'Om mig', target: 'om-mig' },
@@ -45,22 +45,22 @@ export function renderHeader(state) {
 
   return `
     <header class="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[#141518]">
-      <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-8 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-4">
         <a
           href="#top"
           data-action="scroll-to"
           data-target="top"
-          class="text-sm font-extrabold tracking-[-0.03em] uppercase text-[var(--ink-primary)] transition-colors hover:text-[var(--accent-soft)]"
+          class="justify-self-start text-sm font-extrabold tracking-[-0.03em] uppercase text-[var(--ink-primary)] transition-colors hover:text-[var(--accent-soft)]"
         >
           ${escapeHtml(SITE_PROFILE.shortName)}
         </a>
 
-        <!-- Desktop-navigation -->
-        <nav aria-label="Hovednavigation" class="hidden items-center gap-7 md:flex">
+        <!-- Centreret desktop-navigation -->
+        <nav aria-label="Hovednavigation" class="hidden items-center justify-center gap-7 md:flex">
           <a
-            href="#damsgaard-galloway"
+            href="#arbejde"
             data-action="scroll-to"
-            data-target="damsgaard-galloway"
+            data-target="arbejde"
             class="text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink-primary)]"
           >
             Arbejde
@@ -89,15 +89,19 @@ export function renderHeader(state) {
           >
             Om mig
           </a>
+        </nav>
+
+        <!-- Kompakt solid hvid CTA-knap til højre på desktop -->
+        <div class="hidden items-center justify-end md:flex">
           <a
             href="#kontakt"
             data-action="scroll-to"
             data-target="kontakt"
-            class="btn-secondary px-4 py-2 text-xs"
+            class="btn-primary px-4 py-2 text-xs"
           >
             Kontakt
           </a>
-        </nav>
+        </div>
 
         <!-- Mobil-menuknap -->
         <button
@@ -105,7 +109,7 @@ export function renderHeader(state) {
           data-action="toggle-mobile-menu"
           aria-expanded="${state.mobileMenuOpen}"
           aria-controls="mobile-overlay"
-          class="border border-[var(--border-strong)] px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.08em] text-[var(--ink-primary)] md:hidden"
+          class="border border-[var(--border-strong)] px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.08em] text-[var(--ink-primary)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--bg-elevated)] hover:text-[var(--accent-soft)] md:hidden"
         >
           Menu
         </button>
@@ -130,7 +134,7 @@ export function renderHeader(state) {
           <button
             type="button"
             data-action="close-mobile-menu"
-            class="border border-[var(--border-strong)] px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.08em] text-[var(--ink-primary)] transition-colors hover:border-[var(--accent)]"
+            class="border border-[var(--border-strong)] px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.08em] text-[var(--ink-primary)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--bg-elevated)] hover:text-[var(--accent-soft)]"
           >
             Luk
           </button>

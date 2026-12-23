@@ -54,22 +54,29 @@ function renderMediaContent(media, showcaseId) {
           ${slidesMarkup}
         </div>
 
-        <!-- Ren fremdriftslinje direkte under billedet med diskret pause-indikator -->
+        <!-- Ren fremdriftslinje direkte under billedet med klikbar Pause/Afspil-knap -->
         <div class="bg-[var(--bg-surface)]/80 px-4 py-2.5 sm:px-6">
           <div class="flex items-center justify-between gap-3 text-[11px] font-semibold text-[var(--ink-secondary)]">
             <span data-showcase-label>${escapeHtml(slides[0].label || '')}</span>
             <div class="flex items-center gap-3">
-              <span class="showcase-pause-badge" aria-hidden="true">
-                <span class="inline-flex items-center gap-[2px]">
+              <button
+                type="button"
+                data-action="toggle-showcase-pause"
+                data-showcase-id="${escapeHtml(showcaseId)}"
+                aria-pressed="false"
+                aria-label="Sæt billedserien på pause"
+                class="showcase-pause-btn inline-flex items-center gap-1.5 border border-[var(--border-subtle)] bg-[var(--bg-base)] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--ink-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--ink-primary)]"
+              >
+                <span data-pause-icon class="inline-flex items-center gap-[2px]" aria-hidden="true">
                   <span class="block h-2 w-[2px] bg-current"></span>
                   <span class="block h-2 w-[2px] bg-current"></span>
                 </span>
-                <span>På pause</span>
-              </span>
+                <span data-pause-text>Pause</span>
+              </button>
               <span data-showcase-counter class="text-[var(--ink-muted)]">01 / ${String(slides.length).padStart(2, '0')}</span>
             </div>
           </div>
-          <div class="mt-1 flex items-center gap-2">
+          <div class="mt-1.5 flex items-center gap-2">
             ${progressBars}
           </div>
         </div>
@@ -115,30 +122,7 @@ function renderImpactStrip(impactItems) {
   `;
 }
 
-function renderOpeningChapter(projects) {
-  const indexLinks = projects
-    .map(
-      (project) => `
-      <a
-        href="#${escapeHtml(project.id)}"
-        data-action="scroll-to"
-        data-target="${escapeHtml(project.id)}"
-        class="group flex items-baseline justify-between gap-4 border-t border-[var(--border-subtle)] py-4 transition-colors hover:border-[var(--accent)]"
-      >
-        <span class="flex items-baseline gap-3">
-          <span class="text-xs font-bold text-[var(--accent-soft)]">${escapeHtml(project.number)}</span>
-          <span class="text-sm font-bold tracking-[-0.02em] text-[var(--ink-primary)] transition-colors group-hover:text-[var(--accent-soft)] sm:text-base">
-            ${escapeHtml(project.title)}
-          </span>
-        </span>
-        <span class="text-xs text-[var(--ink-muted)] transition-colors group-hover:text-[var(--ink-secondary)]">
-          ${escapeHtml(project.label)} &darr;
-        </span>
-      </a>
-    `
-    )
-    .join('');
-
+function renderOpeningChapter() {
   const heroFactsMarkup = SITE_PROFILE.heroFacts
     .map(
       (fact) => `
@@ -159,62 +143,64 @@ function renderOpeningChapter(projects) {
     <section
       id="top"
       data-scroll-chapter="opening"
-      class="mx-auto max-w-6xl px-5 pt-12 pb-14 sm:px-8 sm:pt-18 sm:pb-20 lg:pt-24 lg:pb-24"
+      class="relative overflow-hidden"
     >
-      <div class="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
-        <div class="lg:col-span-8">
-          <p data-reveal class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">
-            ${escapeHtml(SITE_PROFILE.name)} · ${escapeHtml(SITE_PROFILE.base)}
-          </p>
+      <div data-module-slot="hero-ambient" aria-hidden="true"></div>
 
-          <h1
-            data-reveal
-            class="display-agency mt-5 max-w-4xl text-[clamp(2rem,4.9vw,4.15rem)] text-[var(--ink-primary)]"
-          >
-            Ærlige hjemmesider, der virker
-            <span class="text-[var(--accent)]">i hverdagen.</span>
-          </h1>
+      <div class="relative z-10 mx-auto flex max-w-6xl flex-col justify-center px-5 py-14 sm:px-8 sm:py-20 lg:min-h-[80vh] lg:py-20">
+        <div class="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
+          <div class="lg:col-span-8">
+            <p data-reveal class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">
+              ${escapeHtml(SITE_PROFILE.name)} · ${escapeHtml(SITE_PROFILE.base)}
+            </p>
 
-          <p
-            data-reveal
-            class="mt-6 max-w-xl text-base leading-relaxed text-[var(--ink-secondary)] sm:text-lg"
-          >
-            Jeg bygger hurtige hjemmesider og skærer alt det overflødige væk. Her finder du rigtige løsninger bygget til mennesker, der hellere vil passe deres forretning end slås med et tungt CMS.
-          </p>
-
-          <div data-reveal class="mt-8">
-            <a
-              href="#damsgaard-galloway"
-              data-action="scroll-to"
-              data-target="damsgaard-galloway"
-              class="btn-primary px-6 py-3.5 text-xs"
+            <h1
+              data-reveal
+              class="display-agency mt-5 max-w-4xl text-[clamp(2rem,4.9vw,4.15rem)] text-[var(--ink-primary)]"
             >
-              <span>Se udvalgt arbejde</span>
-              <span aria-hidden="true">&darr;</span>
-            </a>
+              Ærlige hjemmesider, der virker
+              <span class="text-[var(--accent)]">i hverdagen.</span>
+            </h1>
+
+            <p
+              data-reveal
+              class="mt-6 max-w-xl text-base leading-relaxed text-[var(--ink-secondary)] sm:text-lg"
+            >
+              Jeg bygger hurtige hjemmesider og skærer alt det overflødige væk. Her finder du rigtige løsninger bygget til mennesker, der hellere vil passe deres forretning end slås med et tungt CMS.
+            </p>
+
+            <div data-reveal class="mt-8">
+              <a
+                href="#arbejde"
+                data-action="scroll-to"
+                data-target="arbejde"
+                class="btn-primary px-6 py-3.5 text-xs"
+              >
+                <span>Se udvalgt arbejde</span>
+                <span aria-hidden="true">&darr;</span>
+              </a>
+            </div>
           </div>
+
+          <!-- Stramt, afdæmpet faktapanel på højre side af desktop-hero -->
+          <aside
+            aria-label="Kort overblik"
+            class="border border-[var(--border-subtle)] bg-[var(--bg-surface)]/55 px-5 py-1.5 lg:col-span-4"
+          >
+            <dl class="divide-y divide-[var(--border-subtle)]">
+              ${heroFactsMarkup}
+            </dl>
+          </aside>
         </div>
-
-        <!-- Stramt, afdæmpet faktapanel på højre side af desktop-hero -->
-        <aside
-          aria-label="Kort overblik"
-          class="border border-[var(--border-subtle)] bg-[var(--bg-surface)]/55 px-5 py-1.5 lg:col-span-4"
-        >
-          <dl class="divide-y divide-[var(--border-subtle)]">
-            ${heroFactsMarkup}
-          </dl>
-        </aside>
       </div>
 
-      <!-- Direkte kapitel-indgang i bunden af åbningen -->
-      <div class="mt-12 grid gap-x-8 sm:mt-16 sm:grid-cols-2">
-        ${indexLinks}
-      </div>
+      <!-- Generisk slot klar til det glidende billedbånd i Fase 3, Trin 3 -->
+      <div data-module-slot="top-strip"></div>
     </section>
   `;
 }
 
-export function renderFeaturedStageContent(project, activeBeatIndex) {
+export function renderBeatsStageContent(project, activeBeatIndex) {
   const beats = Array.isArray(project.beats) ? project.beats : [];
   const activeBeat = beats[activeBeatIndex] || beats[0];
   const media =
@@ -224,12 +210,12 @@ export function renderFeaturedStageContent(project, activeBeatIndex) {
   return `
     <div>
       <!-- Fast 16:10 fuldbredde-mediecontainer med 60 fps silkeblød skærmserie -->
-      ${renderMediaContent(media, `featured-${activeBeatIndex}`)}
+      ${renderMediaContent(media, `project-${project.id}-beat-${activeBeatIndex}`)}
     </div>
   `;
 }
 
-export function renderSecondaryStageContent(project, activeViewIndex) {
+export function renderViewsStageContent(project, activeViewIndex) {
   const views = Array.isArray(project.views) ? project.views : [];
   const activeView = views[activeViewIndex] || views[0];
   const media =
@@ -241,7 +227,7 @@ export function renderSecondaryStageContent(project, activeViewIndex) {
       (view, index) => `
       <button
         type="button"
-        data-action="select-secondary-view"
+        data-action="select-project-view"
         data-project-id="${escapeHtml(project.id)}"
         data-view-index="${index}"
         aria-pressed="${index === activeViewIndex}"
@@ -255,7 +241,7 @@ export function renderSecondaryStageContent(project, activeViewIndex) {
 
   return `
     <div>
-      ${renderMediaContent(media, `secondary-${project.id}-${activeViewIndex}`)}
+      ${renderMediaContent(media, `project-${project.id}-view-${activeViewIndex}`)}
 
       <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] px-4 py-3.5 sm:px-6">
         <div class="flex flex-wrap gap-2">
@@ -267,23 +253,33 @@ export function renderSecondaryStageContent(project, activeViewIndex) {
   `;
 }
 
-function renderFeaturedProjectChapter(project, activeBeatIndex) {
-  if (!project) return '';
+function getStageSlotAttrs(project) {
+  const hasBeforeAfter = Boolean(project.beforeImage && project.afterImage);
+  if (!hasBeforeAfter) {
+    return 'data-module-slot="project-preview"';
+  }
+  return `data-module-slot="project-preview" data-before-after="true" data-before-src="${escapeHtml(project.beforeImage)}" data-after-src="${escapeHtml(project.afterImage)}"`;
+}
 
+function renderBeatsProjectChapter(project, activeBeatIndex, index) {
   const beats = Array.isArray(project.beats) ? project.beats : [];
+  const isAlternateBg = index % 2 === 1;
+
   const beatsMarkup = beats
-    .map((beat, index) => {
-      const isActive = index === activeBeatIndex;
+    .map((beat, beatIndex) => {
+      const isActive = beatIndex === activeBeatIndex;
       return `
         <article
-          data-story-beat="${index}"
+          data-story-beat="${beatIndex}"
+          data-project-id="${escapeHtml(project.id)}"
           data-active="${isActive}"
           class="story-beat flex flex-col"
         >
           <button
             type="button"
             data-action="select-beat"
-            data-beat-index="${index}"
+            data-project-id="${escapeHtml(project.id)}"
+            data-beat-index="${beatIndex}"
             aria-pressed="${isActive}"
             class="flex h-full w-full cursor-pointer flex-col justify-between p-5 text-left sm:p-6"
           >
@@ -319,9 +315,9 @@ function renderFeaturedProjectChapter(project, activeBeatIndex) {
   return `
     <section
       id="${escapeHtml(project.id)}"
-      data-scroll-chapter="featured-case"
+      data-scroll-chapter="project-case"
       data-project-id="${escapeHtml(project.id)}"
-      class="border-t border-[var(--border-subtle)]"
+      class="border-t border-[var(--border-subtle)] ${isAlternateBg ? 'bg-[var(--bg-surface)]/45' : ''}"
     >
       <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24 lg:py-28">
         <!-- Kapitelhoved -->
@@ -354,23 +350,23 @@ function renderFeaturedProjectChapter(project, activeBeatIndex) {
 
         ${renderImpactStrip(project.impact)}
 
-        <!-- Stort fuldbredde 16:10 preview-vindue (slot til Fase 3 Før/Efter-modul) -->
+        <!-- Stort fuldbredde 16:10 preview-vindue med generiske Fase 3-hooks -->
         <div class="mt-10 lg:mt-12">
           <div
-            id="featured-stage"
-            data-module-slot="damsgaard-before-after"
+            id="project-stage-${escapeHtml(project.id)}"
+            data-project-stage="${escapeHtml(project.id)}"
+            ${getStageSlotAttrs(project)}
             class="stage-frame-accent overflow-hidden"
           >
-            ${renderFeaturedStageContent(project, activeBeatIndex)}
+            ${renderBeatsStageContent(project, activeBeatIndex)}
           </div>
 
           <!-- Kort ledetekst så klikbarheden er tydelig med det samme -->
-          <div class="mt-5 flex items-center justify-between gap-3 text-xs text-[var(--ink-muted)]">
+          <div class="mt-5 text-xs text-[var(--ink-muted)]">
             <span>Klik på et trin for at skifte visning</span>
-            <span class="hidden sm:inline">Hold musen over billedet for at pause</span>
           </div>
 
-          <!-- 3 klikbare fortælletrin i stram 3-kolonne-række der flugter med billedet -->
+          <!-- Klikbare fortælletrin i stram 3-kolonne-række der flugter med billedet -->
           <div class="mt-3 grid gap-4 lg:grid-cols-3">
             ${beatsMarkup}
           </div>
@@ -420,14 +416,13 @@ function renderFeaturedProjectChapter(project, activeBeatIndex) {
   `;
 }
 
-function renderSecondaryProjectChapter(project, activeViewIndex) {
-  if (!project) return '';
-
+function renderViewsProjectChapter(project, activeViewIndex, index) {
+  const isAlternateBg = index % 2 === 1;
   const highlightsMarkup = (project.highlights || [])
     .map(
-      (item, index) => `
+      (item, itemIndex) => `
       <li class="flex items-start gap-3 border-t border-[var(--border-subtle)] py-3.5 first:border-t-0 first:pt-0 last:pb-0">
-        <span class="text-xs font-bold text-[var(--accent-soft)]">${String(index + 1).padStart(2, '0')}</span>
+        <span class="text-xs font-bold text-[var(--accent-soft)]">${String(itemIndex + 1).padStart(2, '0')}</span>
         <span class="text-sm leading-relaxed text-[var(--ink-secondary)]">${escapeHtml(item)}</span>
       </li>
     `
@@ -437,9 +432,9 @@ function renderSecondaryProjectChapter(project, activeViewIndex) {
   return `
     <section
       id="${escapeHtml(project.id)}"
-      data-scroll-chapter="secondary-case"
+      data-scroll-chapter="project-case"
       data-project-id="${escapeHtml(project.id)}"
-      class="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/45"
+      class="border-t border-[var(--border-subtle)] ${isAlternateBg ? 'bg-[var(--bg-surface)]/45' : ''}"
     >
       <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24 lg:py-28">
         <div class="flex flex-wrap items-end justify-between gap-4">
@@ -474,11 +469,12 @@ function renderSecondaryProjectChapter(project, activeViewIndex) {
         <!-- Stort fuldbredde 16:10 preview-vindue med skifteknapper -->
         <div class="mt-10 lg:mt-12">
           <div
-            id="secondary-stage-${escapeHtml(project.id)}"
-            data-module-slot="skovbryn-preview"
+            id="project-stage-${escapeHtml(project.id)}"
+            data-project-stage="${escapeHtml(project.id)}"
+            ${getStageSlotAttrs(project)}
             class="stage-frame overflow-hidden"
           >
-            ${renderSecondaryStageContent(project, activeViewIndex)}
+            ${renderViewsStageContent(project, activeViewIndex)}
           </div>
 
           <!-- Stram 2-kolonne-række under billedet der flugter fra kant til kant -->
@@ -836,9 +832,10 @@ function renderContactChapter() {
         href="${escapeHtml(social.url)}"
         target="_blank"
         rel="noreferrer"
-        class="text-xs font-medium text-[var(--ink-muted)] transition-colors hover:text-[var(--ink-primary)]"
+        class="inline-flex items-center gap-1.5 border border-[var(--border-subtle)] bg-[var(--bg-base)] px-3.5 py-2 text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
       >
-        ${escapeHtml(social.label)} &nearr;
+        <span>${escapeHtml(social.label)}</span>
+        <span aria-hidden="true">&nearr;</span>
       </a>
     `
     )
@@ -851,8 +848,8 @@ function renderContactChapter() {
       class="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/35"
     >
       <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24 lg:py-28">
-        <div class="grid gap-12 lg:grid-cols-12 lg:items-start">
-          <!-- Venstre: Direkte kontaktvej med e-mail øverst og nedtonede sociale links under -->
+        <div class="grid gap-12 lg:grid-cols-12 lg:items-stretch">
+          <!-- Venstre: Direkte kontaktvej med e-mail øverst og tydelige sociale links under -->
           <div class="lg:col-span-5">
             <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">
               Kontakt
@@ -890,24 +887,28 @@ function renderContactChapter() {
                   </button>
                 </dd>
               </div>
-              <div class="flex items-center justify-between gap-4 py-3.5">
-                <dt class="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">Navn</dt>
-                <dd class="text-sm font-medium text-[var(--ink-secondary)]">${escapeHtml(SITE_PROFILE.name)}</dd>
+              <div class="py-4">
+                <dt class="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+                  Navn
+                </dt>
+                <dd class="mt-2 text-sm font-semibold text-[var(--ink-primary)] sm:text-base">
+                  ${escapeHtml(SITE_PROFILE.name)}
+                </dd>
               </div>
             </dl>
 
-            <!-- Nedtonede sekundære links -->
-            <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <!-- Tydelige sociale links med skarpe kanter -->
+            <div class="mt-6 flex flex-wrap items-center gap-2.5">
               ${secondarySocials}
             </div>
           </div>
 
           <!-- Højre: Stilren 3-felters kontaktformular klar til Formspree / Web3Forms -->
-          <div class="lg:col-span-7">
+          <div class="flex lg:col-span-7">
             <form
               id="contact-form"
               novalidate
-              class="border border-[var(--border-subtle)] bg-[var(--bg-base)] p-6 sm:p-8"
+              class="flex h-full w-full flex-col border border-[var(--border-subtle)] bg-[var(--bg-base)] p-6 sm:p-8"
             >
               <div class="mb-6 flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
                 <span class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">
@@ -916,7 +917,7 @@ function renderContactChapter() {
                 <span class="text-xs text-[var(--ink-muted)]">Svar inden for 24 timer</span>
               </div>
 
-              <div class="space-y-5">
+              <div class="flex flex-1 flex-col gap-5">
                 <div class="grid gap-5 sm:grid-cols-2">
                   <div>
                     <label
@@ -954,7 +955,7 @@ function renderContactChapter() {
                   </div>
                 </div>
 
-                <div>
+                <div class="flex flex-1 flex-col">
                   <label
                     for="contact-message"
                     class="mb-2 block text-xs font-bold uppercase tracking-[0.08em] text-[var(--ink-secondary)]"
@@ -967,7 +968,7 @@ function renderContactChapter() {
                     rows="4"
                     required
                     placeholder="Fortæl kort hvad du vil bygge, eller hvad du har brug for hjælp til."
-                    class="ws-input resize-y"
+                    class="ws-input min-h-[120px] flex-1 resize-y"
                   ></textarea>
                 </div>
 
@@ -1016,18 +1017,33 @@ function renderContactChapter() {
 }
 
 export function renderChapters(state, projects) {
-  const featuredProject = projects.find((item) => item.featured) || projects[0];
-  const secondaryProjects = projects.filter((item) => item.id !== featuredProject?.id);
+  const featuredProjects = projects.filter((item) => item.featured !== false);
+
+  const projectSections = featuredProjects
+    .map((project, index) => {
+      if (Array.isArray(project.beats) && project.beats.length > 0) {
+        return renderBeatsProjectChapter(
+          project,
+          state.beatByProject[project.id] || 0,
+          index
+        );
+      }
+
+      return renderViewsProjectChapter(
+        project,
+        state.viewByProject[project.id] || 0,
+        index
+      );
+    })
+    .join('');
 
   return `
     <main>
-      ${renderOpeningChapter(projects)}
-      ${renderFeaturedProjectChapter(featuredProject, state.activeBeatIndex)}
-      ${secondaryProjects
-        .map((project) =>
-          renderSecondaryProjectChapter(project, state.secondaryViewByProject[project.id] || 0)
-        )
-        .join('')}
+      ${renderOpeningChapter()}
+      <div id="arbejde" data-module-slot="work-stack">
+        ${projectSections}
+      </div>
+      <div data-module-slot="skills-strip"></div>
       ${renderServicesChapter()}
       ${renderProcessChapter()}
       ${renderAboutChapter()}

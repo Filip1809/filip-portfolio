@@ -47,6 +47,11 @@
     color: #ffffff;
   }
 
+  button:not(:disabled),
+  [role="button"] {
+    cursor: pointer;
+  }
+
   a:focus-visible,
   button:focus-visible,
   input:focus-visible,
@@ -188,22 +193,18 @@
   animation: showcaseFill 4000ms linear forwards;
 }
 
+.showcase-bar[data-state="paused-active"] .showcase-bar-fill {
+  width: 100%;
+  animation: none;
+}
+
 [data-showcase][data-paused="true"] .showcase-bar[data-state="active"] .showcase-bar-fill {
   animation-play-state: paused;
 }
 
-/* Diskret pause-indikator i caption-linjen ved hover */
-.showcase-pause-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  opacity: 0;
+.showcase-pause-btn[aria-pressed="true"] {
+  border-color: var(--accent);
   color: var(--accent-soft);
-  transition: opacity 150ms ease;
-}
-
-[data-showcase][data-paused="true"] .showcase-pause-badge {
-  opacity: 1;
 }
 
 @keyframes showcaseFill {
