@@ -72,13 +72,13 @@ export function renderHeader(state) {
       </div>
 
       <!-- Åben desktop-topbar ved load -> kompakt w-fit mørk dock ved scroll (md+) -->
-      <div class="floating-nav-pill pointer-events-auto mx-auto hidden w-fit items-center gap-7 rounded-full px-5 py-2 md:flex lg:gap-9 lg:px-6">
-        <nav aria-label="Venstre navigation" class="flex items-center gap-6 lg:gap-7">
+      <div class="floating-nav-pill pointer-events-auto mx-auto hidden w-fit items-center gap-5 rounded-full px-5 py-2 md:flex lg:gap-7 lg:px-6 lg:py-2.5">
+        <nav aria-label="Venstre navigation" class="flex items-center gap-1.5 lg:gap-2">
           <a
             href="#arbejde"
             data-action="scroll-to"
             data-target="arbejde"
-            class="text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink-primary)]"
+            class="inline-flex min-h-[44px] items-center rounded-full px-3.5 py-2.5 text-[15px] font-medium text-[var(--ink-secondary)] transition-colors hover:bg-white/[0.06] hover:text-[var(--ink-primary)]"
           >
             Arbejde
           </a>
@@ -86,7 +86,7 @@ export function renderHeader(state) {
             href="#ydelser"
             data-action="scroll-to"
             data-target="ydelser"
-            class="text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink-primary)]"
+            class="inline-flex min-h-[44px] items-center rounded-full px-3.5 py-2.5 text-[15px] font-medium text-[var(--ink-secondary)] transition-colors hover:bg-white/[0.06] hover:text-[var(--ink-primary)]"
           >
             Ydelser
           </a>
@@ -99,7 +99,7 @@ export function renderHeader(state) {
           aria-label="Filip Damsgaard, til toppen"
           class="nav-avatar-trigger relative flex shrink-0 items-center justify-center rounded-full"
         >
-          <span class="nav-avatar-ring block h-11 w-11 overflow-hidden rounded-full border border-[var(--border-subtle)] bg-[var(--bg-base)]">
+          <span class="nav-avatar-ring block h-12 w-12 overflow-hidden rounded-full border border-[var(--border-subtle)] bg-[var(--bg-base)]">
             <img
               src="${escapeHtml(SITE_PROFILE.portrait)}"
               alt="${escapeHtml(SITE_PROFILE.shortName)}"
@@ -110,12 +110,12 @@ export function renderHeader(state) {
           </span>
         </a>
 
-        <div class="flex items-center gap-6 lg:gap-7">
+        <div class="flex items-center gap-2.5 lg:gap-3.5">
           <a
             href="#om-mig"
             data-action="scroll-to"
             data-target="om-mig"
-            class="text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink-primary)]"
+            class="inline-flex min-h-[44px] items-center rounded-full px-3.5 py-2.5 text-[15px] font-medium text-[var(--ink-secondary)] transition-colors hover:bg-white/[0.06] hover:text-[var(--ink-primary)]"
           >
             Om mig
           </a>
@@ -123,7 +123,7 @@ export function renderHeader(state) {
             href="#kontakt"
             data-action="scroll-to"
             data-target="kontakt"
-            class="btn-primary btn-pill px-5 py-2 text-xs"
+            class="btn-primary btn-pill min-h-[44px] px-6 py-2.5 text-[13px]"
           >
             ${renderRollLabel('Kontakt')}
           </a>

@@ -127,11 +127,11 @@ function renderOpeningChapter() {
     <section
       id="top"
       data-scroll-chapter="opening"
-      class="relative overflow-hidden"
+      class="relative flex min-h-[100svh] flex-col overflow-hidden"
     >
       <div data-module-slot="hero-ambient" aria-hidden="true"></div>
 
-      <div class="relative z-10 mx-auto flex max-w-5xl flex-col items-center justify-center px-5 pt-16 pb-16 text-center sm:px-8 sm:pt-28 sm:pb-24 lg:min-h-[82vh] lg:pt-32 lg:pb-20">
+      <div class="relative z-10 mx-auto my-auto flex max-w-5xl flex-col items-center justify-center px-5 pt-20 pb-16 text-center sm:px-8 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-20">
         <p
           data-reveal
           data-hero-enter
