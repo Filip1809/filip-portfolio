@@ -110,7 +110,7 @@ export function renderHeader(state) {
           </span>
         </a>
 
-        <div class="flex items-center gap-2.5 lg:gap-3.5">
+        <div class="flex items-center gap-2 lg:gap-3">
           <a
             href="#om-mig"
             data-action="scroll-to"
@@ -119,6 +119,24 @@ export function renderHeader(state) {
           >
             Om mig
           </a>
+          <button
+            type="button"
+            data-action="toggle-ui-sound"
+            aria-pressed="false"
+            aria-label="Slå diskrete kliklyde til"
+            data-sound-on="false"
+            class="ui-sound-btn inline-flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-white/[0.03] text-[var(--ink-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--ink-primary)]"
+          >
+            <svg data-sound-icon="off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 5L6 9H2v6h4l5 4V5z" />
+              <path d="M22 9l-6 6M16 9l6 6" />
+            </svg>
+            <svg data-sound-icon="on" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 5L6 9H2v6h4l5 4V5z" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+          </button>
           <a
             href="#kontakt"
             data-action="scroll-to"

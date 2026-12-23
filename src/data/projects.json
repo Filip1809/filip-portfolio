@@ -11,9 +11,9 @@
     "role": "Design, frontend og skræddersyet dansk CMS",
     "headline": "Fra klodset og forældet gårdside til hurtig hjemmeside, som ejeren selv opdaterer fra mobilen på under et minut.",
     "summary": "Komplet redesign af en vestjysk avlsgårds hjemmeside, koblet direkte på et specialbygget dansk redigeringspanel i Firebase og Cloudinary.",
-    "image": "media/damsgaard-hero.webp",
-    "beforeImage": "media/damsgaard-before-1.webp",
-    "afterImage": "media/damsgaard-hero.webp",
+    "image": "./media/damsgaard-hero.webp",
+    "beforeImage": "./media/damsgaard-before-1.webp",
+    "afterImage": "./media/damsgaard-hero.webp",
     "stack": ["HTML", "CSS", "JavaScript", "Firebase", "Cloudinary"],
     "impact": [
       {
@@ -59,17 +59,17 @@
           "caption": "Før redesign · Topbanner, gamle tekstblokke og tidligere til-salg-oversigt",
           "slides": [
             {
-              "src": "media/damsgaard-before-1.webp",
+              "src": "./media/damsgaard-before-1.webp",
               "alt": "Den tidligere Damsgaard Galloway forside med pixibog-banner og grå sidefelter",
               "label": "Tidligere forside"
             },
             {
-              "src": "media/damsgaard-before-2.webp",
+              "src": "./media/damsgaard-before-2.webp",
               "alt": "Gammel Dyrskue og Avlsarbejde sektion på mintgrøn og grå baggrund",
               "label": "Gamle tekstblokke"
             },
             {
-              "src": "media/damsgaard-before-3.webp",
+              "src": "./media/damsgaard-before-3.webp",
               "alt": "Tidligere Til Salg oversigt på den gamle hjemmeside",
               "label": "Gammel salgsoversigt"
             }
@@ -87,26 +87,26 @@
           "caption": "Efter redesign · Ny forside, om os, rådgivning og naturpleje",
           "slides": [
             {
-              "src": "media/damsgaard-hero.webp",
+              "src": "./media/damsgaard-hero.webp",
               "alt": "Den nye Damsgaard Galloway forside med roligt udtryk og kvæg på engen",
               "label": "Ny forside",
               "stripLabel": "Damsgaard · Ny forside",
               "showInTopStrip": true
             },
             {
-              "src": "media/damsgaard-omos.webp",
+              "src": "./media/damsgaard-omos.webp",
               "alt": "Om os-siden på Damsgaard Galloway med historien om familien og gården",
               "label": "Om os",
               "stripLabel": "Damsgaard · Om gården",
               "showInTopStrip": true
             },
             {
-              "src": "media/damsgaard-raadgivning.webp",
+              "src": "./media/damsgaard-raadgivning.webp",
               "alt": "Rådgivningssiden på Damsgaard Galloway om avlsrådgivning og gårdbesøg",
               "label": "Rådgivning"
             },
             {
-              "src": "media/damsgaard-naturpleje.webp",
+              "src": "./media/damsgaard-naturpleje.webp",
               "alt": "Naturplejesiden på Damsgaard Galloway om afgræsning og NaturTjek",
               "label": "Naturpleje",
               "stripLabel": "Damsgaard · Naturpleje",
@@ -126,19 +126,19 @@
           "caption": "Firebase + Cloudinary · Dansk redigeringspanel til dyr, nyheder og kalender",
           "slides": [
             {
-              "src": "media/damsgaard-cms-1.webp",
+              "src": "./media/damsgaard-cms-1.webp",
               "alt": "Damsgaard redigeringspanel med besætning, salgs-knap og opret nyt dyr",
               "label": "Besætning & salgsdyr",
               "stripLabel": "Damsgaard · Dansk CMS",
               "showInTopStrip": true
             },
             {
-              "src": "media/damsgaard-cms-2.webp",
+              "src": "./media/damsgaard-cms-2.webp",
               "alt": "Nyheder i det danske redigeringspanel til Damsgaard Galloway",
               "label": "Nyheder"
             },
             {
-              "src": "media/damsgaard-cms-3.webp",
+              "src": "./media/damsgaard-cms-3.webp",
               "alt": "Kalender og kommende begivenheder i Damsgaard redigeringspanelet",
               "label": "Kalender"
             }
@@ -159,7 +159,7 @@
     "role": "Koncept, design og lokalt ejer-panel",
     "headline": "Sådan får en lokal gårdbutik styr på kødkasser, stalddørssalg og reservationer uden en tung webshop.",
     "summary": "En fungerende demo af en økologisk gårdbutik med slagtedatoer, forudbestilling af kødkasser og et indbygget lokalt ejer-panel, hvor enhver besøgende kan teste at rette priser, melde varer udsolgt og behandle indkomne reservationer.",
-    "image": "media/skovbryn-hero.webp",
+    "image": "./media/skovbryn-hero.webp",
     "stack": ["HTML", "CSS", "JavaScript", "LocalStorage", "Admin-panel"],
     "impact": [
       {
@@ -183,21 +183,21 @@
         "caption": "Forside · Krogmodnet oksekød, kødkasser og forudbestilling",
         "slides": [
           {
-            "src": "media/skovbryn-hero.webp",
+            "src": "./media/skovbryn-hero.webp",
             "alt": "Forsiden på Skovbryn Gårdbutik med næste slagtning og kvæg på marken",
             "label": "Forside",
             "stripLabel": "Skovbryn · Gårdbutik",
             "showInTopStrip": true
           },
           {
-            "src": "media/skovbryn-kasser.webp",
+            "src": "./media/skovbryn-kasser.webp",
             "alt": "Oversigt over næste slagtning og kødkasser på Skovbryn Gårdbutik",
             "label": "Kødkasser",
             "stripLabel": "Skovbryn · Kødkasser",
             "showInTopStrip": true
           },
           {
-            "src": "media/skovbryn-reservation.webp",
+            "src": "./media/skovbryn-reservation.webp",
             "alt": "Forudbestilling og slagteliste til reservation af kødkasser på Skovbryn Gårdbutik",
             "label": "Forudbestilling",
             "stripLabel": "Skovbryn · Forudbestilling",
@@ -212,19 +212,19 @@
         "caption": "Lokalt ejer-panel · Indstillinger, stalddørssalg og kunde-indbakke",
         "slides": [
           {
-            "src": "media/skovbryn-admin-1.webp",
+            "src": "./media/skovbryn-admin-1.webp",
             "alt": "Ejer-panel fanen Indstillinger med slagtedato, status og åbningstider",
             "label": "Indstillinger",
             "stripLabel": "Skovbryn · Ejer-panel",
             "showInTopStrip": true
           },
           {
-            "src": "media/skovbryn-admin-2.webp",
+            "src": "./media/skovbryn-admin-2.webp",
             "alt": "Ejer-panel fanen Stalddørssalg med varer, priser og Meld udsolgt-knapper",
             "label": "Stalddørssalg"
           },
           {
-            "src": "media/skovbryn-admin-3.webp",
+            "src": "./media/skovbryn-admin-3.webp",
             "alt": "Ejer-panel fanen Indbakke med reservationer og slagteliste-tilmeldinger",
             "label": "Indbakke"
           }

@@ -337,13 +337,28 @@ export function initCore(root) {
       window.clearTimeout(copyResetTimer);
     }
 
-    button.textContent = copied ? 'Kopieret' : email;
-    button.style.borderColor = 'var(--accent)';
+    const originalHtml = button.dataset.originalHtml || button.innerHTML;
+    if (!button.dataset.originalHtml) {
+      button.dataset.originalHtml = originalHtml;
+    }
+
+    if (copied) {
+      button.innerHTML = `
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 8.5l3.2 3.2L13 4.8" />
+        </svg>
+        <span style="color: #34D399;">Kopieret</span>
+      `;
+      button.style.borderColor = 'rgba(52, 211, 153, 0.55)';
+    } else {
+      button.textContent = email;
+      button.style.borderColor = 'var(--accent)';
+    }
     button.style.color = 'var(--ink-primary)';
 
     copyResetTimer = window.setTimeout(() => {
       if (document.body.contains(button)) {
-        button.textContent = 'Kopiér';
+        button.innerHTML = button.dataset.originalHtml;
         button.style.borderColor = '';
         button.style.color = '';
       }

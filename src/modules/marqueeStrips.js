@@ -188,6 +188,7 @@ function renderTechPills(isClone = false) {
     (badge) => `
       <span
         class="tech-pill${isClone ? ' tech-pill-clone' : ''}"
+        data-brand="${escapeHtml(badge.label.toLowerCase().replace(/\s+/g, '-'))}"
         ${isClone ? 'aria-hidden="true"' : ''}
       >
         <span class="tech-pill-icon">${badge.icon}</span>
@@ -213,21 +214,39 @@ export function initMarqueeStrips() {
     slot.className = 'w-full';
     slot.innerHTML = `
       <section
-        aria-label="Teknologier og værktøjskasse"
-        class="skills-marquee-shell border-y border-[var(--border-subtle)] bg-[var(--bg-base)] py-6 sm:py-7"
+        aria-label="Værktøjerne i min hverdag"
+        class="border-t border-[var(--border-subtle)] bg-[var(--bg-base)] py-10 sm:py-14"
       >
-        <div class="skills-glide-viewport">
-          <div class="skills-glide-track" data-skills-glide-track>
-            <div class="skills-glide-group" aria-hidden="true">${renderTechPills(true)}</div>
-            <div class="skills-glide-group">${renderTechPills(false)}</div>
-            <div class="skills-glide-group" aria-hidden="true">${renderTechPills(true)}</div>
+        <div class="mx-auto max-w-6xl px-5 sm:px-8">
+          <div class="skills-card-shell">
+            <div class="flex flex-col gap-1.5 px-5 pt-6 pb-4 sm:flex-row sm:items-end sm:justify-between sm:px-8 sm:pt-7 sm:pb-5">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">
+                  Værktøjskasse
+                </p>
+                <h2 class="heading-agency mt-1.5 text-xl text-[var(--ink-primary)] sm:text-2xl">
+                  Værktøjerne i min hverdag
+                </h2>
+              </div>
+              <p class="max-w-sm text-xs leading-relaxed text-[var(--ink-secondary)] sm:text-right sm:text-sm">
+                En enkel og driftssikker stak uden tunge plugins eller låste platforme.
+              </p>
+            </div>
+
+            <div class="skills-glide-viewport skills-card-viewport border-t border-[var(--border-subtle)] py-5 sm:py-6">
+              <div class="skills-glide-track" data-skills-glide-track>
+                <div class="skills-glide-group" aria-hidden="true">${renderTechPills(true)}</div>
+                <div class="skills-glide-group">${renderTechPills(false)}</div>
+                <div class="skills-glide-group" aria-hidden="true">${renderTechPills(true)}</div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
     `;
 
     if (!prefersReducedMotion) {
-      const shell = slot.querySelector('.skills-marquee-shell');
+      const shell = slot.querySelector('.skills-card-shell');
       const track = slot.querySelector('[data-skills-glide-track]');
       if (shell && track) {
         const tween = gsap.fromTo(

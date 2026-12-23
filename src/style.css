@@ -1328,6 +1328,259 @@
   background-color: var(--bg-elevated);
 }
 
+/* Fase 3, Trin 5: Unified #arbejde kort, Før/Efter-skyder, indrammet værktøjsbånd, udskåret #om-mig hjørne, lyd-knap og #kontakt kort */
+
+/* Topbar lyd-knap */
+.ui-sound-btn[data-sound-on="true"] {
+  border-color: rgba(90, 141, 242, 0.65);
+  background-color: rgba(90, 141, 242, 0.14);
+  color: var(--accent-soft);
+}
+
+/* Projekt-hop-bjælke over #arbejde */
+.work-jump-pill {
+  border-color: var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--ink-secondary);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.work-jump-pill:hover,
+.work-jump-pill[data-active="true"] {
+  border-color: rgba(90, 141, 242, 0.55);
+  background-color: rgba(90, 141, 242, 0.12);
+  color: var(--ink-primary);
+}
+
+/* Samlet #arbejde projektkort */
+.work-case-card {
+  border-radius: calc(var(--radius-card) + 3px);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 20px 44px rgba(0, 0, 0, 0.34);
+}
+
+.work-stage-frame {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-base);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* Interaktiv Før/Efter-skyder (Damsgaard Galloway) */
+.ba-slider {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ba-viewport {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--bg-base);
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.ba-img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: top center;
+  pointer-events: none;
+}
+
+.ba-before-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: inset(0 calc(100% - var(--ba-pos, 50%)) 0 0);
+  pointer-events: none;
+}
+
+.ba-handle-wrap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--ba-pos, 50%);
+  transform: translateX(-50%);
+  width: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  z-index: 4;
+}
+
+.ba-divider-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background-color: var(--accent);
+  box-shadow: 0 0 12px rgba(90, 141, 242, 0.55);
+}
+
+.ba-handle-knob {
+  position: relative;
+  display: inline-flex;
+  height: 40px;
+  width: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 2px solid var(--accent);
+  background-color: #141518;
+  color: var(--ink-primary);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.ba-handle-wrap:hover .ba-handle-knob,
+.ba-handle-wrap:focus-visible .ba-handle-knob {
+  transform: scale(1.08);
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+.ba-handle-wrap:focus-visible .ba-handle-knob {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.ba-label {
+  position: absolute;
+  top: 12px;
+  z-index: 3;
+  border-radius: var(--radius-control);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background-color: rgba(20, 21, 24, 0.86);
+  backdrop-filter: blur(6px);
+  padding: 0.28rem 0.65rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--ink-primary);
+  pointer-events: none;
+}
+
+.ba-label-before {
+  left: 12px;
+}
+
+.ba-label-after {
+  right: 12px;
+  border-color: rgba(90, 141, 242, 0.45);
+  color: var(--accent-soft);
+}
+
+/* Indrammet "Værktøjerne i min hverdag" kort */
+.skills-card-shell {
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.skills-card-viewport {
+  position: relative;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 10%,
+    #000 90%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 10%,
+    #000 90%,
+    transparent 100%
+  );
+}
+
+/* Brand-farvede hover kanter på tech pills */
+.tech-pill[data-brand="html"]:hover { border-color: rgba(227, 79, 38, 0.6); }
+.tech-pill[data-brand="css"]:hover { border-color: rgba(21, 114, 182, 0.65); }
+.tech-pill[data-brand="javascript"]:hover { border-color: rgba(247, 223, 30, 0.6); }
+.tech-pill[data-brand="tailwind-css"]:hover { border-color: rgba(56, 189, 248, 0.6); }
+.tech-pill[data-brand="vite"]:hover { border-color: rgba(189, 52, 254, 0.6); }
+.tech-pill[data-brand="firebase"]:hover { border-color: rgba(255, 160, 0, 0.6); }
+.tech-pill[data-brand="cloudinary"]:hover { border-color: rgba(90, 141, 242, 0.65); }
+.tech-pill[data-brand="github"]:hover { border-color: rgba(243, 244, 246, 0.55); }
+
+/* #om-mig: Portræt med udskåret hjørne (carved corner cutout) */
+.about-cutout-frame {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 18px 40px rgba(0, 0, 0, 0.32);
+  padding: 5px;
+}
+
+.about-corner-notch {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  z-index: 3;
+  background-color: var(--bg-base);
+  border-top-left-radius: 16px;
+  padding: 9px 0 0 11px;
+}
+
+.about-corner-notch::before,
+.about-corner-notch::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  background: transparent;
+}
+
+.about-corner-notch::before {
+  left: -14px;
+  bottom: 1px;
+  border-bottom-right-radius: 14px;
+  box-shadow: 5px 5px 0 5px var(--bg-base);
+}
+
+.about-corner-notch::after {
+  right: 1px;
+  top: -14px;
+  border-bottom-right-radius: 14px;
+  box-shadow: 5px 5px 0 5px var(--bg-base);
+}
+
+/* #kontakt: Skulptureret kort med blid Cobalt hjørneglød */
+.contact-card-shell {
+  position: relative;
+  overflow: hidden;
+  border-radius: calc(var(--radius-card) + 4px);
+  border: 1px solid var(--border-subtle);
+  background:
+    radial-gradient(
+      ellipse 52% 62% at 0% 0%,
+      rgba(90, 141, 242, 0.14) 0%,
+      transparent 72%
+    ),
+    var(--bg-surface);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 24px 52px rgba(0, 0, 0, 0.38);
+}
+
 /* Diskret scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
