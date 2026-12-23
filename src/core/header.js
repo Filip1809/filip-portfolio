@@ -1,5 +1,5 @@
 import { SITE_PROFILE } from './site.js';
-import { escapeHtml } from './utils.js';
+import { escapeHtml, renderRollLabel } from './utils.js';
 
 const MOBILE_NAV_ITEMS = [
   { num: '01', label: 'Arbejde', target: 'arbejde' },
@@ -44,24 +44,41 @@ export function renderHeader(state) {
     .join('');
 
   return `
-    <header class="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[#141518]">
-      <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-8 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-4">
+    <header
+      data-site-header
+      data-scrolled="false"
+      class="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[#141518] md:fixed md:inset-x-0 md:top-4 md:pointer-events-none md:border-b-0 md:bg-transparent md:px-6"
+    >
+      <!-- Mobil topbar (< md) -->
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-8 md:hidden">
         <a
           href="#top"
           data-action="scroll-to"
           data-target="top"
-          class="justify-self-start text-sm font-extrabold tracking-[-0.03em] uppercase text-[var(--ink-primary)] transition-colors hover:text-[var(--accent-soft)]"
+          class="text-sm font-extrabold tracking-[-0.03em] uppercase text-[var(--ink-primary)] transition-colors hover:text-[var(--accent-soft)]"
         >
           ${escapeHtml(SITE_PROFILE.shortName)}
         </a>
 
-        <!-- Centreret desktop-navigation -->
-        <nav aria-label="Hovednavigation" class="hidden items-center justify-center gap-7 md:flex">
+        <button
+          type="button"
+          data-action="toggle-mobile-menu"
+          aria-expanded="${state.mobileMenuOpen}"
+          aria-controls="mobile-overlay"
+          class="ui-control-radius border border-[var(--border-strong)] px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.08em] text-[var(--ink-primary)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--bg-elevated)] hover:text-[var(--accent-soft)]"
+        >
+          Menu
+        </button>
+      </div>
+
+      <!-- Åben desktop-topbar ved load -> kompakt w-fit mørk dock ved scroll (md+) -->
+      <div class="floating-nav-pill pointer-events-auto mx-auto hidden w-fit items-center gap-5 rounded-full px-5 py-2 md:flex lg:gap-7 lg:px-6 lg:py-2.5">
+        <nav aria-label="Venstre navigation" class="flex items-center gap-1.5 lg:gap-2">
           <a
             href="#arbejde"
             data-action="scroll-to"
             data-target="arbejde"
-            class="text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink-primary)]"
+            class="inline-flex min-h-[44px] items-center rounded-full px-3.5 py-2.5 text-[15px] font-medium text-[var(--ink-secondary)] transition-colors hover:bg-white/[0.06] hover:text-[var(--ink-primary)]"
           >
             Arbejde
           </a>
@@ -69,50 +86,48 @@ export function renderHeader(state) {
             href="#ydelser"
             data-action="scroll-to"
             data-target="ydelser"
-            class="text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink-primary)]"
+            class="inline-flex min-h-[44px] items-center rounded-full px-3.5 py-2.5 text-[15px] font-medium text-[var(--ink-secondary)] transition-colors hover:bg-white/[0.06] hover:text-[var(--ink-primary)]"
           >
             Ydelser
           </a>
-          <a
-            href="#tilgang"
-            data-action="scroll-to"
-            data-target="tilgang"
-            class="text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink-primary)]"
-          >
-            Arbejdsgang
-          </a>
+        </nav>
+
+        <a
+          href="#top"
+          data-action="scroll-to"
+          data-target="top"
+          aria-label="Filip Damsgaard, til toppen"
+          class="nav-avatar-trigger relative flex shrink-0 items-center justify-center rounded-full"
+        >
+          <span class="nav-avatar-ring block h-12 w-12 overflow-hidden rounded-full border border-[var(--border-subtle)] bg-[var(--bg-base)]">
+            <img
+              src="${escapeHtml(SITE_PROFILE.portrait)}"
+              alt="${escapeHtml(SITE_PROFILE.shortName)}"
+              loading="eager"
+              decoding="async"
+              class="h-full w-full object-cover object-top"
+            />
+          </span>
+        </a>
+
+        <div class="flex items-center gap-2.5 lg:gap-3.5">
           <a
             href="#om-mig"
             data-action="scroll-to"
             data-target="om-mig"
-            class="text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink-primary)]"
+            class="inline-flex min-h-[44px] items-center rounded-full px-3.5 py-2.5 text-[15px] font-medium text-[var(--ink-secondary)] transition-colors hover:bg-white/[0.06] hover:text-[var(--ink-primary)]"
           >
             Om mig
           </a>
-        </nav>
-
-        <!-- Kompakt solid hvid CTA-knap til højre på desktop -->
-        <div class="hidden items-center justify-end md:flex">
           <a
             href="#kontakt"
             data-action="scroll-to"
             data-target="kontakt"
-            class="btn-primary px-4 py-2 text-xs"
+            class="btn-primary btn-pill min-h-[44px] px-6 py-2.5 text-[13px]"
           >
-            Kontakt
+            ${renderRollLabel('Kontakt')}
           </a>
         </div>
-
-        <!-- Mobil-menuknap -->
-        <button
-          type="button"
-          data-action="toggle-mobile-menu"
-          aria-expanded="${state.mobileMenuOpen}"
-          aria-controls="mobile-overlay"
-          class="border border-[var(--border-strong)] px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.08em] text-[var(--ink-primary)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--bg-elevated)] hover:text-[var(--accent-soft)] md:hidden"
-        >
-          Menu
-        </button>
       </div>
     </header>
 
@@ -134,7 +149,7 @@ export function renderHeader(state) {
           <button
             type="button"
             data-action="close-mobile-menu"
-            class="border border-[var(--border-strong)] px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.08em] text-[var(--ink-primary)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--bg-elevated)] hover:text-[var(--accent-soft)]"
+            class="ui-control-radius border border-[var(--border-strong)] px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.08em] text-[var(--ink-primary)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--bg-elevated)] hover:text-[var(--accent-soft)]"
           >
             Luk
           </button>

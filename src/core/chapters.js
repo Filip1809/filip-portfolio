@@ -1,5 +1,5 @@
 import { CONTACT_CONFIG, SITE_PROFILE } from './site.js';
-import { escapeHtml } from './utils.js';
+import { escapeHtml, renderRollLabel } from './utils.js';
 
 function renderMediaContent(media, showcaseId) {
   if (!media) return '';
@@ -123,79 +123,78 @@ function renderImpactStrip(impactItems) {
 }
 
 function renderOpeningChapter() {
-  const heroFactsMarkup = SITE_PROFILE.heroFacts
-    .map(
-      (fact) => `
-      <div class="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-baseline sm:justify-between lg:flex-col lg:gap-1">
-        <dt class="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">
-          ${escapeHtml(fact.label)}
-        </dt>
-        <dd class="text-sm font-semibold ${fact.highlight ? 'flex items-center gap-2 text-[var(--accent-soft)]' : 'text-[var(--ink-primary)]'}">
-          ${fact.highlight ? '<span class="inline-block h-1.5 w-1.5 bg-[var(--accent)]" aria-hidden="true"></span>' : ''}
-          <span>${escapeHtml(fact.value)}</span>
-        </dd>
-      </div>
-    `
-    )
-    .join('');
-
   return `
     <section
       id="top"
       data-scroll-chapter="opening"
-      class="relative overflow-hidden"
+      class="relative flex min-h-[100svh] flex-col overflow-hidden"
     >
       <div data-module-slot="hero-ambient" aria-hidden="true"></div>
 
-      <div class="relative z-10 mx-auto flex max-w-6xl flex-col justify-center px-5 py-14 sm:px-8 sm:py-20 lg:min-h-[80vh] lg:py-20">
-        <div class="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
-          <div class="lg:col-span-8">
-            <p data-reveal class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">
-              ${escapeHtml(SITE_PROFILE.name)} · ${escapeHtml(SITE_PROFILE.base)}
-            </p>
+      <div class="relative z-10 mx-auto my-auto flex max-w-5xl flex-col items-center justify-center px-5 pt-20 pb-16 text-center sm:px-8 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-20">
+        <p
+          data-reveal
+          data-hero-enter
+          class="inline-flex items-center gap-2 text-xs font-medium tracking-[0.04em] text-[var(--ink-secondary)]"
+        >
+          <span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+          <span>Filip Damsgaard · Webudvikler</span>
+        </p>
 
-            <h1
-              data-reveal
-              class="display-agency mt-5 max-w-4xl text-[clamp(2rem,4.9vw,4.15rem)] text-[var(--ink-primary)]"
-            >
-              Ærlige hjemmesider, der virker
-              <span class="text-[var(--accent)]">i hverdagen.</span>
-            </h1>
+        <h1
+          data-reveal
+          data-hero-enter
+          class="hero-sentence-headline mt-6 max-w-4xl text-[clamp(2.15rem,4.7vw,3.95rem)] font-extrabold tracking-[-0.035em] text-[var(--ink-primary)]"
+        >
+          En hjemmeside burde være nemmere at opdatere end et
+          <em class="font-bold italic text-[var(--accent-soft)]">regneark</em>.
+        </h1>
 
-            <p
-              data-reveal
-              class="mt-6 max-w-xl text-base leading-relaxed text-[var(--ink-secondary)] sm:text-lg"
-            >
-              Jeg bygger hurtige hjemmesider og skærer alt det overflødige væk. Her finder du rigtige løsninger bygget til mennesker, der hellere vil passe deres forretning end slås med et tungt CMS.
-            </p>
-
-            <div data-reveal class="mt-8">
-              <a
-                href="#arbejde"
-                data-action="scroll-to"
-                data-target="arbejde"
-                class="btn-primary px-6 py-3.5 text-xs"
-              >
-                <span>Se udvalgt arbejde</span>
-                <span aria-hidden="true">&darr;</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Stramt, afdæmpet faktapanel på højre side af desktop-hero -->
-          <aside
-            aria-label="Kort overblik"
-            class="border border-[var(--border-subtle)] bg-[var(--bg-surface)]/55 px-5 py-1.5 lg:col-span-4"
+        <div
+          data-reveal
+          data-hero-enter
+          class="mt-10 flex w-full flex-col items-center justify-center gap-3.5 sm:w-auto sm:flex-row"
+        >
+          <a
+            href="#arbejde"
+            data-action="scroll-to"
+            data-target="arbejde"
+            class="btn-primary w-full px-6 py-3.5 text-xs sm:w-auto"
           >
-            <dl class="divide-y divide-[var(--border-subtle)]">
-              ${heroFactsMarkup}
-            </dl>
-          </aside>
+            ${renderRollLabel('Se udvalgt arbejde', '&darr;')}
+          </a>
+          <a
+            href="#ydelser"
+            data-action="scroll-to"
+            data-target="ydelser"
+            class="btn-secondary w-full bg-[var(--bg-surface)]/65 px-6 py-3.5 text-xs sm:w-auto"
+          >
+            ${renderRollLabel('Sådan hjælper jeg')}
+          </a>
         </div>
       </div>
 
       <!-- Generisk slot klar til det glidende billedbånd i Fase 3, Trin 3 -->
       <div data-module-slot="top-strip"></div>
+    </section>
+  `;
+}
+
+function renderStatementChapter() {
+  return `
+    <section
+      id="statement"
+      data-scroll-chapter="statement"
+      class="bg-[var(--bg-base)]"
+    >
+      <div class="mx-auto max-w-4xl px-5 py-20 sm:px-8 sm:py-28 lg:py-36">
+        <p
+          data-scroll-reveal-text
+          class="text-2xl font-bold leading-[1.32] tracking-[-0.025em] text-[var(--ink-primary)] sm:text-4xl lg:text-[2.65rem]"
+        >
+          En god hjemmeside skal ikke bare se pæn ud. Den skal være nem at rette i hverdagen, hurtig på mobilen og bygget uden faste abonnementer.
+        </p>
+      </div>
     </section>
   `;
 }
@@ -394,8 +393,7 @@ function renderBeatsProjectChapter(project, activeBeatIndex, index) {
                     rel="noreferrer"
                     class="btn-primary px-5 py-3 text-xs"
                   >
-                    <span>${escapeHtml(project.links.liveLabel || 'Besøg side')}</span>
-                    <span aria-hidden="true">&nearr;</span>
+                    ${renderRollLabel(project.links.liveLabel || 'Besøg side', '&nearr;')}
                   </a>
                 `
                   : ''
@@ -406,7 +404,7 @@ function renderBeatsProjectChapter(project, activeBeatIndex, index) {
                 data-project-id="${escapeHtml(project.id)}"
                 class="btn-secondary px-5 py-3 text-xs"
               >
-                Læs processen
+                ${renderRollLabel('Læs processen')}
               </button>
             </div>
           </div>
@@ -505,8 +503,7 @@ function renderViewsProjectChapter(project, activeViewIndex, index) {
                       rel="noreferrer"
                       class="btn-primary px-5 py-3 text-xs"
                     >
-                      <span>${escapeHtml(project.links.liveLabel || 'Prøv live-demo')}</span>
-                      <span aria-hidden="true">&nearr;</span>
+                      ${renderRollLabel(project.links.liveLabel || 'Prøv live-demo', '&nearr;')}
                     </a>
                   `
                     : ''
@@ -517,12 +514,12 @@ function renderViewsProjectChapter(project, activeViewIndex, index) {
                   data-project-id="${escapeHtml(project.id)}"
                   class="btn-secondary px-5 py-3 text-xs"
                 >
-                  Læs processen
+                  ${renderRollLabel('Læs processen')}
                 </button>
               </div>
             </div>
 
-            <div class="border border-[var(--border-subtle)] bg-[var(--bg-base)]/75 p-5 sm:p-6 lg:col-span-6">
+            <div class="ui-card-radius border border-[var(--border-subtle)] bg-[var(--bg-base)]/75 p-5 sm:p-6 lg:col-span-6">
               <div class="mb-4 text-xs font-bold uppercase tracking-[0.12em] text-[var(--accent-soft)]">
                 Det viser demoen
               </div>
@@ -609,7 +606,7 @@ function renderServicesChapter() {
         </div>
 
         <!-- Rolig fuldbredde-blok om pris og rammer i samme stil som "Det laver jeg ikke" -->
-        <div class="mt-8 border border-[var(--border-strong)] bg-[var(--bg-surface)]/55 p-6 sm:p-8">
+        <div class="ui-card-radius mt-8 border border-[var(--border-strong)] bg-[var(--bg-surface)]/55 p-6 sm:p-8">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
             <span class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">
               Pris og rammer
@@ -728,7 +725,7 @@ function renderProcessChapter() {
         </div>
 
         <!-- Tydelig kant: Det laver jeg ikke -->
-        <div class="mt-14 border border-[var(--border-strong)] bg-[var(--bg-base)] p-6 sm:p-8">
+        <div class="ui-card-radius mt-14 border border-[var(--border-strong)] bg-[var(--bg-base)] p-6 sm:p-8">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
             <h3 class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">
               Det laver jeg ikke
@@ -832,7 +829,7 @@ function renderContactChapter() {
         href="${escapeHtml(social.url)}"
         target="_blank"
         rel="noreferrer"
-        class="inline-flex items-center gap-1.5 border border-[var(--border-subtle)] bg-[var(--bg-base)] px-3.5 py-2 text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+        class="ui-control-radius inline-flex items-center gap-1.5 border border-[var(--border-subtle)] bg-[var(--bg-base)] px-3.5 py-2 text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
       >
         <span>${escapeHtml(social.label)}</span>
         <span aria-hidden="true">&nearr;</span>
@@ -881,7 +878,7 @@ function renderContactChapter() {
                   <button
                     type="button"
                     data-action="copy-email"
-                    class="cursor-pointer border border-[var(--border-strong)] bg-[var(--bg-base)] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--ink-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--ink-primary)]"
+                    class="ui-control-radius cursor-pointer border border-[var(--border-strong)] bg-[var(--bg-base)] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--ink-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--ink-primary)]"
                   >
                     Kopiér
                   </button>
@@ -908,7 +905,7 @@ function renderContactChapter() {
             <form
               id="contact-form"
               novalidate
-              class="flex h-full w-full flex-col border border-[var(--border-subtle)] bg-[var(--bg-base)] p-6 sm:p-8"
+              class="ui-card-radius flex h-full w-full flex-col border border-[var(--border-subtle)] bg-[var(--bg-base)] p-6 sm:p-8"
             >
               <div class="mb-6 flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
                 <span class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">
@@ -978,8 +975,7 @@ function renderContactChapter() {
                     data-contact-submit
                     class="btn-primary px-6 py-3.5 text-xs"
                   >
-                    <span>Send besked</span>
-                    <span aria-hidden="true">&rarr;</span>
+                    ${renderRollLabel('Send besked', '&rarr;')}
                   </button>
                   <p class="text-xs text-[var(--ink-muted)]">
                     Helt uforpligtende, intet nyhedsbrev.
@@ -990,7 +986,7 @@ function renderContactChapter() {
                   id="contact-feedback"
                   role="status"
                   aria-live="polite"
-                  class="hidden border px-4 py-3 text-sm"
+                  class="ui-control-radius hidden border px-4 py-3 text-sm"
                 ></div>
               </div>
             </form>
@@ -1040,6 +1036,7 @@ export function renderChapters(state, projects) {
   return `
     <main>
       ${renderOpeningChapter()}
+      ${renderStatementChapter()}
       <div id="arbejde" data-module-slot="work-stack">
         ${projectSections}
       </div>

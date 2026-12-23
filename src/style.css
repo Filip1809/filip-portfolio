@@ -22,6 +22,10 @@
   --accent: #5a8df2;
   --accent-soft: #7aa7e0;
 
+  /* Bløde, venlige hjørner (nemme at justere samlet) */
+  --radius-control: 7px;
+  --radius-card: 11px;
+
   /* Typografi */
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
@@ -43,8 +47,30 @@
   }
 
   ::selection {
-    background-color: rgba(90, 141, 242, 0.34);
+    background-color: var(--accent);
     color: #ffffff;
+  }
+
+  #arbejde,
+  #damsgaard-galloway,
+  #skovbryn-gaardbutik,
+  #ydelser,
+  #tilgang,
+  #om-mig,
+  #kontakt {
+    scroll-margin-top: 16px;
+  }
+
+  @media (min-width: 768px) {
+    #arbejde,
+    #damsgaard-galloway,
+    #skovbryn-gaardbutik,
+    #ydelser,
+    #tilgang,
+    #om-mig,
+    #kontakt {
+      scroll-margin-top: 0px;
+    }
   }
 
   button:not(:disabled),
@@ -76,6 +102,53 @@
   line-height: 1.06;
 }
 
+.hero-sentence-headline {
+  line-height: 1.07;
+}
+
+/* Åben topbar ved load -> kompakt w-fit mørk dock med 1px topkant-highlight ved scroll */
+.floating-nav-pill {
+  background-color: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+  transition:
+    background-color 240ms ease,
+    border-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+[data-site-header][data-scrolled="true"] .floating-nav-pill {
+  background-color: rgba(24, 26, 32, 0.96);
+  border-color: var(--border-subtle);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 12px 32px rgba(0, 0, 0, 0.44);
+}
+
+.nav-avatar-ring {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.nav-avatar-trigger:hover .nav-avatar-ring,
+.nav-avatar-trigger:focus-visible .nav-avatar-ring {
+  transform: scale(1.09) rotate(-4deg);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(90, 141, 242, 0.28);
+}
+
+.scroll-reveal-word {
+  display: inline;
+  will-change: opacity;
+}
+
+.ui-control-radius {
+  border-radius: var(--radius-control);
+}
+
+.ui-card-radius {
+  border-radius: var(--radius-card);
+}
+
 /* Knapper */
 .btn-primary {
   display: inline-flex;
@@ -83,6 +156,7 @@
   justify-content: center;
   gap: 0.55rem;
   cursor: pointer;
+  border-radius: var(--radius-control);
   background-color: var(--ink-primary);
   color: var(--bg-base);
   font-weight: 700;
@@ -101,13 +175,19 @@
   cursor: not-allowed;
 }
 
+.btn-pill {
+  border-radius: 9999px;
+}
+
 .btn-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   cursor: pointer;
+  border-radius: var(--radius-control);
   border: 1px solid var(--border-strong);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   color: var(--ink-primary);
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -120,9 +200,47 @@
   background-color: rgba(90, 141, 242, 0.09);
 }
 
+/* Same-text kinetic roll på alle CTA-knapper */
+.btn-roll-mask {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.btn-roll-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.btn-roll-next {
+  position: absolute;
+  inset: 0;
+  transform: translateY(-115%);
+}
+
+.btn-primary:hover .btn-roll-current,
+.btn-primary:focus-visible .btn-roll-current,
+.btn-secondary:hover .btn-roll-current,
+.btn-secondary:focus-visible .btn-roll-current {
+  transform: translateY(115%);
+}
+
+.btn-primary:hover .btn-roll-next,
+.btn-primary:focus-visible .btn-roll-next,
+.btn-secondary:hover .btn-roll-next,
+.btn-secondary:focus-visible .btn-roll-next {
+  transform: translateY(0%);
+}
+
 /* Skifteknapper under Skovbryn-previewet */
 .stage-tab-btn {
   cursor: pointer;
+  border-radius: var(--radius-control);
   border: 1px solid var(--border-strong);
   background-color: var(--bg-base);
   color: var(--ink-secondary);
@@ -144,12 +262,14 @@
 /* Redaktionel visningsramme */
 .stage-frame {
   position: relative;
+  border-radius: var(--radius-card);
   background: linear-gradient(155deg, #21242c 0%, #191b20 55%, #15171b 100%);
   border: 1px solid var(--border-subtle);
 }
 
 .stage-frame-accent {
   position: relative;
+  border-radius: var(--radius-card);
   background: linear-gradient(155deg, #202634 0%, #191c24 52%, #15171b 100%);
   border: 1px solid var(--border-subtle);
 }
@@ -202,9 +322,148 @@
   animation-play-state: paused;
 }
 
+.showcase-pause-btn {
+  border-radius: var(--radius-control);
+}
+
 .showcase-pause-btn[aria-pressed="true"] {
   border-color: var(--accent);
   color: var(--accent-soft);
+}
+
+/* Skulpturel diagonal Cobalt Blue lysbølge hen over #top med blød bundfade (Fase 3, Trin 2) */
+.hero-aurora-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 66%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 66%, transparent 100%);
+}
+
+.hero-wave {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform;
+}
+
+.hero-wave-upper {
+  left: -14%;
+  right: -12%;
+  top: -10%;
+  height: min(380px, 46vw);
+  background: radial-gradient(
+    ellipse 66% 48% at 38% 42%,
+    rgba(24, 48, 104, 0.32) 0%,
+    rgba(74, 118, 210, 0.1) 46%,
+    transparent 74%
+  );
+  filter: blur(84px);
+  transform: rotate(-13deg);
+  animation: waveDriftUpper 30s ease-in-out infinite alternate;
+}
+
+.hero-wave-navy {
+  left: -18%;
+  right: -14%;
+  bottom: -14%;
+  height: min(440px, 52vw);
+  background: radial-gradient(
+    ellipse 76% 52% at 54% 56%,
+    rgba(20, 48, 112, 0.52) 0%,
+    rgba(18, 40, 92, 0.24) 48%,
+    transparent 74%
+  );
+  filter: blur(74px);
+  transform: rotate(-11deg);
+  animation: waveDriftNavy 26s ease-in-out infinite alternate;
+}
+
+.hero-wave-cobalt {
+  left: -10%;
+  right: -16%;
+  bottom: -8%;
+  height: min(320px, 42vw);
+  background: radial-gradient(
+    ellipse 70% 44% at 62% 52%,
+    rgba(90, 141, 242, 0.26) 0%,
+    rgba(90, 141, 242, 0.1) 46%,
+    transparent 72%
+  );
+  filter: blur(56px);
+  transform: rotate(-10deg);
+  animation: waveDriftCobalt 22s ease-in-out infinite alternate;
+}
+
+.hero-wave-highlight {
+  left: 4%;
+  right: -12%;
+  bottom: 2%;
+  height: min(160px, 22vw);
+  background: radial-gradient(
+    ellipse 64% 38% at 66% 50%,
+    rgba(196, 218, 255, 0.14) 0%,
+    rgba(122, 167, 224, 0.04) 48%,
+    transparent 74%
+  );
+  filter: blur(36px);
+  transform: rotate(-9deg);
+  animation: waveDriftHighlight 28s ease-in-out infinite alternate;
+}
+
+.hero-wave-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 56% 48% at 50% 44%,
+    rgba(20, 21, 24, 0.46) 0%,
+    transparent 74%
+  );
+}
+
+.hero-aurora-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+@keyframes waveDriftUpper {
+  0% {
+    transform: rotate(-13deg) translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: rotate(-11deg) translate3d(24px, 14px, 0) scale(1.05);
+  }
+}
+
+@keyframes waveDriftNavy {
+  0% {
+    transform: rotate(-11deg) translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: rotate(-9deg) translate3d(-28px, -16px, 0) scale(1.05);
+  }
+}
+
+@keyframes waveDriftCobalt {
+  0% {
+    transform: rotate(-10deg) translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: rotate(-12deg) translate3d(26px, -20px, 0) scale(1.06);
+  }
+}
+
+@keyframes waveDriftHighlight {
+  0% {
+    transform: rotate(-9deg) translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: rotate(-11deg) translate3d(-22px, -14px, 0) scale(1.04);
+  }
 }
 
 @keyframes showcaseFill {
@@ -225,11 +484,31 @@
     animation: none;
     width: 100%;
   }
+  .hero-wave {
+    animation: none;
+  }
+  .nav-avatar-ring,
+  .btn-roll-text {
+    transition: none;
+  }
+  .btn-primary:hover .btn-roll-current,
+  .btn-primary:focus-visible .btn-roll-current,
+  .btn-secondary:hover .btn-roll-current,
+  .btn-secondary:focus-visible .btn-roll-current {
+    transform: none;
+  }
+  .btn-primary:hover .btn-roll-next,
+  .btn-primary:focus-visible .btn-roll-next,
+  .btn-secondary:hover .btn-roll-next,
+  .btn-secondary:focus-visible .btn-roll-next {
+    transform: translateY(-115%);
+  }
 }
 
 /* Klikbare fortælletrin under Damsgaard fuldbredde-previewet */
 .story-beat {
   cursor: pointer;
+  border-radius: var(--radius-card);
   border: 1px solid var(--border-subtle);
   border-top-width: 2px;
   border-top-color: var(--border-subtle);
@@ -280,6 +559,7 @@
 /* Formularfelter i Kontakt-sektionen */
 .ws-input {
   width: 100%;
+  border-radius: var(--radius-control);
   border: 1px solid var(--border-strong);
   background-color: var(--bg-surface);
   color: var(--ink-primary);
