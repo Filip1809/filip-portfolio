@@ -1473,12 +1473,19 @@
 
 .ba-label-before {
   left: 12px;
+  transition: opacity 160ms ease;
 }
 
 .ba-label-after {
   right: 12px;
   border-color: rgba(90, 141, 242, 0.45);
   color: var(--accent-soft);
+  transition: opacity 160ms ease;
+}
+
+.ba-slider[data-hide-before="true"] .ba-label-before,
+.ba-slider[data-hide-after="true"] .ba-label-after {
+  opacity: 0;
 }
 
 /* Indrammet "Værktøjerne i min hverdag" kort */
@@ -1518,21 +1525,23 @@
 .tech-pill[data-brand="cloudinary"]:hover { border-color: rgba(90, 141, 242, 0.65); }
 .tech-pill[data-brand="github"]:hover { border-color: rgba(243, 244, 246, 0.55); }
 
-/* #om-mig: Portræt med udskåret hjørne (carved corner cutout) */
+/* #om-mig: Sømløst portræt med udskåret hjørne (ingen rammekant over hakket) + interaktiv mini-bento */
 .about-cutout-frame {
+  position: relative;
   border-radius: var(--radius-card);
-  border: 1px solid var(--border-subtle);
-  background-color: var(--bg-surface);
+  background-color: var(--bg-base);
+}
+
+.about-photo-wrap {
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.09),
-    0 18px 40px rgba(0, 0, 0, 0.32);
-  padding: 5px;
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 18px 40px rgba(0, 0, 0, 0.34);
 }
 
 .about-corner-notch {
   position: absolute;
-  right: -1px;
-  bottom: -1px;
+  right: 0;
+  bottom: 0;
   z-index: 3;
   background-color: var(--bg-base);
   border-top-left-radius: 16px;
@@ -1551,16 +1560,47 @@
 
 .about-corner-notch::before {
   left: -14px;
-  bottom: 1px;
+  bottom: 0;
   border-bottom-right-radius: 14px;
   box-shadow: 5px 5px 0 5px var(--bg-base);
 }
 
 .about-corner-notch::after {
-  right: 1px;
+  right: 0;
   top: -14px;
   border-bottom-right-radius: 14px;
   box-shadow: 5px 5px 0 5px var(--bg-base);
+}
+
+.about-bento-card {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.about-track-node {
+  background-color: var(--card-accent, var(--accent));
+  box-shadow: 0 0 0 3px rgba(var(--card-accent-rgb, 90, 141, 242), 0.18);
+}
+
+.about-tab-btn {
+  border-radius: 7px;
+  color: var(--ink-muted);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.about-tab-btn:hover {
+  color: var(--ink-primary);
+}
+
+.about-tab-btn[data-active="true"] {
+  background-color: rgba(90, 141, 242, 0.18);
+  color: var(--ink-primary);
+}
+
+.about-tab-panel {
+  animation: wbFadeIn 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* #kontakt: Skulptureret kort med blid Cobalt hjørneglød */

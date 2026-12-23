@@ -4,6 +4,8 @@ import {
   SERVICES_ITEMS,
   WORKBENCH_STEPS,
   FAQ_ITEMS,
+  ABOUT_TRACK,
+  ABOUT_PERSPECTIVES,
 } from '../data/content.js';
 
 function renderMediaContent(media, showcaseId) {
@@ -309,22 +311,22 @@ function renderBeatsProjectChapter(project, activeBeatIndex, index) {
             data-project-id="${escapeHtml(project.id)}"
             data-beat-index="${beatIndex}"
             aria-pressed="${isActive}"
-            class="flex h-full w-full cursor-pointer flex-col justify-between p-5 text-left sm:p-6"
+            class="flex h-full w-full cursor-pointer flex-col justify-between p-4 text-left sm:p-5"
           >
             <div>
               <div class="flex items-center justify-between gap-3">
                 <span class="text-xs font-bold text-[var(--accent-soft)]">${escapeHtml(beat.step)}</span>
                 <span class="text-[11px] font-medium text-[var(--ink-muted)]">${escapeHtml(beat.stageLabel || '')}</span>
               </div>
-              <h3 class="mt-3 text-base font-extrabold tracking-[-0.02em] uppercase text-[var(--ink-primary)] sm:text-lg">
+              <h3 class="mt-2 text-sm font-extrabold tracking-[-0.02em] uppercase text-[var(--ink-primary)] sm:text-base">
                 ${escapeHtml(beat.title)}
               </h3>
-              <p class="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+              <p class="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)] sm:text-[13px]">
                 ${escapeHtml(beat.text)}
               </p>
             </div>
 
-            <div class="mt-5 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3.5 text-[11px] font-bold uppercase tracking-[0.08em]">
+            <div class="mt-3.5 flex items-center justify-between border-t border-[var(--border-subtle)] pt-2.5 text-[11px] font-bold uppercase tracking-[0.08em]">
               <span class="beat-cue-inactive">
                 <span>Vis trin</span>
                 <span aria-hidden="true">&rarr;</span>
@@ -381,7 +383,7 @@ function renderBeatsProjectChapter(project, activeBeatIndex, index) {
           ${renderImpactStrip(project.impact)}
 
           <!-- Stort fuldbredde 16:10 preview-vindue med generiske Fase 3-hooks -->
-          <div class="mt-8 lg:mt-10">
+          <div class="mt-6 lg:mt-8">
             <div
               id="project-stage-${escapeHtml(project.id)}"
               data-project-stage="${escapeHtml(project.id)}"
@@ -392,17 +394,17 @@ function renderBeatsProjectChapter(project, activeBeatIndex, index) {
             </div>
 
             <!-- Kort ledetekst så klikbarheden er tydelig med det samme -->
-            <div class="mt-5 text-xs text-[var(--ink-muted)]">
+            <div class="mt-3.5 text-xs text-[var(--ink-muted)]">
               <span>Klik på et trin for at skifte visning</span>
             </div>
 
             <!-- Klikbare fortælletrin i stram 3-kolonne-række der flugter med billedet -->
-            <div class="mt-3 grid gap-3.5 lg:grid-cols-3">
+            <div class="mt-2.5 grid gap-3 lg:grid-cols-3">
               ${beatsMarkup}
             </div>
 
             <!-- Samlet bundlinje med metadata og handlinger -->
-            <div class="mt-7 flex flex-col gap-5 border-t border-[var(--border-subtle)] pt-6 lg:flex-row lg:items-center lg:justify-between">
+            <div class="mt-6 flex flex-col gap-5 border-t border-[var(--border-subtle)] pt-5 lg:flex-row lg:items-center lg:justify-between">
               <div class="flex flex-col gap-3">
                 <div class="text-xs text-[var(--ink-muted)]">
                   <span class="font-bold uppercase tracking-[0.08em]">Rolle:</span>
@@ -1167,7 +1169,7 @@ function renderProcessChapter() {
       data-scroll-chapter="craft"
       class="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/35"
     >
-      <div class="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-24 lg:py-28">
+      <div class="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
         <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div class="lg:col-span-8">
             <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">
@@ -1257,25 +1259,68 @@ function renderProcessChapter() {
             </div>
           </div>
         </div>
+      </div>
+    </section>
+  `;
+}
 
-        <!-- Skulptureret dansk FAQ-harmonika -->
-        <div id="faq" data-step4-replay class="mt-16 border-t border-[var(--border-subtle)] pt-14 sm:mt-20 sm:pt-16">
-          <div class="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
-            <div class="lg:col-span-4">
-              <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">
-                Ofte stillede spørgsmål
-              </p>
-              <h3 class="heading-agency mt-3 text-2xl text-[var(--ink-primary)] sm:text-3xl">
-                Kort og klart, før vi starter.
-              </h3>
-              <p class="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                De fem ting jeg oftest bliver spurgt om, når vi tager den første uforpligtende snak.
-              </p>
-            </div>
+function renderFaqChapter() {
+  const faqItemsMarkup = FAQ_ITEMS.map(
+    (item) => `
+      <div class="faq-item" data-faq-item="${escapeHtml(item.id)}" data-open="false">
+        <button
+          type="button"
+          data-action="toggle-faq"
+          data-faq-id="${escapeHtml(item.id)}"
+          aria-expanded="false"
+          aria-controls="faq-panel-${escapeHtml(item.id)}"
+          class="flex min-h-[54px] w-full items-center justify-between gap-4 px-5 py-3.5 text-left sm:px-6"
+        >
+          <span class="text-sm font-bold text-[var(--ink-primary)] sm:text-base">
+            ${escapeHtml(item.question)}
+          </span>
+          <span class="faq-icon inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[7px] border border-[var(--border-strong)] text-[var(--ink-secondary)]" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M8 3.25v9.5M3.25 8h9.5" />
+            </svg>
+          </span>
+        </button>
+        <div
+          id="faq-panel-${escapeHtml(item.id)}"
+          class="faq-panel-wrap"
+        >
+          <div class="overflow-hidden">
+            <p class="border-t border-[var(--border-subtle)] px-5 pt-3.5 pb-4 text-sm leading-relaxed text-[var(--ink-secondary)] sm:px-6 sm:text-[15px]">
+              ${escapeHtml(item.answer)}
+            </p>
+          </div>
+        </div>
+      </div>
+    `
+  ).join('');
 
-            <div class="space-y-3 lg:col-span-8">
-              ${faqItemsMarkup}
-            </div>
+  return `
+    <section
+      id="faq"
+      data-step4-replay
+      class="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/30"
+    >
+      <div class="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
+        <div class="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
+          <div class="lg:col-span-4">
+            <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">
+              Ofte stillede spørgsmål
+            </p>
+            <h2 class="heading-agency mt-3 text-2xl text-[var(--ink-primary)] sm:text-3xl">
+              Kort og klart, før vi starter.
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
+              De fem ting jeg oftest bliver spurgt om, når vi tager den første uforpligtende snak.
+            </p>
+          </div>
+
+          <div class="space-y-2.5 lg:col-span-8">
+            ${faqItemsMarkup}
           </div>
         </div>
       </div>
@@ -1284,21 +1329,84 @@ function renderProcessChapter() {
 }
 
 function renderAboutChapter() {
+  const trackMarkup = ABOUT_TRACK.map(
+    (step) => `
+      <div class="relative flex flex-col gap-1.5" data-accent="${escapeHtml(step.accent)}">
+        <div class="flex items-center gap-2">
+          <span class="about-track-node h-2.5 w-2.5 shrink-0 rounded-full" aria-hidden="true"></span>
+          <span class="text-xs font-bold text-[var(--ink-primary)]">${escapeHtml(step.title)}</span>
+        </div>
+        <p class="pl-[18px] text-xs leading-relaxed text-[var(--ink-secondary)]">
+          ${escapeHtml(step.text)}
+        </p>
+      </div>
+    `
+  ).join('');
+
+  const tabButtonsMarkup = ABOUT_PERSPECTIVES.map(
+    (tab, index) => `
+      <button
+        type="button"
+        role="tab"
+        id="about-tab-${escapeHtml(tab.id)}"
+        aria-selected="${index === 0}"
+        aria-controls="about-panel-${escapeHtml(tab.id)}"
+        tabindex="${index === 0 ? '0' : '-1'}"
+        data-action="select-about-tab"
+        data-about-tab="${escapeHtml(tab.id)}"
+        data-active="${index === 0}"
+        class="about-tab-btn min-h-[38px] whitespace-nowrap px-3.5 py-1.5 text-xs font-bold"
+      >
+        ${escapeHtml(tab.label)}
+      </button>
+    `
+  ).join('');
+
+  const tabPanelsMarkup = ABOUT_PERSPECTIVES.map(
+    (tab, index) => `
+      <div
+        id="about-panel-${escapeHtml(tab.id)}"
+        role="tabpanel"
+        aria-labelledby="about-tab-${escapeHtml(tab.id)}"
+        data-about-panel="${escapeHtml(tab.id)}"
+        class="about-tab-panel ${index === 0 ? '' : 'hidden'}"
+      >
+        <h3 class="text-base font-extrabold tracking-[-0.02em] text-[var(--ink-primary)] sm:text-lg">
+          ${escapeHtml(tab.headline)}
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
+          ${escapeHtml(tab.body)}
+        </p>
+        <div class="mt-4 flex flex-wrap gap-1.5">
+          ${tab.chips
+            .map(
+              (chip) => `
+              <span class="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-base)] px-2.5 py-1 text-[11px] font-semibold text-[var(--ink-secondary)]">
+                ${escapeHtml(chip)}
+              </span>
+            `
+            )
+            .join('')}
+        </div>
+      </div>
+    `
+  ).join('');
+
   return `
     <section
       id="om-mig"
       data-scroll-chapter="about"
-      class="border-t border-[var(--border-subtle)]"
+      class="border-t border-[var(--border-subtle)] bg-[var(--bg-base)]"
     >
-      <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24 lg:py-28">
-        <div class="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
-          <!-- Venstre: Fast 4:5 portræt med udskåret hjørne og status-badge -->
+      <div class="mx-auto max-w-6xl px-5 pt-14 pb-12 sm:px-8 sm:pt-24 sm:pb-16 lg:pt-28 lg:pb-20">
+        <div class="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+          <!-- Venstre: Fast 4:5 portræt med sømløst udskåret hjørne og status-badge -->
           <div class="lg:col-span-5">
             <div
               data-module-slot="about-portrait"
               class="about-cutout-frame relative aspect-[4/5] w-full max-w-xs sm:max-w-sm lg:max-w-md"
             >
-              <div class="h-full w-full overflow-hidden rounded-[calc(var(--radius-card)-1px)]">
+              <div class="about-photo-wrap h-full w-full overflow-hidden rounded-[var(--radius-card)] bg-[var(--bg-surface)]">
                 <img
                   src="${escapeHtml(SITE_PROFILE.portrait)}"
                   alt="Portræt af ${escapeHtml(SITE_PROFILE.name)}"
@@ -1308,7 +1416,7 @@ function renderAboutChapter() {
                 />
               </div>
 
-              <!-- Udskåret hjørne (inverted notch i #141518) -->
+              <!-- Sømløst udskåret hjørne (ingen rammekant der skærer gennem hakket) -->
               <div class="about-corner-notch">
                 <span class="inline-flex items-center gap-2 rounded-full border border-emerald-400/35 bg-[#1B1D22] px-3 py-1.5 text-[11px] font-semibold text-[var(--ink-primary)] shadow-sm">
                   <span class="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
@@ -1318,39 +1426,45 @@ function renderAboutChapter() {
             </div>
           </div>
 
-          <!-- Højre: Ægte, personlig historie og fakta-liste -->
+          <!-- Højre: Personlig overskrift + 2 interaktive mini-bento-blokke -->
           <div class="lg:col-span-7">
             <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">
               Om mig · Bag skærmen
             </p>
             <h2
               data-reveal
-              class="heading-agency mt-3 text-3xl text-[var(--ink-primary)] sm:text-4xl lg:text-[2.65rem]"
+              class="heading-agency mt-2.5 text-3xl text-[var(--ink-primary)] sm:text-4xl lg:text-[2.55rem]"
             >
               Rødder i den virkelige verden frem for bureauverdenen.
             </h2>
 
-            <p class="mt-6 text-base leading-relaxed text-[var(--ink-secondary)]">
-              Jeg er selvlært bygger med baggrund i detailhandel, familielandbrug og teknik. Det betyder, at jeg ser en hjemmeside som et arbejdsredskab, ikke som et dyrt pynteprojekt. Når man ved, hvor travlt der er på gulvet eller i stalden, har man nul tålmodighed med langsomme systemer og smart konsulentsnak.
-            </p>
-            <p class="mt-4 text-base leading-relaxed text-[var(--ink-secondary)]">
-              Jeg siger tingene lige ud, går op i ren og hurtig kode og trives bedst, når design og teknik løser et helt konkret problem. Uanset om du er en lokal erhvervsdrivende med brug for en ny side, eller en udvikler der kigger med i motorrummet, er målet det samme: enkelt håndværk, der bare virker.
-            </p>
+            <!-- Bento 1: 3-trins baggrundsstribe -->
+            <div class="about-bento-card mt-6 p-5">
+              <div class="mb-3.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+                Baggrund i tre trin
+              </div>
+              <div class="about-track-grid grid gap-4 sm:grid-cols-3 sm:gap-5">
+                ${trackMarkup}
+              </div>
+            </div>
 
-            <dl class="mt-9 divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
-              <div class="flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:justify-between">
-                <dt class="text-xs font-bold uppercase tracking-[0.1em] text-[var(--ink-muted)]">Base</dt>
-                <dd class="text-sm font-semibold text-[var(--ink-primary)]">${escapeHtml(SITE_PROFILE.base)}</dd>
+            <!-- Bento 2: Interaktiv Kort sagt / Lidt mere nørdet switcher -->
+            <div class="about-bento-card mt-4 p-5" data-about-switcher>
+              <div class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3.5">
+                <span class="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+                  Vælg vinkel
+                </span>
+                <div
+                  role="tablist"
+                  aria-label="Vælg beskrivelse i Om mig"
+                  class="inline-flex w-full rounded-[9px] border border-[var(--border-subtle)] bg-[var(--bg-base)] p-1 sm:w-auto"
+                >
+                  ${tabButtonsMarkup}
+                </div>
               </div>
-              <div class="flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:justify-between">
-                <dt class="text-xs font-bold uppercase tracking-[0.1em] text-[var(--ink-muted)]">Baggrund</dt>
-                <dd class="text-sm font-semibold text-[var(--ink-primary)]">Detailhandel, familielandbrug og selvlært webudvikling</dd>
-              </div>
-              <div class="flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:justify-between">
-                <dt class="text-xs font-bold uppercase tracking-[0.1em] text-[var(--ink-muted)]">Værktøjskasse</dt>
-                <dd class="text-sm font-semibold text-[var(--ink-primary)]">HTML, CSS, JavaScript, Tailwind, Vite, Firebase, Cloudinary</dd>
-              </div>
-            </dl>
+
+              ${tabPanelsMarkup}
+            </div>
           </div>
         </div>
       </div>
@@ -1382,7 +1496,7 @@ function renderContactChapter() {
       data-scroll-chapter="contact"
       class="border-t border-[var(--border-subtle)] bg-[var(--bg-base)]"
     >
-      <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24 lg:py-28">
+      <div class="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
         <div class="contact-card-shell p-6 sm:p-10 lg:p-12">
           <div class="grid gap-10 lg:grid-cols-12 lg:items-stretch lg:gap-12">
             <!-- Venstre: Direkte kontaktvej med e-mail øverst og tydelige sociale links under -->
@@ -1619,6 +1733,7 @@ export function renderChapters(state, projects) {
       <div data-module-slot="skills-strip"></div>
       ${renderProcessChapter()}
       ${renderAboutChapter()}
+      ${renderFaqChapter()}
       ${renderContactChapter()}
     </main>
   `;

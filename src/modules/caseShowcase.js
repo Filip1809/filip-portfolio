@@ -79,6 +79,8 @@ function attachSliderBehavior(slider) {
     percent = Math.max(0, Math.min(100, Math.round(next)));
     slider.style.setProperty('--ba-pos', `${percent}%`);
     slider.dataset.percent = String(percent);
+    slider.dataset.hideBefore = String(percent < 18);
+    slider.dataset.hideAfter = String(percent > 82);
     handle.setAttribute('aria-valuenow', String(percent));
     if (readout) {
       readout.textContent = `${percent}% før / ${100 - percent}% efter`;
@@ -176,8 +178,29 @@ export function initCaseShowcase() {
     observer.observe(workStack, { childList: true, subtree: true });
   }
 
-  // Aktiv markering i projekt-hop-bjælken ved klik
+  // Aktiv markering i projekt-hop-bjælken og #om-mig vinkel-switcher
+  function selectAboutTab(tabId) {
+    const switcher = document.querySelector('[data-about-switcher]');
+    if (!switcher) return;
+    switcher.querySelectorAll('[data-action="select-about-tab"]').forEach((btn) => {
+      const isActive = btn.dataset.aboutTab === tabId;
+      btn.dataset.active = String(isActive);
+      btn.setAttribute('aria-selected', String(isActive));
+      btn.setAttribute('tabindex', isActive ? '0' : '-1');
+    });
+    switcher.querySelectorAll('[data-about-panel]').forEach((panel) => {
+      const isActive = panel.dataset.aboutPanel === tabId;
+      panel.classList.toggle('hidden', !isActive);
+    });
+  }
+
   function handleJumpClick(event) {
+    const aboutTabBtn = event.target.closest('[data-action="select-about-tab"]');
+    if (aboutTabBtn && aboutTabBtn.dataset.aboutTab) {
+      selectAboutTab(aboutTabBtn.dataset.aboutTab);
+      return;
+    }
+
     const btn = event.target.closest('[data-work-jump]');
     if (!btn) return;
     const targetId = btn.dataset.workJump;
@@ -186,12 +209,33 @@ export function initCaseShowcase() {
     });
   }
 
+  function handleAboutTabKeydown(event) {
+    const tab = event.target.closest('[data-action="select-about-tab"]');
+    if (!tab) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    const tabs = Array.from(document.querySelectorAll('[data-action="select-about-tab"]'));
+    const idx = tabs.indexOf(tab);
+    if (idx === -1) return;
+    const nextIdx =
+      event.key === 'ArrowRight'
+        ? (idx + 1) % tabs.length
+        : (idx - 1 + tabs.length) % tabs.length;
+    const nextTab = tabs[nextIdx];
+    if (nextTab?.dataset.aboutTab) {
+      selectAboutTab(nextTab.dataset.aboutTab);
+      nextTab.focus();
+    }
+  }
+
   document.addEventListener('click', handleJumpClick);
+  document.addEventListener('keydown', handleAboutTabKeydown);
 
   return {
     destroy() {
       observer?.disconnect();
       document.removeEventListener('click', handleJumpClick);
+      document.removeEventListener('keydown', handleAboutTabKeydown);
     },
   };
 }

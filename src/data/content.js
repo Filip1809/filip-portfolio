@@ -144,3 +144,38 @@ export const FAQ_ITEMS = [
       'Du skriver bare direkte til mig. Mindre justeringer klares hurtigt uden fast serviceaftale, og hvis din forretning vokser og får brug for en ny side, en bestillingsliste eller ekstra felter i panelet, aftaler vi bare en ny fast pris på udvidelsen.',
   },
 ];
+
+export const ABOUT_TRACK = [
+  {
+    accent: 'emerald',
+    title: 'Landbrug & praksis',
+    text: 'Vant til at ting bare skal virke i en travl hverdag uden dikkedarer.',
+  },
+  {
+    accent: 'amber',
+    title: 'Detail & kundekontakt',
+    text: 'Hurtig forståelse for hvad rigtige kunder faktisk leder efter.',
+  },
+  {
+    accent: 'cobalt',
+    title: 'Håndkodet web',
+    text: 'Selvlært frontend og enkle danske paneler bygget fra bunden.',
+  },
+];
+
+export const ABOUT_PERSPECTIVES = [
+  {
+    id: 'short',
+    label: 'Kort sagt',
+    headline: 'Enkelt håndværk uden bureau-sprog.',
+    body: 'Jeg ser en hjemmeside som et arbejdsredskab, ikke et dyrt pynteprojekt. Du får hurtig og ærlig snak på jævnt dansk, en fast pris på skrift og en side, der er nem at rette i hverdagen.',
+    chips: ['Direkte kontakt', 'Fast pris', 'Let at rette selv'],
+  },
+  {
+    id: 'tech',
+    label: 'Lidt mere nørdet',
+    headline: 'Ren kode uden tunge lag eller låsning.',
+    body: 'Jeg bygger primært i semantisk HTML, CSS og Vanilla JS med Vite, Firebase og Cloudinary. Ingen tunge færdigtemaer eller overflødige plugins, kun hurtig indlæsning, fuldt ejerskab og kode der er let at vedligeholde.',
+    chips: ['HTML / CSS / Vanilla JS', 'Vite & Tailwind', 'Firebase & Cloudinary'],
+  },
+];
