@@ -60,9 +60,35 @@ export function initCore(root) {
       }
 
       let currentIndex = 0;
+      let paused = false;
       let elapsed = 0;
       let lastTick = performance.now();
       let rafId = null;
+
+      function syncPauseButton() {
+        container.dataset.paused = String(paused);
+        const btn = container.querySelector('[data-action="toggle-showcase-pause"]');
+        if (!btn) return;
+
+        btn.setAttribute('aria-pressed', String(paused));
+        btn.setAttribute(
+          'aria-label',
+          paused ? 'Genoptag billedserien' : 'Sæt billedserien på pause'
+        );
+
+        const iconEl = btn.querySelector('[data-pause-icon]');
+        const textEl = btn.querySelector('[data-pause-text]');
+
+        if (iconEl) {
+          iconEl.innerHTML = paused
+            ? '<span class="block h-0 w-0 border-y-[4px] border-y-transparent border-l-[6px] border-l-current"></span>'
+            : '<span class="block h-2 w-[2px] bg-current"></span><span class="block h-2 w-[2px] bg-current"></span>';
+        }
+
+        if (textEl) {
+          textEl.textContent = paused ? 'Afspil' : 'Pause';
+        }
+      }
 
       function applySlide(nextIndex) {
         currentIndex = ((nextIndex % slideCount) + slideCount) % slideCount;
@@ -86,11 +112,15 @@ export function initCore(root) {
           if (idx < currentIndex) {
             bar.dataset.state = 'done';
           } else if (idx === currentIndex) {
-            bar.dataset.state = 'pending';
-            if (fill) {
-              void fill.offsetWidth;
+            if (paused) {
+              bar.dataset.state = 'paused-active';
+            } else {
+              bar.dataset.state = 'pending';
+              if (fill) {
+                void fill.offsetWidth;
+              }
+              bar.dataset.state = 'active';
             }
-            bar.dataset.state = 'active';
           } else {
             bar.dataset.state = 'pending';
           }
@@ -113,13 +143,34 @@ export function initCore(root) {
         }
       }
 
+      function togglePause() {
+        paused = !paused;
+        syncPauseButton();
+
+        if (!paused) {
+          lastTick = performance.now();
+          const activeBar = container.querySelector(
+            `.showcase-bar[data-slide-index="${currentIndex}"]`
+          );
+          if (activeBar && activeBar.dataset.state === 'paused-active') {
+            elapsed = 0;
+            const fill = activeBar.querySelector('.showcase-bar-fill');
+            activeBar.dataset.state = 'pending';
+            if (fill) {
+              void fill.offsetWidth;
+            }
+            activeBar.dataset.state = 'active';
+          }
+        }
+      }
+
       function tick(now) {
         if (!document.body.contains(container)) {
           destroy();
           return;
         }
 
-        if (!document.hidden) {
+        if (!paused && !document.hidden) {
           elapsed += now - lastTick;
           if (elapsed >= SLIDE_DURATION_MS) {
             applySlide(currentIndex + 1);
@@ -143,6 +194,7 @@ export function initCore(root) {
 
       showcaseControllers.set(id, {
         goTo: applySlide,
+        togglePause,
         destroy,
       });
     });
@@ -476,6 +528,15 @@ export function initCore(root) {
       const ctrl = showcaseId ? showcaseControllers.get(showcaseId) : null;
       if (ctrl && !Number.isNaN(slideIndex)) {
         ctrl.goTo(slideIndex);
+      }
+      return;
+    }
+
+    if (action === 'toggle-showcase-pause') {
+      const showcaseId = trigger.dataset.showcaseId;
+      const ctrl = showcaseId ? showcaseControllers.get(showcaseId) : null;
+      if (ctrl) {
+        ctrl.togglePause();
       }
       return;
     }

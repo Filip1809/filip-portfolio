@@ -193,6 +193,20 @@
   animation: showcaseFill 4000ms linear forwards;
 }
 
+.showcase-bar[data-state="paused-active"] .showcase-bar-fill {
+  width: 100%;
+  animation: none;
+}
+
+[data-showcase][data-paused="true"] .showcase-bar[data-state="active"] .showcase-bar-fill {
+  animation-play-state: paused;
+}
+
+.showcase-pause-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent-soft);
+}
+
 @keyframes showcaseFill {
   from {
     width: 0%;

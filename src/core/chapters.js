@@ -47,19 +47,36 @@ function renderMediaContent(media, showcaseId) {
         data-showcase="${escapeHtml(showcaseId)}"
         data-slide-count="${slides.length}"
         data-current-slide="0"
+        data-paused="false"
         class="select-none"
       >
         <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-base)]">
           ${slidesMarkup}
         </div>
 
-        <!-- Ren fremdriftslinje direkte under billedet -->
+        <!-- Ren fremdriftslinje direkte under billedet med klikbar Pause/Afspil-knap -->
         <div class="bg-[var(--bg-surface)]/80 px-4 py-2.5 sm:px-6">
           <div class="flex items-center justify-between gap-3 text-[11px] font-semibold text-[var(--ink-secondary)]">
             <span data-showcase-label>${escapeHtml(slides[0].label || '')}</span>
-            <span data-showcase-counter class="text-[var(--ink-muted)]">01 / ${String(slides.length).padStart(2, '0')}</span>
+            <div class="flex items-center gap-3">
+              <button
+                type="button"
+                data-action="toggle-showcase-pause"
+                data-showcase-id="${escapeHtml(showcaseId)}"
+                aria-pressed="false"
+                aria-label="Sæt billedserien på pause"
+                class="showcase-pause-btn inline-flex items-center gap-1.5 border border-[var(--border-subtle)] bg-[var(--bg-base)] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--ink-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--ink-primary)]"
+              >
+                <span data-pause-icon class="inline-flex items-center gap-[2px]" aria-hidden="true">
+                  <span class="block h-2 w-[2px] bg-current"></span>
+                  <span class="block h-2 w-[2px] bg-current"></span>
+                </span>
+                <span data-pause-text>Pause</span>
+              </button>
+              <span data-showcase-counter class="text-[var(--ink-muted)]">01 / ${String(slides.length).padStart(2, '0')}</span>
+            </div>
           </div>
-          <div class="mt-1 flex items-center gap-2">
+          <div class="mt-1.5 flex items-center gap-2">
             ${progressBars}
           </div>
         </div>
@@ -831,8 +848,8 @@ function renderContactChapter() {
       class="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/35"
     >
       <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24 lg:py-28">
-        <div class="grid gap-12 lg:grid-cols-12 lg:items-start">
-          <!-- Venstre: Direkte kontaktvej med e-mail øverst og nedtonede sociale links under -->
+        <div class="grid gap-12 lg:grid-cols-12 lg:items-stretch">
+          <!-- Venstre: Direkte kontaktvej med e-mail øverst og tydelige sociale links under -->
           <div class="lg:col-span-5">
             <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">
               Kontakt
@@ -887,11 +904,11 @@ function renderContactChapter() {
           </div>
 
           <!-- Højre: Stilren 3-felters kontaktformular klar til Formspree / Web3Forms -->
-          <div class="lg:col-span-7">
+          <div class="flex lg:col-span-7">
             <form
               id="contact-form"
               novalidate
-              class="border border-[var(--border-subtle)] bg-[var(--bg-base)] p-6 sm:p-8"
+              class="flex h-full w-full flex-col border border-[var(--border-subtle)] bg-[var(--bg-base)] p-6 sm:p-8"
             >
               <div class="mb-6 flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
                 <span class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">
@@ -900,7 +917,7 @@ function renderContactChapter() {
                 <span class="text-xs text-[var(--ink-muted)]">Svar inden for 24 timer</span>
               </div>
 
-              <div class="space-y-5">
+              <div class="flex flex-1 flex-col gap-5">
                 <div class="grid gap-5 sm:grid-cols-2">
                   <div>
                     <label
@@ -938,7 +955,7 @@ function renderContactChapter() {
                   </div>
                 </div>
 
-                <div>
+                <div class="flex flex-1 flex-col">
                   <label
                     for="contact-message"
                     class="mb-2 block text-xs font-bold uppercase tracking-[0.08em] text-[var(--ink-secondary)]"
@@ -951,7 +968,7 @@ function renderContactChapter() {
                     rows="4"
                     required
                     placeholder="Fortæl kort hvad du vil bygge, eller hvad du har brug for hjælp til."
-                    class="ws-input resize-y"
+                    class="ws-input min-h-[120px] flex-1 resize-y"
                   ></textarea>
                 </div>
 
