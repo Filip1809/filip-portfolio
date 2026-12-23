@@ -89,7 +89,8 @@
             {
               "src": "media/damsgaard-hero.webp",
               "alt": "Den nye Damsgaard Galloway forside med roligt udtryk og kvæg på engen",
-              "label": "Ny forside"
+              "label": "Ny forside",
+              "showInTopStrip": true
             },
             {
               "src": "media/damsgaard-info.webp",
@@ -99,12 +100,14 @@
             {
               "src": "media/damsgaard-dyr.webp",
               "alt": "Ledige salgsdyr lige nu med stamtavle- og salgsmærker",
-              "label": "Ledige dyr"
+              "label": "Ledige dyr",
+              "showInTopStrip": true
             },
             {
               "src": "media/damsgaard-modal.webp",
               "alt": "Detaljevisning af Damsgaard Bruce med stamtavle PDF og forespørgsel",
-              "label": "Dyre-detalje & PDF"
+              "label": "Dyre-detalje & PDF",
+              "showInTopStrip": true
             }
           ]
         }
@@ -122,7 +125,8 @@
             {
               "src": "media/damsgaard-cms-1.webp",
               "alt": "Damsgaard redigeringspanel med besætning, salgs-knap og opret nyt dyr",
-              "label": "Besætning & salgsdyr"
+              "label": "Besætning & salgsdyr",
+              "showInTopStrip": true
             },
             {
               "src": "media/damsgaard-cms-2.webp",
@@ -142,7 +146,7 @@
   {
     "id": "skovbryn-gaardbutik",
     "number": "02",
-    "featured": false,
+    "featured": true,
     "label": "Portefølje-demo",
     "category": "Demo og ejer-panel",
     "year": "2026",
@@ -177,17 +181,20 @@
           {
             "src": "media/skovbryn-hero.webp",
             "alt": "Forsiden på Skovbryn Gårdbutik med næste slagtning og kvæg på marken",
-            "label": "Forside"
+            "label": "Forside",
+            "showInTopStrip": true
           },
           {
             "src": "media/skovbryn-kasser.webp",
             "alt": "Oversigt over næste slagtning og kødkasser på Skovbryn Gårdbutik",
-            "label": "Kødkasser"
+            "label": "Kødkasser",
+            "showInTopStrip": true
           },
           {
             "src": "media/skovbryn-stald.webp",
             "alt": "Stalddørssalg med dagspriser og åbningstider på Skovbryn Gårdbutik",
-            "label": "Stalddørssalg"
+            "label": "Stalddørssalg",
+            "showInTopStrip": true
           }
         ]
       },
@@ -200,7 +207,8 @@
           {
             "src": "media/skovbryn-admin-1.webp",
             "alt": "Ejer-panel fanen Indstillinger med slagtedato, status og åbningstider",
-            "label": "Indstillinger"
+            "label": "Indstillinger",
+            "showInTopStrip": true
           },
           {
             "src": "media/skovbryn-admin-2.webp",

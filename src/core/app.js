@@ -3,8 +3,8 @@ import { CONTACT_CONFIG } from './site.js';
 import { renderHeader } from './header.js';
 import {
   renderChapters,
-  renderFeaturedStageContent,
-  renderSecondaryStageContent,
+  renderBeatsStageContent,
+  renderViewsStageContent,
 } from './chapters.js';
 import { renderProcessModal } from './modal.js';
 
@@ -12,15 +12,15 @@ const SLIDE_DURATION_MS = 4000;
 
 export function initCore(root) {
   const projects = Array.isArray(projectsData) ? projectsData : [];
-  const featuredProject = projects.find((item) => item.featured) || projects[0];
+  const modalRoot = document.querySelector('#modal-root');
   const prefersReducedMotion =
     typeof window !== 'undefined' &&
     window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
   const state = {
     mobileMenuOpen: false,
-    activeBeatIndex: 0,
-    secondaryViewByProject: {},
+    beatByProject: {},
+    viewByProject: {},
     activeProcessProjectId: null,
   };
 
@@ -196,44 +196,54 @@ export function initCore(root) {
     }
   }
 
-  function syncActiveBeatUI(nextIndex) {
-    if (!featuredProject || !Array.isArray(featuredProject.beats)) return;
-    if (nextIndex < 0 || nextIndex >= featuredProject.beats.length) return;
-    if (state.activeBeatIndex === nextIndex) return;
+  function renderModal(restoreScroll = true) {
+    if (!modalRoot) return;
+    const processProject = projects.find((item) => item.id === state.activeProcessProjectId);
+    modalRoot.innerHTML = renderProcessModal(processProject);
+    syncScrollLock(restoreScroll);
+  }
 
-    state.activeBeatIndex = nextIndex;
+  function syncProjectBeatUI(projectId, nextIndex) {
+    const project = projects.find((item) => item.id === projectId);
+    if (!project || !Array.isArray(project.beats)) return;
+    if (nextIndex < 0 || nextIndex >= project.beats.length) return;
+    if ((state.beatByProject[projectId] || 0) === nextIndex) return;
 
-    root.querySelectorAll('[data-story-beat]').forEach((el) => {
-      const idx = Number(el.dataset.storyBeat);
-      const isActive = idx === state.activeBeatIndex;
-      el.dataset.active = String(isActive);
+    state.beatByProject[projectId] = nextIndex;
 
-      const button = el.querySelector('button[data-action="select-beat"]');
-      if (button) {
-        button.setAttribute('aria-pressed', String(isActive));
-      }
-    });
+    root
+      .querySelectorAll(`[data-story-beat][data-project-id="${projectId}"]`)
+      .forEach((el) => {
+        const idx = Number(el.dataset.storyBeat);
+        const isActive = idx === nextIndex;
+        el.dataset.active = String(isActive);
 
-    const stage = root.querySelector('#featured-stage');
+        const button = el.querySelector('button[data-action="select-beat"]');
+        if (button) {
+          button.setAttribute('aria-pressed', String(isActive));
+        }
+      });
+
+    const stage = root.querySelector(`[data-project-stage="${projectId}"]`);
     if (stage) {
       clearShowcaseTimers(stage);
-      stage.innerHTML = renderFeaturedStageContent(featuredProject, state.activeBeatIndex);
+      stage.innerHTML = renderBeatsStageContent(project, nextIndex);
       setupShowcases(stage);
     }
   }
 
-  function syncSecondaryViewUI(projectId, nextIndex) {
+  function syncProjectViewUI(projectId, nextIndex) {
     const project = projects.find((item) => item.id === projectId);
     if (!project || !Array.isArray(project.views)) return;
     if (nextIndex < 0 || nextIndex >= project.views.length) return;
-    if ((state.secondaryViewByProject[projectId] || 0) === nextIndex) return;
+    if ((state.viewByProject[projectId] || 0) === nextIndex) return;
 
-    state.secondaryViewByProject[projectId] = nextIndex;
+    state.viewByProject[projectId] = nextIndex;
 
-    const stage = root.querySelector(`#secondary-stage-${projectId}`);
+    const stage = root.querySelector(`[data-project-stage="${projectId}"]`);
     if (stage) {
       clearShowcaseTimers(stage);
-      stage.innerHTML = renderSecondaryStageContent(project, nextIndex);
+      stage.innerHTML = renderViewsStageContent(project, nextIndex);
       setupShowcases(stage);
     }
   }
@@ -332,7 +342,6 @@ export function initCore(root) {
       return;
     }
 
-    // Statisk formular-integration (Formspree eller Web3Forms konfigureres i src/core/site.js)
     if (!CONTACT_CONFIG.formEndpoint) {
       setFormFeedback(
         feedbackEl,
@@ -388,13 +397,11 @@ export function initCore(root) {
 
   function render(restoreScroll = true) {
     clearShowcaseTimers(root);
-    const processProject = projects.find((item) => item.id === state.activeProcessProjectId);
 
     root.innerHTML = `
       <div class="min-h-screen bg-[var(--bg-base)] text-[var(--ink-primary)]">
         ${renderHeader(state)}
         ${renderChapters(state, projects)}
-        ${renderProcessModal(processProject)}
       </div>
     `;
 
@@ -410,7 +417,10 @@ export function initCore(root) {
 
     if (action === 'toggle-mobile-menu') {
       state.mobileMenuOpen = !state.mobileMenuOpen;
-      state.activeProcessProjectId = null;
+      if (state.activeProcessProjectId) {
+        state.activeProcessProjectId = null;
+        renderModal(false);
+      }
       render();
       return;
     }
@@ -427,8 +437,11 @@ export function initCore(root) {
       const projectId = trigger.dataset.projectId;
       if (projects.some((item) => item.id === projectId)) {
         state.activeProcessProjectId = projectId;
-        state.mobileMenuOpen = false;
-        render();
+        if (state.mobileMenuOpen) {
+          state.mobileMenuOpen = false;
+          render(false);
+        }
+        renderModal();
       }
       return;
     }
@@ -436,7 +449,7 @@ export function initCore(root) {
     if (action === 'close-process') {
       if (state.activeProcessProjectId) {
         state.activeProcessProjectId = null;
-        render();
+        renderModal(true);
       }
       return;
     }
@@ -457,18 +470,19 @@ export function initCore(root) {
     }
 
     if (action === 'select-beat') {
+      const projectId = trigger.dataset.projectId;
       const nextIndex = Number(trigger.dataset.beatIndex);
-      if (!Number.isNaN(nextIndex)) {
-        syncActiveBeatUI(nextIndex);
+      if (projectId && !Number.isNaN(nextIndex)) {
+        syncProjectBeatUI(projectId, nextIndex);
       }
       return;
     }
 
-    if (action === 'select-secondary-view') {
+    if (action === 'select-project-view') {
       const projectId = trigger.dataset.projectId;
       const nextIndex = Number(trigger.dataset.viewIndex);
       if (projectId && !Number.isNaN(nextIndex)) {
-        syncSecondaryViewUI(projectId, nextIndex);
+        syncProjectViewUI(projectId, nextIndex);
       }
       return;
     }
@@ -493,7 +507,7 @@ export function initCore(root) {
 
     if (state.activeProcessProjectId) {
       state.activeProcessProjectId = null;
-      render();
+      renderModal(true);
       return;
     }
 
@@ -504,8 +518,10 @@ export function initCore(root) {
   }
 
   root.addEventListener('click', handleClick);
+  modalRoot?.addEventListener('click', handleClick);
   root.addEventListener('submit', handleContactSubmit);
   window.addEventListener('keydown', handleKeydown);
 
   render();
+  renderModal(false);
 }
