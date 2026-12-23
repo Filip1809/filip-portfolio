@@ -47,27 +47,17 @@ function renderMediaContent(media, showcaseId) {
         data-showcase="${escapeHtml(showcaseId)}"
         data-slide-count="${slides.length}"
         data-current-slide="0"
-        data-paused="false"
         class="select-none"
       >
         <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-base)]">
           ${slidesMarkup}
         </div>
 
-        <!-- Ren fremdriftslinje direkte under billedet med diskret pause-indikator -->
+        <!-- Ren fremdriftslinje direkte under billedet -->
         <div class="bg-[var(--bg-surface)]/80 px-4 py-2.5 sm:px-6">
           <div class="flex items-center justify-between gap-3 text-[11px] font-semibold text-[var(--ink-secondary)]">
             <span data-showcase-label>${escapeHtml(slides[0].label || '')}</span>
-            <div class="flex items-center gap-3">
-              <span class="showcase-pause-badge" aria-hidden="true">
-                <span class="inline-flex items-center gap-[2px]">
-                  <span class="block h-2 w-[2px] bg-current"></span>
-                  <span class="block h-2 w-[2px] bg-current"></span>
-                </span>
-                <span>På pause</span>
-              </span>
-              <span data-showcase-counter class="text-[var(--ink-muted)]">01 / ${String(slides.length).padStart(2, '0')}</span>
-            </div>
+            <span data-showcase-counter class="text-[var(--ink-muted)]">01 / ${String(slides.length).padStart(2, '0')}</span>
           </div>
           <div class="mt-1 flex items-center gap-2">
             ${progressBars}
@@ -355,9 +345,8 @@ function renderBeatsProjectChapter(project, activeBeatIndex, index) {
           </div>
 
           <!-- Kort ledetekst så klikbarheden er tydelig med det samme -->
-          <div class="mt-5 flex items-center justify-between gap-3 text-xs text-[var(--ink-muted)]">
+          <div class="mt-5 text-xs text-[var(--ink-muted)]">
             <span>Klik på et trin for at skifte visning</span>
-            <span class="hidden sm:inline">Hold musen over billedet for at pause</span>
           </div>
 
           <!-- Klikbare fortælletrin i stram 3-kolonne-række der flugter med billedet -->
@@ -826,9 +815,10 @@ function renderContactChapter() {
         href="${escapeHtml(social.url)}"
         target="_blank"
         rel="noreferrer"
-        class="text-xs font-medium text-[var(--ink-muted)] transition-colors hover:text-[var(--ink-primary)]"
+        class="inline-flex items-center gap-1.5 border border-[var(--border-subtle)] bg-[var(--bg-base)] px-3.5 py-2 text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
       >
-        ${escapeHtml(social.label)} &nearr;
+        <span>${escapeHtml(social.label)}</span>
+        <span aria-hidden="true">&nearr;</span>
       </a>
     `
     )
@@ -880,14 +870,18 @@ function renderContactChapter() {
                   </button>
                 </dd>
               </div>
-              <div class="flex items-center justify-between gap-4 py-3.5">
-                <dt class="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">Navn</dt>
-                <dd class="text-sm font-medium text-[var(--ink-secondary)]">${escapeHtml(SITE_PROFILE.name)}</dd>
+              <div class="py-4">
+                <dt class="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+                  Navn
+                </dt>
+                <dd class="mt-2 text-sm font-semibold text-[var(--ink-primary)] sm:text-base">
+                  ${escapeHtml(SITE_PROFILE.name)}
+                </dd>
               </div>
             </dl>
 
-            <!-- Nedtonede sekundære links -->
-            <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <!-- Tydelige sociale links med skarpe kanter -->
+            <div class="mt-6 flex flex-wrap items-center gap-2.5">
               ${secondarySocials}
             </div>
           </div>

@@ -60,7 +60,6 @@ export function initCore(root) {
       }
 
       let currentIndex = 0;
-      let paused = false;
       let elapsed = 0;
       let lastTick = performance.now();
       let rafId = null;
@@ -120,7 +119,7 @@ export function initCore(root) {
           return;
         }
 
-        if (!paused && !document.hidden) {
+        if (!document.hidden) {
           elapsed += now - lastTick;
           if (elapsed >= SLIDE_DURATION_MS) {
             applySlide(currentIndex + 1);
@@ -131,28 +130,12 @@ export function initCore(root) {
         rafId = window.requestAnimationFrame(tick);
       }
 
-      function handleEnter() {
-        paused = true;
-        container.dataset.paused = 'true';
-      }
-
-      function handleLeave() {
-        paused = false;
-        lastTick = performance.now();
-        container.dataset.paused = 'false';
-      }
-
       function destroy() {
         if (rafId !== null) {
           window.cancelAnimationFrame(rafId);
           rafId = null;
         }
-        container.removeEventListener('mouseenter', handleEnter);
-        container.removeEventListener('mouseleave', handleLeave);
       }
-
-      container.addEventListener('mouseenter', handleEnter);
-      container.addEventListener('mouseleave', handleLeave);
 
       if (!prefersReducedMotion) {
         rafId = window.requestAnimationFrame(tick);
