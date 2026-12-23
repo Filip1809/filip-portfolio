@@ -78,7 +78,7 @@ export function initSmoothScroll() {
     if (document.getElementById('mobile-overlay')) return;
 
     event.preventDefault();
-    event.stopImmediatePropagation();
+    event.stopPropagation();
     lenis.scrollTo(targetEl, { offset: 0 });
   }
 

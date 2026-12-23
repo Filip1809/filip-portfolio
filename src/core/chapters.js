@@ -131,7 +131,7 @@ function renderOpeningChapter() {
     >
       <div data-module-slot="hero-ambient" aria-hidden="true"></div>
 
-      <div class="relative z-10 mx-auto my-auto flex max-w-5xl flex-col items-center justify-center px-5 pt-20 pb-16 text-center sm:px-8 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-20">
+      <div class="relative z-10 mx-auto my-auto flex max-w-5xl flex-col items-center justify-center px-5 pt-16 pb-8 text-center sm:px-8 sm:pt-24 sm:pb-10 lg:pt-28 lg:pb-8">
         <p
           data-reveal
           data-hero-enter

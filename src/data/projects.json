@@ -90,12 +90,14 @@
               "src": "media/damsgaard-hero.webp",
               "alt": "Den nye Damsgaard Galloway forside med roligt udtryk og kvæg på engen",
               "label": "Ny forside",
+              "stripLabel": "Damsgaard · Ny forside",
               "showInTopStrip": true
             },
             {
               "src": "media/damsgaard-omos.webp",
               "alt": "Om os-siden på Damsgaard Galloway med historien om familien og gården",
               "label": "Om os",
+              "stripLabel": "Damsgaard · Om gården",
               "showInTopStrip": true
             },
             {
@@ -107,6 +109,7 @@
               "src": "media/damsgaard-naturpleje.webp",
               "alt": "Naturplejesiden på Damsgaard Galloway om afgræsning og NaturTjek",
               "label": "Naturpleje",
+              "stripLabel": "Damsgaard · Naturpleje",
               "showInTopStrip": true
             }
           ]
@@ -126,6 +129,7 @@
               "src": "media/damsgaard-cms-1.webp",
               "alt": "Damsgaard redigeringspanel med besætning, salgs-knap og opret nyt dyr",
               "label": "Besætning & salgsdyr",
+              "stripLabel": "Damsgaard · Dansk CMS",
               "showInTopStrip": true
             },
             {
@@ -182,18 +186,21 @@
             "src": "media/skovbryn-hero.webp",
             "alt": "Forsiden på Skovbryn Gårdbutik med næste slagtning og kvæg på marken",
             "label": "Forside",
+            "stripLabel": "Skovbryn · Gårdbutik",
             "showInTopStrip": true
           },
           {
             "src": "media/skovbryn-kasser.webp",
             "alt": "Oversigt over næste slagtning og kødkasser på Skovbryn Gårdbutik",
             "label": "Kødkasser",
+            "stripLabel": "Skovbryn · Kødkasser",
             "showInTopStrip": true
           },
           {
             "src": "media/skovbryn-reservation.webp",
             "alt": "Forudbestilling og slagteliste til reservation af kødkasser på Skovbryn Gårdbutik",
             "label": "Forudbestilling",
+            "stripLabel": "Skovbryn · Forudbestilling",
             "showInTopStrip": true
           }
         ]
@@ -208,6 +215,7 @@
             "src": "media/skovbryn-admin-1.webp",
             "alt": "Ejer-panel fanen Indstillinger med slagtedato, status og åbningstider",
             "label": "Indstillinger",
+            "stripLabel": "Skovbryn · Ejer-panel",
             "showInTopStrip": true
           },
           {

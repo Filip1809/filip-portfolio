@@ -4,6 +4,7 @@ import { initSmoothScroll } from './modules/smoothScroll.js';
 import { initHeroAurora } from './modules/heroAurora.js';
 import { initHeroEntrance } from './modules/heroEntrance.js';
 import { initScrollRevealText } from './modules/scrollRevealText.js';
+import { initMarqueeStrips } from './modules/marqueeStrips.js';
 
 const root = document.querySelector('#app');
 
@@ -15,4 +16,5 @@ if (root) {
   initHeroAurora();
   initHeroEntrance();
   initScrollRevealText();
+  initMarqueeStrips();
 }
