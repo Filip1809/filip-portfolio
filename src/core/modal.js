@@ -1,4 +1,4 @@
-import { escapeHtml } from './utils.js';
+import { escapeHtml, renderRollLabel } from './utils.js';
 
 function renderProcessList(items) {
   return (items || [])
@@ -105,8 +105,7 @@ export function renderProcessModal(project) {
                   rel="noreferrer"
                   class="btn-primary px-5 py-2.5 text-xs"
                 >
-                  <span>${escapeHtml(project.links.liveLabel || 'Besøg side')}</span>
-                  <span aria-hidden="true">&nearr;</span>
+                  ${renderRollLabel(project.links.liveLabel || 'Besøg side', '&nearr;')}
                 </a>
               `
                 : ''

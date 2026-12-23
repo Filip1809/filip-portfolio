@@ -1,5 +1,5 @@
 import { CONTACT_CONFIG, SITE_PROFILE } from './site.js';
-import { escapeHtml } from './utils.js';
+import { escapeHtml, renderRollLabel } from './utils.js';
 
 function renderMediaContent(media, showcaseId) {
   if (!media) return '';
@@ -132,22 +132,21 @@ function renderOpeningChapter() {
       <div data-module-slot="hero-ambient" aria-hidden="true"></div>
 
       <div class="relative z-10 mx-auto flex max-w-4xl flex-col items-center justify-center px-5 pt-16 pb-16 text-center sm:px-8 sm:pt-24 sm:pb-24 lg:min-h-[80vh] lg:pt-24 lg:pb-20">
-        <div
+        <p
           data-reveal
           data-hero-enter
-          class="inline-flex items-center gap-2.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 px-4 py-1.5 text-xs font-medium text-[var(--ink-secondary)]"
+          class="text-xs font-semibold tracking-[0.06em] text-[var(--ink-muted)]"
         >
-          <span class="inline-block h-2 w-2 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
-          <span>Hej, jeg er Filip · Åben for nye projekter</span>
-        </div>
+          Filip Damsgaard · Webudvikler
+        </p>
 
         <h1
           data-reveal
           data-hero-enter
-          class="hero-sentence-headline mt-7 max-w-3xl text-[clamp(2.35rem,5.8vw,4.6rem)] font-extrabold tracking-[-0.035em] text-[var(--ink-primary)]"
+          class="hero-sentence-headline mt-6 max-w-3xl text-[clamp(2.25rem,5.4vw,4.35rem)] font-extrabold tracking-[-0.035em] text-[var(--ink-primary)]"
         >
-          Jeg bygger hjemmesider, der virker i
-          <em class="font-bold italic text-[var(--accent-soft)]">hverdagen</em>.
+          En hjemmeside burde være nemmere at opdatere end et
+          <em class="font-bold italic text-[var(--accent-soft)]">regneark</em>.
         </h1>
 
         <div
@@ -161,8 +160,7 @@ function renderOpeningChapter() {
             data-target="arbejde"
             class="btn-primary w-full px-6 py-3.5 text-xs sm:w-auto"
           >
-            <span>Se udvalgt arbejde</span>
-            <span aria-hidden="true">&darr;</span>
+            ${renderRollLabel('Se udvalgt arbejde', '&darr;')}
           </a>
           <a
             href="#ydelser"
@@ -170,7 +168,7 @@ function renderOpeningChapter() {
             data-target="ydelser"
             class="btn-secondary w-full bg-[var(--bg-surface)]/65 px-6 py-3.5 text-xs sm:w-auto"
           >
-            <span>Sådan hjælper jeg</span>
+            ${renderRollLabel('Sådan hjælper jeg')}
           </a>
         </div>
       </div>
@@ -394,8 +392,7 @@ function renderBeatsProjectChapter(project, activeBeatIndex, index) {
                     rel="noreferrer"
                     class="btn-primary px-5 py-3 text-xs"
                   >
-                    <span>${escapeHtml(project.links.liveLabel || 'Besøg side')}</span>
-                    <span aria-hidden="true">&nearr;</span>
+                    ${renderRollLabel(project.links.liveLabel || 'Besøg side', '&nearr;')}
                   </a>
                 `
                   : ''
@@ -406,7 +403,7 @@ function renderBeatsProjectChapter(project, activeBeatIndex, index) {
                 data-project-id="${escapeHtml(project.id)}"
                 class="btn-secondary px-5 py-3 text-xs"
               >
-                Læs processen
+                ${renderRollLabel('Læs processen')}
               </button>
             </div>
           </div>
@@ -505,8 +502,7 @@ function renderViewsProjectChapter(project, activeViewIndex, index) {
                       rel="noreferrer"
                       class="btn-primary px-5 py-3 text-xs"
                     >
-                      <span>${escapeHtml(project.links.liveLabel || 'Prøv live-demo')}</span>
-                      <span aria-hidden="true">&nearr;</span>
+                      ${renderRollLabel(project.links.liveLabel || 'Prøv live-demo', '&nearr;')}
                     </a>
                   `
                     : ''
@@ -517,7 +513,7 @@ function renderViewsProjectChapter(project, activeViewIndex, index) {
                   data-project-id="${escapeHtml(project.id)}"
                   class="btn-secondary px-5 py-3 text-xs"
                 >
-                  Læs processen
+                  ${renderRollLabel('Læs processen')}
                 </button>
               </div>
             </div>
@@ -978,8 +974,7 @@ function renderContactChapter() {
                     data-contact-submit
                     class="btn-primary px-6 py-3.5 text-xs"
                   >
-                    <span>Send besked</span>
-                    <span aria-hidden="true">&rarr;</span>
+                    ${renderRollLabel('Send besked', '&rarr;')}
                   </button>
                   <p class="text-xs text-[var(--ink-muted)]">
                     Helt uforpligtende, intet nyhedsbrev.

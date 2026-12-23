@@ -1,5 +1,5 @@
 import { SITE_PROFILE } from './site.js';
-import { escapeHtml } from './utils.js';
+import { escapeHtml, renderRollLabel } from './utils.js';
 
 const MOBILE_NAV_ITEMS = [
   { num: '01', label: 'Arbejde', target: 'arbejde' },
@@ -68,7 +68,7 @@ export function renderHeader(state) {
       </div>
 
       <!-- Svævende mørk desktop-topbar med centreret cirkulært portræt (md+) -->
-      <div class="pointer-events-auto mx-auto hidden max-w-[680px] items-center justify-between gap-4 rounded-full border border-[var(--border-subtle)] bg-[#181a20] px-5 py-2 shadow-[0_12px_32px_rgba(0,0,0,0.42)] md:grid md:grid-cols-[1fr_auto_1fr] md:gap-5 lg:max-w-[720px] lg:px-6">
+      <div class="floating-nav-pill pointer-events-auto mx-auto hidden max-w-[680px] items-center justify-between gap-4 rounded-full border border-[var(--border-subtle)] bg-[#181a20] px-5 py-2 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-5 lg:max-w-[720px] lg:px-6">
         <nav aria-label="Venstre navigation" class="flex items-center justify-start gap-6">
           <a
             href="#arbejde"
@@ -104,7 +104,6 @@ export function renderHeader(state) {
               class="h-full w-full object-cover object-top"
             />
           </span>
-          <span class="nav-avatar-tooltip" aria-hidden="true">Hej, det er mig</span>
         </a>
 
         <div class="flex items-center justify-end gap-6">
@@ -122,7 +121,7 @@ export function renderHeader(state) {
             data-target="kontakt"
             class="btn-primary rounded-full px-4 py-2 text-xs"
           >
-            Kontakt
+            ${renderRollLabel('Kontakt')}
           </a>
         </div>
       </div>
