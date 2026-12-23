@@ -1,35 +1,39 @@
 export const SERVICES_QA_ITEMS = [
   {
     num: '01',
+    icon: 'browser',
     tag: 'Til lokale virksomheder',
     question: 'Kan du bygge en ny hjemmeside helt fra bunden?',
     answer:
-      'Ja. Jeg bygger en hurtig og overskuelig side direkte til din forretning, uden standardtemaer der ligner naboen. Den bliver gennemtestet på telefon fra start, så rigtige kunder straks finder priser, billeder og kontakt.',
-    meta: 'God til gårde, håndværkere, klinikker og mindre forretninger.',
+      'Ja. Jeg bygger en hurtig og overskuelig side direkte til din forretning, uden standardtemaer der ligner naboen. Strukturen er skåret til fra start, så rigtige kunder straks finder priser, billeder og kontakt.',
+    tags: ['Bygget fra bunden', 'Hurtig indlæsning', 'Klar struktur'],
   },
   {
     num: '02',
+    icon: 'sliders',
     tag: 'Slut med tunge CMS-systemer',
     question: 'Kan jeg selv rette tekst, priser og billeder bagefter?',
     answer:
-      'Ja, og det tager under et minut. Jeg bygger et enkelt dansk admin-panel med præcis de knapper, du bruger i hverdagen: ret en åbningstid, slå en vare udsolgt eller upload billeder fra telefonen, som automatisk komprimeres.',
-    meta: 'Bygget på Firebase og Cloudinary med lav eller nul fast drift.',
+      'Ja, og det tager under et minut. Jeg bygger et enkelt dansk admin-panel med præcis de knapper, du bruger i hverdagen: ret en åbningstid, slå en vare udsolgt eller upload nye billeder, som automatisk komprimeres.',
+    tags: ['Dansk admin-panel', 'Opdateret på sekunder', '0 kr. i tema-gebyr'],
   },
   {
     num: '03',
+    icon: 'wrench',
     tag: 'Til konkrete opgaver',
     question: 'Bygger du også mindre webværktøjer til hverdagen?',
     answer:
       'Ja. Hvis du bruger tid på et rodet regneark, manuelle forudbestillinger eller en prisberegner, bygger jeg et lille fokuseret værktøj direkte i browseren, der sparer klik og fejl hver eneste uge.',
-    meta: 'Ren JavaScript og klare brugerflader uden unødigt fyld.',
+    tags: ['Forudbestilling & lister', 'Ren JavaScript', 'Ingen unødige klik'],
   },
   {
     num: '04',
+    icon: 'shield',
     tag: 'Klare linjer fra start',
     question: 'Det laver jeg ikke',
     answer:
       'Jeg lapper ikke på tunge WordPress-temaer fyldt med plugins, der går i stykker ved næste opdatering, og jeg binder dig ikke i dyre månedlige abonnementer. Du får ren kode og fuldt ejerskab fra dag ét.',
-    meta: 'Ingen låsning, intet konsulentsnak og ingen skjulte licenser.',
+    tags: ['Ingen tunge temaer', '0 kr./md.', 'Fuldt ejerskab'],
     isBoundary: true,
   },
 ];
@@ -45,7 +49,7 @@ export const PROCESS_STEPS = [
     num: '02',
     id: 'prototype',
     title: 'Hurtig, klikbar prototype',
-    text: 'I stedet for at tale i løse skitser får du hurtigt en levende version på et link, som du kan klikke rundt i på din egen telefon.',
+    text: 'I stedet for at tale i løse skitser får du hurtigt en levende version på et link, som du selv kan klikke rundt i og mærke i hænderne.',
   },
   {
     num: '03',

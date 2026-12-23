@@ -36,10 +36,13 @@ export function initSmoothScroll() {
   function syncOverlayLock() {
     const modalRoot = document.querySelector('#modal-root');
     const mobileOverlay = document.querySelector('#mobile-overlay');
+    const mobileOpen = Boolean(
+      mobileOverlay && mobileOverlay.dataset.open === 'true'
+    );
     const bodyLocked = document.body.style.overflow === 'hidden';
     const shouldPause =
       Boolean(modalRoot && modalRoot.children.length > 0) ||
-      Boolean(mobileOverlay) ||
+      mobileOpen ||
       bodyLocked;
 
     if (shouldPause && !isPaused) {
@@ -75,7 +78,8 @@ export function initSmoothScroll() {
     if (!targetEl) return;
 
     // Lad kernen håndtere lukning hvis mobilmenuen er åben
-    if (document.getElementById('mobile-overlay')) return;
+    const mobileOverlay = document.querySelector('#mobile-overlay');
+    if (mobileOverlay && mobileOverlay.dataset.open === 'true') return;
 
     event.preventDefault();
     event.stopPropagation();

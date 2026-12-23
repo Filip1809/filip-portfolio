@@ -231,6 +231,27 @@ export function initCore(root) {
     }
   }
 
+  function syncMobileMenuUI(restoreScroll = true) {
+    const overlay = root.querySelector('#mobile-overlay');
+    const toggleBtn = root.querySelector('[data-action="toggle-mobile-menu"]');
+
+    if (overlay) {
+      overlay.dataset.open = String(state.mobileMenuOpen);
+      overlay.setAttribute('aria-hidden', String(!state.mobileMenuOpen));
+      if (state.mobileMenuOpen) {
+        overlay.removeAttribute('inert');
+      } else {
+        overlay.setAttribute('inert', '');
+      }
+    }
+
+    if (toggleBtn) {
+      toggleBtn.setAttribute('aria-expanded', String(state.mobileMenuOpen));
+    }
+
+    syncScrollLock(restoreScroll);
+  }
+
   function renderModal(restoreScroll = true) {
     if (!modalRoot) return;
     const processProject = projects.find((item) => item.id === state.activeProcessProjectId);
@@ -464,14 +485,14 @@ export function initCore(root) {
         state.activeProcessProjectId = null;
         renderModal(false);
       }
-      render();
+      syncMobileMenuUI(true);
       return;
     }
 
     if (action === 'close-mobile-menu') {
       if (state.mobileMenuOpen) {
         state.mobileMenuOpen = false;
-        render();
+        syncMobileMenuUI(true);
       }
       return;
     }
@@ -482,7 +503,7 @@ export function initCore(root) {
         state.activeProcessProjectId = projectId;
         if (state.mobileMenuOpen) {
           state.mobileMenuOpen = false;
-          render(false);
+          syncMobileMenuUI(false);
         }
         renderModal();
       }
@@ -504,7 +525,7 @@ export function initCore(root) {
         event.preventDefault();
         if (state.mobileMenuOpen) {
           state.mobileMenuOpen = false;
-          render(true);
+          syncMobileMenuUI(true);
         }
         const freshTarget = document.getElementById(targetId);
         freshTarget?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -565,7 +586,7 @@ export function initCore(root) {
 
     if (state.mobileMenuOpen) {
       state.mobileMenuOpen = false;
-      render();
+      syncMobileMenuUI(true);
     }
   }
 

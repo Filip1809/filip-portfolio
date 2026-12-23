@@ -539,41 +539,100 @@ function renderViewsProjectChapter(project, activeViewIndex, index) {
   `;
 }
 
+function renderServiceIcon(iconKey) {
+  if (iconKey === 'browser') {
+    return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9.5h18"/><path d="M7.5 6.8h.01M10.5 6.8h.01"/></svg>';
+  }
+  if (iconKey === 'sliders') {
+    return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>';
+  }
+  if (iconKey === 'wrench') {
+    return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0 5 5l-8.4 8.4a2.1 2.1 0 0 1-3-3l8.4-8.4a4 4 0 0 0-2-2z"/></svg>';
+  }
+  return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-2.9 8.6-7 10-4.1-1.4-7-5.4-7-10V6l7-3z"/><path d="M9.5 12l1.8 1.8 3.5-3.6"/></svg>';
+}
+
 function renderServicesChapter() {
-  const qaCardsMarkup = SERVICES_QA_ITEMS.map(
-    (item) => `
-      <article
-        data-step4-reveal
-        class="qa-card p-6 sm:p-7 ${item.isBoundary ? 'qa-card-boundary' : ''}"
+  const qaStepPills = SERVICES_QA_ITEMS.map(
+    (item, index) => `
+      <button
+        type="button"
+        data-action="jump-qa-card"
+        data-qa-index="${index}"
+        data-active="${index === 0}"
+        aria-label="Hop til svar ${escapeHtml(item.num)}"
+        class="qa-progress-pill"
       >
-        <div class="flex items-center justify-between gap-3">
-          <span class="text-xs font-bold text-[var(--accent-soft)]">${escapeHtml(item.num)}</span>
-          <span class="text-xs text-[var(--ink-muted)]">${escapeHtml(item.tag)}</span>
-        </div>
+        <span>${escapeHtml(item.num)}</span>
+      </button>
+    `
+  ).join('');
 
-        <h3 class="mt-3.5 text-lg font-bold tracking-[-0.02em] text-[var(--ink-primary)] sm:text-xl">
-          ${escapeHtml(item.question)}
-        </h3>
-
-        <div class="mt-4 flex items-start gap-3.5">
-          <div class="mt-0.5 h-9 w-9 shrink-0 overflow-hidden rounded-full border border-[var(--border-strong)] bg-[var(--bg-base)]">
-            <img
-              src="${escapeHtml(SITE_PROFILE.portrait)}"
-              alt="${escapeHtml(SITE_PROFILE.shortName)}"
-              loading="lazy"
-              decoding="async"
-              class="h-full w-full object-cover object-top"
-            />
+  const qaCardsMarkup = SERVICES_QA_ITEMS.map(
+    (item, index) => `
+      <div
+        id="ydelser-kort-${index + 1}"
+        data-qa-slot="${index}"
+        class="qa-stack-slot"
+        style="--stack-index: ${index}"
+      >
+        <article
+          data-qa-card="${index}"
+          class="qa-card p-6 sm:p-7 ${item.isBoundary ? 'qa-card-boundary' : ''}"
+        >
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="inline-flex h-7 items-center rounded-full border border-[var(--accent)]/45 bg-[var(--accent)]/12 px-2.5 text-xs font-bold text-[var(--accent-soft)]">
+                ${escapeHtml(item.num)}
+              </span>
+              <span class="inline-flex h-7 w-7 items-center justify-center rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-base)] text-[var(--ink-secondary)]">
+                ${renderServiceIcon(item.icon)}
+              </span>
+            </div>
+            <span class="text-xs font-medium text-[var(--ink-muted)]">${escapeHtml(item.tag)}</span>
           </div>
-          <p class="text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-[15px]">
-            ${escapeHtml(item.answer)}
-          </p>
-        </div>
 
-        <p class="mt-5 border-t border-[var(--border-subtle)] pt-3.5 text-xs leading-relaxed text-[var(--ink-muted)]">
-          ${escapeHtml(item.meta)}
-        </p>
-      </article>
+          <h3 class="mt-4 text-xl font-extrabold tracking-[-0.025em] text-[var(--ink-primary)] sm:text-2xl">
+            ${escapeHtml(item.question)}
+          </h3>
+
+          <div class="mt-5 border-t border-[var(--border-subtle)] pt-5">
+            <div class="rounded-[9px] border border-[var(--border-subtle)] bg-[var(--bg-base)]/85 p-4 sm:p-5">
+              <div class="flex items-start gap-3.5">
+                <div class="mt-0.5 h-10 w-10 shrink-0 overflow-hidden rounded-full border border-[var(--accent)]/60 bg-[var(--bg-surface)]">
+                  <img
+                    src="${escapeHtml(SITE_PROFILE.portrait)}"
+                    alt="${escapeHtml(SITE_PROFILE.shortName)}"
+                    loading="lazy"
+                    decoding="async"
+                    class="h-full w-full object-cover object-top"
+                  />
+                </div>
+                <div class="min-w-0">
+                  <div class="text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--accent-soft)]">
+                    Filip
+                  </div>
+                  <p class="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-[15px]">
+                    ${escapeHtml(item.answer)}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 flex flex-wrap gap-2">
+            ${(item.tags || [])
+              .map(
+                (tag) => `
+                <span class="inline-flex items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-base)] px-3 py-1 text-[11px] font-semibold text-[var(--ink-secondary)]">
+                  ${escapeHtml(tag)}
+                </span>
+              `
+              )
+              .join('')}
+          </div>
+        </article>
+      </div>
     `
   ).join('');
 
@@ -586,13 +645,13 @@ function renderServicesChapter() {
       <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24 lg:py-28">
         <div class="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-14">
           <!-- Fastlåst venstre side på desktop (>= 1024px) -->
-          <div class="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
+          <div class="lg:sticky lg:top-[116px] lg:col-span-5 lg:self-start">
             <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">
               Hvad jeg kan hjælpe med
             </p>
             <h2
               data-reveal
-              class="display-agency mt-3 text-3xl text-[var(--ink-primary)] sm:text-4xl lg:text-[2.6rem]"
+              class="heading-agency mt-3 text-3xl text-[var(--ink-primary)] sm:text-4xl lg:text-[2.65rem]"
             >
               Tre konkrete ting, jeg bygger.
             </h2>
@@ -600,18 +659,30 @@ function renderServicesChapter() {
               Jeg bygger selvstændigt uden projektledere, sælgere og kontorhusleje. Derfor får du hurtige løsninger, direkte kontakt og en pris i et helt andet leje end hos et klassisk webbureau.
             </p>
 
-            <div class="ui-card-radius mt-6 border border-[var(--border-subtle)] bg-[var(--bg-surface)]/75 px-4 py-3.5">
+            <!-- Skulptureret prisnote -->
+            <div class="qa-price-note mt-6 px-4 py-3.5">
               <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.08em] text-[var(--ink-primary)]">
                 <span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
                 <span>Fast pris uden bureau-tillæg</span>
               </div>
-              <p class="mt-1.5 text-xs leading-relaxed text-[var(--ink-muted)]">
+              <p class="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
                 Uforpligtende bud på skrift før opstart. Ingen binding og 0 kr./md. i abonnement.
               </p>
             </div>
 
+            <!-- Aktiv fremdriftsindikator for kortstakken på desktop -->
+            <div class="mt-6 hidden lg:block" aria-label="Aktivt spørgsmål i oversigten">
+              <div class="mb-2 flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--ink-muted)]">
+                <span>Spørgsmål & svar</span>
+                <span data-qa-progress-counter class="text-[var(--accent-soft)]">01 / 04</span>
+              </div>
+              <div class="qa-progress-bar grid grid-cols-4 gap-1.5 p-1">
+                ${qaStepPills}
+              </div>
+            </div>
+
             <!-- Desktop CTA -->
-            <div class="mt-8 hidden lg:block">
+            <div class="mt-7 hidden lg:block">
               <a
                 href="#kontakt"
                 data-action="scroll-to"
@@ -623,12 +694,12 @@ function renderServicesChapter() {
             </div>
           </div>
 
-          <!-- Scrollende spørgsmål/svar-kort til højre -->
-          <div class="space-y-5 lg:col-span-7">
+          <!-- Overlappende sticky kortstak på desktop, normal 1-kolonne på mobil -->
+          <div class="qa-stack-column lg:col-span-7">
             ${qaCardsMarkup}
 
             <!-- Mobil/tablet CTA under 4. kort (< 1024px) -->
-            <div class="pt-3 lg:hidden">
+            <div class="pt-4 lg:hidden">
               <a
                 href="#kontakt"
                 data-action="scroll-to"
@@ -650,11 +721,11 @@ function renderProcessMiniPreview(stepId) {
     return `
       <div class="process-mini-preview" aria-hidden="true">
         <div class="space-y-2">
-          <div class="w-4/5 rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-[11px] leading-snug text-[var(--ink-secondary)]">
-            Hvad spørger dine kunder oftest om?
+          <div class="w-11/12 rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-[11px] leading-snug text-[var(--ink-secondary)]">
+            Jeg kan ikke selv rette priserne på vores side.
           </div>
-          <div class="ml-auto w-4/5 rounded-[7px] border border-[var(--accent)]/40 bg-[var(--accent)]/12 px-3 py-2 text-[11px] leading-snug text-[var(--ink-primary)]">
-            Priser, billeder og hvornår vi har åbent.
+          <div class="ml-auto w-11/12 rounded-[7px] border border-[var(--accent)]/40 bg-[var(--accent)]/12 px-3 py-2 text-[11px] leading-snug text-[var(--ink-primary)]">
+            Det løser vi med et enkelt dansk panel.
           </div>
         </div>
       </div>
@@ -672,8 +743,9 @@ function renderProcessMiniPreview(stepId) {
         <div class="mt-2.5 space-y-2">
           <div class="h-2 w-2/3 rounded-full bg-[var(--ink-primary)]/80"></div>
           <div class="h-1.5 w-4/5 rounded-full bg-[var(--ink-muted)]/45"></div>
-          <div class="mt-2.5 inline-flex items-center rounded-[5px] bg-[var(--accent)] px-2.5 py-1 text-[10px] font-bold text-white">
-            Klik på mobilen
+          <div class="mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-[10px] font-semibold text-[var(--ink-secondary)]">
+            <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent)]"></span>
+            <span>Klikbar prototype klar</span>
           </div>
         </div>
       </div>
@@ -728,7 +800,7 @@ function renderProcessMiniPreview(stepId) {
 function renderProcessChapter() {
   const stepNodesMarkup = PROCESS_STEPS.map(
     (step) => `
-      <div class="relative z-10 flex flex-col items-center">
+      <div data-process-node class="relative z-10 flex flex-col items-center">
         <span class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[var(--accent)]/60 bg-[var(--bg-base)] text-[11px] font-bold text-[var(--accent-soft)] shadow-[0_0_0_4px_rgba(90,141,242,0.12)]">
           ${escapeHtml(step.num)}
         </span>
@@ -738,7 +810,7 @@ function renderProcessChapter() {
 
   const processCardsMarkup = PROCESS_STEPS.map(
     (step) => `
-      <article data-step4-reveal class="process-card flex flex-col justify-between p-5 sm:p-6">
+      <article data-process-card class="process-card flex flex-col justify-between p-5 sm:p-6">
         <div class="relative z-10 flex h-full flex-col">
           <div class="mb-4 flex items-center justify-between gap-2">
             <span class="process-step-badge text-xs font-bold tracking-[0.08em] text-[var(--accent-soft)]">${escapeHtml(step.num)}</span>
@@ -772,8 +844,10 @@ function renderProcessChapter() {
           <span class="text-sm font-bold text-[var(--ink-primary)] sm:text-base">
             ${escapeHtml(item.question)}
           </span>
-          <span class="faq-icon flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--border-strong)] text-base leading-none text-[var(--ink-secondary)]" aria-hidden="true">
-            +
+          <span class="faq-icon inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[7px] border border-[var(--border-strong)] text-[var(--ink-secondary)]" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M8 3.25v9.5M3.25 8h9.5" />
+            </svg>
           </span>
         </button>
         <div
@@ -804,7 +878,7 @@ function renderProcessChapter() {
             </p>
             <h2
               data-reveal
-              class="display-agency mt-3 text-3xl text-[var(--ink-primary)] sm:text-5xl"
+              class="heading-agency mt-3 text-3xl text-[var(--ink-primary)] sm:text-4xl lg:text-[2.75rem]"
             >
               Mindre støj. Mere tydelighed. Løsninger, der faktisk virker i praksis.
             </h2>
@@ -814,15 +888,17 @@ function renderProcessChapter() {
           </p>
         </div>
 
-        <!-- Sammenhængende vandret trin-linje på desktop (01 til 04) -->
-        <div class="relative mt-12 mb-5 hidden lg:grid lg:grid-cols-4 lg:gap-5" aria-hidden="true">
-          <div class="absolute top-1/2 right-[12.5%] left-[12.5%] h-px -translate-y-1/2 bg-[var(--border-subtle)]"></div>
-          ${stepNodesMarkup}
-        </div>
+        <div id="tilgang-grid">
+          <!-- Sammenhængende vandret trin-linje på desktop (01 til 04) -->
+          <div class="relative mt-12 mb-5 hidden lg:grid lg:grid-cols-4 lg:gap-5" aria-hidden="true">
+            <div class="absolute top-1/2 right-[12.5%] left-[12.5%] h-px -translate-y-1/2 bg-[var(--border-subtle)]"></div>
+            ${stepNodesMarkup}
+          </div>
 
-        <!-- 4 visuelle proceskort med deep-cobalt hover-sweep og klikbar kontakt i kort 03 -->
-        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-0 lg:grid-cols-4">
-          ${processCardsMarkup}
+          <!-- 4 visuelle proceskort med deep-cobalt hover-sweep og klikbar kontakt i kort 03 -->
+          <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-0 lg:grid-cols-4">
+            ${processCardsMarkup}
+          </div>
         </div>
 
         <!-- Skulptureret dansk FAQ-harmonika -->
