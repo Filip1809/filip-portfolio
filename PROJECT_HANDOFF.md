@@ -2,7 +2,7 @@
 
 > **Vigtig forudsætning (læs først):** Siden er **ikke færdig**. Selvom strukturen, teksterne og billederne står pænt lige nu, er det nuværende projekt kun et **statisk grundfundament (Fase 2)**. Det er i den nuværende **Fase 3** (`Trin 1` til `Trin 5`), at siden for alvor gøres **levende** med scroll-drevet rytme, udvalgte npm-pakker og interaktive signatur-moduler bygget med skarpe WebP-screenshots og ren kode.
 >
-> **Kodegrundlag:** Beskrivelsen herunder er 100 % faktuel og afspejler det, der findes i kodebasen lige nu på branch `fase-3-motion` (commit `2accfea`, identisk med `main`), efterfulgt af den låste plan for Fase 3.
+> **Kodegrundlag:** Beskrivelsen herunder er 100 % faktuel og afspejler det, der findes i kodebasen lige nu på branch `fase-3-motion` efter merge af **Fase 3, Trin 1** (`refactor/modal-root`, merge-commit `19d0380`), efterfulgt af den låste plan for resten af Fase 3.
 
 ---
 
@@ -16,8 +16,8 @@ Forklaring på markører: `[x]` = afsluttet, `[>]` = her er vi nu, `[ ]` = komme
 - `[x] Fase 1: Teknisk opsætning` (afsluttet). Vite, Tailwind CSS v4, mappestruktur, `.gitignore` og Git-grundlag.
 - `[x] Fase 2: Statisk hjemmeside` (afsluttet som base). Hele grundsiden i `src/core/` med Soft Charcoal-farver, danske tekster, 16 rigtige WebP-screenshots, portræt, proces-popup, mobilmenu og kontaktformular, uden animationer endnu.
 - `[>] Fase 3: Levende oplevelse og bevægelse` (her er vi nu, branch `fase-3-motion`). Opdelt i 5 små trin med egen branch pr. trin:
-  - `[>] Trin 1: Forberedelse og fremtidssikring` (`refactor/modal-root`). Adskiller `Læs processen`-popup i `#modal-root` så den aldrig forstyrrer animationer, strammer desktop-topbaren (centrerede links + hvid `KONTAKT`-knap), fjerner de to genvejslinks i åbningssektionen og gør `src/data/projects.json` klar med generelle felter (`featured`, `showInTopStrip`, valgfri `beforeImage`/`afterImage`), så nye projekter senere nemt kan lægges ind.
-  - `[ ] Trin 2: Glidende desktop-scroll og diskret blå glød` (`feat/smooth-scroll` og `feat/hero-aurora`). Spørg før installation af `lenis` og `gsap`. Tilføjer blød scroll kun på computere med mus/trackpad (normal scroll beholdes på mobil) og en rolig, svag Cobalt Blue glød lavt i højre hjørne bag `#top`.
+  - `[x] Trin 1: Forberedelse og fremtidssikring` (`refactor/modal-root`, merget i `19d0380`). Adskilte `Læs processen`-popup i `#modal-root`, centrerede desktop-topbaren med kompakt solid hvid `KONTAKT`-knap, fjernede genvejslinks i `#top` med fleksibel `min-h-[80vh]`, indførte generiske `data-module-slot`/`data-before-after`-hooks samt `featured` og 8 `showInTopStrip`-billeder i `src/data/projects.json`, opdaterede case-billederne til skarpe `1440x900` WebP (inkl. fuldskærms `damsgaard-hero.webp` uden hvid bundkant og usynligt maskeret privat Gmail i CMS-billederne), og løste live UI-rettelser: globalt `cursor: pointer` på knapper, venstrestakket `NAVN` i `#kontakt`, skarpe indrammede sociale link-knapper, fuldhøjde justeret kontaktformular, tydelig hover på mobilens `Menu`/`Luk`-knapper, fjernelse af utilsigtet billed-hover-pause samt tilføjelse af en klikbar `Pause`/`Afspil`-knap i fremdriftsbjælken.
+  - `[>] Trin 2: Glidende desktop-scroll og diskret blå glød` (`feat/smooth-scroll` og `feat/hero-aurora`, ikke startet endnu). Spørg før installation af `lenis` og `gsap`. Tilføjer blød scroll kun på computere med mus/trackpad (normal scroll beholdes på mobil) og en rolig, svag Cobalt Blue glød lavt i højre hjørne bag `#top`.
   - `[ ] Trin 3: Begge glidende bånd` (`feat/marquee-strips`). Bygger billedbåndet øverst med 6 til 8 udvalgte screenshots fra `projects.json` (klik hopper direkte til projektet) samt det rolige bånd med værktøjer og fokusområder mellem projekter og arbejdsgang (ingen synlig pause-knap).
   - `[ ] Trin 4: Fastlåst venstre side og 4 proceskort` (`feat/sticky-process`). Erstatter de gamle statiske blokke for Ydelser, Pris og "Det laver jeg ikke" med én sektion over projekterne (fastlåst venstre side og 4 scrollende spørgsmål/svar-kort til højre). Opgraderer derefter `#tilgang` til 4 kort (`01` til `04`) med små visuelle previews og en rigtig klikbar kontakt i kort `03`.
   - `[ ] Trin 5: Stakkede projektkort og Før/Efter-slider` (`feat/case-banners-before-after`). Samler hvert projekt i én fælles skabelon, hvor trin `01` automatisk bliver en trækbar Før/Efter-slider, hvis projektet har både `beforeImage` og `afterImage` (inkl. én rolig sideværts bevægelse første gang det ses). Giver kortene en blid stakkeeffekt på desktop-skærme, der er både brede nok (fra 1024px) og høje nok (fra 760px).
@@ -45,23 +45,23 @@ Forklaring på markører: `[x]` = afsluttet, `[>]` = her er vi nu, `[ ]` = komme
   - **Hosting:** Klargjort til statisk build (`npm run build` → `dist/`) på GitHub Pages, men endnu ikke deployed.
 
 ### Vigtigste mapper og filer
-- `index.html`: Indgangspunkt (`lang="da"`), Google Fonts-import og `#app`-container.
+- `index.html`: Indgangspunkt (`lang="da"`), Google Fonts-import, `#app`-container og dedikeret `#modal-root`-container til proces-modalen.
 - `vite.config.js`: Vite-konfiguration med Tailwind v4-plugin og relativ `base: './'`.
 - `package.json`: Scripts (`dev`, `build`, `preview`) og dev-afhængigheder.
 - `ARCHITECTURE.md` & `RULES.md`: Projektets arkitektur-, design- og arbejdsregler.
 - `PROJECT_HANDOFF.md`: Levende handoff-dokument, som holdes løbende opdateret ved hver plan, beslutning og afsluttet ændring.
 - `src/main.js`: Samler `src/style.css` og starter kernen (`initCore`). Her kobles kommende Fase 3-moduler på, så de kan slås fra enkeltvis.
-- `src/style.css`: Globalt farvesystem (CSS-variabler), agency-typografi, knapper, 60 fps showcase-animationer, kort-tilstande og formularfelter.
+- `src/style.css`: Globalt farvesystem (CSS-variabler), globalt `cursor: pointer` på klikbare knapper, agency-typografi, knapper, 60 fps showcase-animationer, kort-tilstande og formularfelter.
 - `src/core/`: Sidens selvbærende kerne:
-  - `app.js`: Tilstandsstyring, 60 fps showcase-timer + hover-pause, scroll-lås, `Kopiér`-e-mail, formularvalidering/afsendelse og klik-/tastaturhåndtering.
-  - `header.js`: Fast desktop-topbar og fuldskærms-mobilmenu (`#090B10`).
-  - `chapters.js`: Alle 7 nuværende grundsektioner, fuldbredde case-previews, prisblok, arbejdsgang, Om mig og kontaktformular.
+  - `app.js`: Tilstandsstyring, 60 fps showcase-timer med klikbar `Pause`/`Afspil`-knap, isoleret `#modal-root`-rendering, scroll-lås, `Kopiér`-e-mail, formularvalidering/afsendelse og klik-/tastaturhåndtering.
+  - `header.js`: Fast desktop-topbar (centrerede links + kompakt hvid `KONTAKT`-knap) og fuldskærms-mobilmenu (`#090B10`) med tydelig hover på `Menu` og `Luk`.
+  - `chapters.js`: Alle 7 nuværende grundsektioner, generiske `data-module-slot`/`data-before-after`-hooks, fuldbredde case-previews, prisblok, arbejdsgang, Om mig og justeret kontaktformular.
   - `modal.js`: Mørk proces-modal (`Læs processen`) for begge projekter.
   - `site.js`: Central konfiguration af kontakt-e-mail (`Fdj@newlines.dk`), formular-endpoint, profilfakta og sociale links.
   - `utils.js`: HTML-escaping (`escapeHtml`).
-- `src/data/projects.json`: Alt projektindhold, hverdagstal, proces-gennemgange, `beforeImage`/`afterImage` og billedserier for de to cases.
+- `src/data/projects.json`: Alt projektindhold, `featured`-flag, 8 `showInTopStrip`-markeringer, hverdagstal, proces-gennemgange, `beforeImage`/`afterImage` og billedserier for de to cases.
 - `src/modules/`: Tom mappe (indeholder kun `.gitkeep`), reserveret til isolerede Fase 3-moduler.
-- `public/media/`: 17 komprimerede WebP-billeder (samlet ca. 1,4 MB): 16 live `1440×900` projekt-screenshots og 1 `4:5` portrætbillede (`filip-portraet.webp`).
+- `public/media/`: 17 komprimerede WebP-billeder (samlet ca. 1,3 MB): 16 skarpe `1440x900` projekt-screenshots og 1 `4:5` portrætbillede (`filip-portraet.webp`), uden ubrugte filer.
 
 ---
 
@@ -71,22 +71,23 @@ Siden er en **single-page portefølje** uden separate undersider/routes. Navigat
 
 ### Fast topnavigation (`header.js`)
 - **Venstre:** Ordmærke `FILIP DAMSGAARD` (scroller til `#top`).
-- **Højre (desktop `md:` og op):** `Arbejde`, `Ydelser`, `Arbejdsgang`, `Om mig` og indrammet `KONTAKT`-knap.
-- **Mobil (`< md`):** `MENU`-knap, som åbner et fuldskærms-overlay i `#090B10` med nummererede all-caps punkter (`01 ARBEJDE`, `02 YDELSER`, `03 ARBEJDSGANG`, `04 OM MIG`, `05 KONTAKT`) samt sociale links i bunden.
+- **Midten (desktop `md:` og op):** Centrerede links: `Arbejde`, `Ydelser`, `Arbejdsgang`, `Om mig`.
+- **Højre (desktop `md:` og op):** Kompakt solid hvid `KONTAKT`-knap (`btn-primary`, skifter til Cobalt Blue på hover).
+- **Mobil (`< md`):** `MENU`-knap med tydelig Cobalt Blue hover-state, som åbner et fuldskærms-overlay i `#090B10` med nummererede all-caps punkter (`01 ARBEJDE`, `02 YDELSER`, `03 ARBEJDSGANG`, `04 OM MIG`, `05 KONTAKT`), matchende `LUK`-knap samt sociale links i bunden.
 
 ### Sektionerne i rækkefølge (`chapters.js`)
 
-*(Bemærk: Alle sektioner herunder er statiske Fase 2-grundudgaver. De er IKKE endeligt færdige endnu, men udgør fundamentet, som vi itererer videre på og gør levende i Fase 3.)*
+*(Bemærk: Sektionerne herunder udgør grundstrukturen efter Fase 3, Trin 1. Selve bevægelsen, de glidende bånd, fastlåste kolonner, 4-trins proceskort og Før/Efter-slider bygges i Fase 3, Trin 2 til Trin 5.)*
 
 | # | Sektion & ID | Hovedoverskrift | CTA'er / nøgleindhold | Nuværende stade |
 |---|---|---|---|---|
-| 1 | **Hero / Åbning** (`#top`) | `ÆRLIGE HJEMMESIDER, DER VIRKER I HVERDAGEN.` | Primær CTA: `Se udvalgt arbejde ↓`. Højre side (desktop): 1px-faktapanel (`FOKUS`, `PRIS`, `DRIFT`, `STATUS: Åben for nye projekter`). Bund: direkte genvejslinks til `01 Damsgaard Galloway` og `02 Skovbryn Gårdbutik`. | **Statisk grundudgave** (klar til ambient lys/liv og Fase 3-iteration) |
-| 2 | **Hovedcase 01** (`#damsgaard-galloway`) | `DAMSGAARD GALLOWAY` | Hverdagseffekt-stribe (`Under 1 minut`, `23 dyr & 44 skuer`, `0 kr. i tema-gebyr`). Fuldbredde `16:10` showcase med 3 klikbare trin under billedet (`01 Udgangspunktet`, `02 Redesignet`, `03 Det danske CMS`). Bund: Rolle, Teknologi (`HTML, CSS, JavaScript, Firebase, Cloudinary`), CTA'er: `Besøg side ↗` og `Læs processen`. | **Statisk grundudgave** (rigtige screenshots + live link; mangler Fase 3 scroll-banner og Før/Efter-modul) |
-| 3 | **Case 02** (`#skovbryn-gaardbutik`) | `SKOVBRYN GÅRDBUTIK` | Hverdagseffekt-stribe (`3 faner i ejer-panel`, `1 klik til udsolgt`, `Test uden login`). Fuldbredde `16:10` showcase med 2 skifteknapper (`01 Gårdbutik`, `02 Admin-panel`). Under billedet: 2-kolonne-række med beskrivelse, Rolle, Teknologi (`HTML, CSS, JavaScript, LocalStorage, Admin-panel`), `Prøv live-demo ↗`, `Læs processen` samt boks `Det viser demoen`. | **Statisk grundudgave** (rigtige screenshots + live demo-link; klar til Fase 3-løft) |
-| 4 | **Ydelser** (`#ydelser`) | `TRE KONKRETE TING, JEG BYGGER.` | 3 lige høje kort (`01 Ny hjemmeside fra bunden`, `02 Skræddersyet dansk admin-panel`, `03 Praktiske webværktøjer`) efterfulgt af fuldbredde-blokken `PRIS OG RAMMER` (`Fast pris uden bureau-tillæg`) med linket `Få et uforpligtende bud →`. | **Statisk grundudgave** (oplagt kandidat til Sticky-Left / Scrolling-Right iteration i Fase 3) |
-| 5 | **Arbejdsgang** (`#tilgang`) | `MINDRE STØJ. MERE TYDELIGHED. LØSNINGER, DER FAKTISK VIRKER I PRAKSIS.` | 4 arbejdstrin (`01 Ærlig snak om hverdagen`, `02 Hurtig, klikbar prototype`, `03 Bygget med enkelt panel`, `04 I drift uden låsning`) efterfulgt af fuldbredde-boksen `DET LAVER JEG IKKE` (ingen tunge WordPress-temaer, intet konsulentsnak, ingen unødvendige abonnementer). | **Statisk grundudgave** (oplagt til opgradering til 4-trins proceskort med mini-previews i Fase 3) |
-| 6 | **Om mig** (`#om-mig`) | `RØDDER I DEN VIRKELIGE VERDEN FREM FOR BUREAUVERDENEN.` | Venstre: rigtigt `4:5` studieportræt (`filip-portraet.webp`). Højre: personlig tekst om baggrund i detailhandel, familielandbrug og selvlært teknik + metadata-liste (`Base`, `Baggrund`, `Værktøjskasse`). | **Statisk grundudgave** (rigtigt portræt + tekst; klar til Fase 3-finpudsning) |
-| 7 | **Kontakt & Footer** (`#kontakt`) | `SKAL VI BYGGE NOGET, DER HOLDER?` | Venstre: klikbar e-mail (`Fdj@newlines.dk`) med `Kopiér`-knap, navn og nedtonede sociale links (`GitHub ↗`, `LinkedIn ↗`, `Instagram ↗`). Højre: 3-felters formular (`Navn`, `E-mail eller telefon`, `Kort om opgaven`, `Send besked →`). Footer: copyright + `Til toppen ↑`. | **Statisk grundudgave / delvist placeholder** (rigtig e-mail og GitHub; LinkedIn/Instagram-URL'er og formular-endpoint mangler) |
+| 1 | **Hero / Åbning** (`#top`) | `ÆRLIGE HJEMMESIDER, DER VIRKER I HVERDAGEN.` | Fleksibel `min-h-[80vh]` på desktop. Primær CTA: `Se udvalgt arbejde ↓` (til `#arbejde`). Højre side (desktop): 1px-faktapanel (`FOKUS`, `PRIS`, `DRIFT`, `STATUS: Åben for nye projekter`). De gamle genvejslinks i bunden er fjernet; generiske slots (`hero-ambient`, `top-strip`) er klar. | **Trin 1 klar** (klar til diskret glød i Trin 2 og billedbånd i Trin 3) |
+| 2 | **Hovedcase 01** (`#damsgaard-galloway`) | `DAMSGAARD GALLOWAY` | Hverdagseffekt-stribe (`Under 1 minut`, `23 dyr & 44 skuer`, `0 kr. i tema-gebyr`). Fuldbredde `16:10` showcase med 3 klikbare trin (`01 Udgangspunktet`, `02 Redesignet` med ny fuldskærms-hero + Om os/Rådgivning/Naturpleje, `03 Det danske CMS` med nye maskerede `/admin`-billeder). Bund: Rolle, Teknologi (`HTML, CSS, JavaScript, Firebase, Cloudinary`), `Besøg side ↗` og `Læs processen`. | **Trin 1 klar** (nye WebP-billeder + generisk `data-before-after`-hook; klar til Før/Efter-slider og stakkeeffekt i Trin 5) |
+| 3 | **Case 02** (`#skovbryn-gaardbutik`) | `SKOVBRYN GÅRDBUTIK` | Hverdagseffekt-stribe (`3 faner i ejer-panel`, `1 klik til udsolgt`, `Test uden login`). Fuldbredde `16:10` showcase med 2 skifteknapper (`01 Gårdbutik` inkl. nyt `Forudbestilling`-billede, `02 Admin-panel`). Under billedet: 2-kolonne-række med beskrivelse, Rolle, Teknologi (`HTML, CSS, JavaScript, LocalStorage, Admin-panel`), `Prøv live-demo ↗`, `Læs processen` samt boks `Det viser demoen`. | **Trin 1 klar** (opdaterede WebP-billeder + generiske slots; klar til fælles projektkort i Trin 5) |
+| 4 | **Ydelser** (`#ydelser`) | `TRE KONKRETE TING, JEG BYGGER.` | 3 lige høje kort (`01 Ny hjemmeside fra bunden`, `02 Skræddersyet dansk admin-panel`, `03 Praktiske webværktøjer`) efterfulgt af fuldbredde-blokken `PRIS OG RAMMER` (`Fast pris uden bureau-tillæg`) med linket `Få et uforpligtende bud →`. | **Statisk grundudgave** (flyttes op og opgraderes til fastlåst venstre / scrollende højre i Trin 4) |
+| 5 | **Arbejdsgang** (`#tilgang`) | `MINDRE STØJ. MERE TYDELIGHED. LØSNINGER, DER FAKTISK VIRKER I PRAKSIS.` | 4 arbejdstrin (`01 Ærlig snak om hverdagen`, `02 Hurtig, klikbar prototype`, `03 Bygget med enkelt panel`, `04 I drift uden låsning`) efterfulgt af fuldbredde-boksen `DET LAVER JEG IKKE`. | **Statisk grundudgave** (opgraderes til 4 proceskort med mini-previews og live kontakt i Trin 4) |
+| 6 | **Om mig** (`#om-mig`) | `RØDDER I DEN VIRKELIGE VERDEN FREM FOR BUREAUVERDENEN.` | Venstre: rigtigt `4:5` studieportræt (`filip-portraet.webp`). Højre: personlig tekst om baggrund i detailhandel, familielandbrug og selvlært teknik + metadata-liste (`Base`, `Baggrund`, `Værktøjskasse`). | **Færdig grundudgave** (rigtigt portræt + tekst) |
+| 7 | **Kontakt & Footer** (`#kontakt`) | `SKAL VI BYGGE NOGET, DER HOLDER?` | Venstre: klikbar e-mail (`Fdj@newlines.dk`) med `Kopiér`-knap, venstrestakket `NAVN` (`Filip Damsgaard Johannesen`) og skarpe indrammede link-knapper (`GitHub ↗`, `LinkedIn ↗`, `Instagram ↗`). Højre: 3-felters formular justeret i top og bund med venstre kolonne (`Navn`, `E-mail eller telefon`, `Kort om opgaven`, `Send besked →`). Footer: copyright + `Til toppen ↑`. | **Trin 1 klar / mangler Fase 4-opkobling** (rigtig e-mail og GitHub; LinkedIn/Instagram-URL'er og formular-endpoint mangler) |
 
 ### Proces-modal (`modal.js`)
 Begge cases har knappen `Læs processen`, som åbner en mørk modal med `intro`, `Udfordringer` (3 nummererede punkter), `Tekniske valg` (3 nummererede punkter), `Resultat og læring`, tech-stak og direkte live-link. Grundteksten er på dansk og kan også justeres/animeres videre i Fase 3.
@@ -127,16 +128,16 @@ Begge cases har knappen `Læs processen`, som åbner en mørk modal med `intro`,
 
 Alt nedenstående er implementeret og testet på desktop (`1440px`), tablet (`768px`) og mobil (`390px`):
 
-- **60 fps WebP-showcases med hover-pause:**
-  - Hver projektvisning afspiller en skærmserie i `1440×900` WebP med glidende crossfade (`750ms`) og diskret skala-settle (`scale(1.028) → 1`) hvert 4. sekund.
-  - Under billedet (så intet dækkes) sidder skærmnavn, tæller (`01 / 04`) og klikbare Cobalt Blue fremdriftslinjer.
-  - Ved hover pauses skiftet og fremdriftslinjen øjeblikkeligt med en diskret `På pause`-indikator i caption-linjen.
+- **60 fps WebP-showcases med klikbar `Pause`/`Afspil`-knap:**
+  - Hver projektvisning afspiller en skærmserie i `1440x900` WebP med glidende crossfade (`750ms`) og diskret skala-settle (`scale(1.028) -> 1`) hvert 4. sekund.
+  - Under billedet (så intet dækkes) sidder skærmnavn, en klikbar `Pause`/`Afspil`-knap, tæller (`01 / 04`) og klikbare Cobalt Blue fremdriftslinjer.
+  - Ingen utilsigtet pause ved hover over billedet under scroll. Brugeren styrer selv pause og genoptagelse via knappen og kan stadig skifte manuelt mellem slides, mens serien er sat på pause.
   - Respekterer `prefers-reduced-motion: reduce`.
 - **Klikbare trin og visningsskifter:**
   - **Damsgaard Galloway:** De 3 kort under billedet (`01 Udgangspunktet`, `02 Redesignet`, `03 Det danske CMS`) fungerer som aktiv vælger med tydelig hover, blå topkant/ramme og `Vis trin →` / `Aktiv visning`.
   - **Skovbryn Gårdbutik:** Skifteknapper under billedet (`01 Gårdbutik`, `02 Admin-panel`) skifter mellem forsidens 3 skærme og ejer-panelets 3 faner.
-- **Proces-modal (`Læs processen`):** Låser baggrundsscroll (`position: fixed`), lukker ved klik udenfor, `Luk` eller `ESC` med bevaret scroll-position.
-- **Fuldskærms-mobilmenu (`< md`):** Låser baggrundsscroll, lukker ved valg af punkt, `Luk` eller `ESC` og scroller glidende til sektionen.
+- **Isoleret proces-modal (`#modal-root`):** `Læs processen` renderes udelukkende i `#modal-root` uden at genbygge `#app`, låser baggrundsscroll (`position: fixed`), og lukker rent ved klik udenfor, `Luk` eller `ESC` med bevaret scroll-position.
+- **Globale knap-cursorer og mobilmenu (`< md`):** Alle aktive knapper og `[role="button"]` bruger globalt `cursor: pointer`. Fuldskærms-mobilmenuen har tydelig Cobalt Blue hover på `Menu`/`Luk`, låser baggrundsscroll, lukker ved valg af punkt, `Luk` eller `ESC` og scroller glidende til sektionen.
 - **E-mail-kopiering:** `Kopiér`-knappen ved `Fdj@newlines.dk` kopierer adressen og skifter til `Kopieret` i 2 sekunder.
 - **Kontaktformular:** Validerer alle 3 felter på dansk, viser tydelig fejl-/bekræftelsesbesked og er klar til `fetch` POST mod Formspree eller Web3Forms.
 
@@ -168,17 +169,18 @@ Erstat og saml sektioner i stedet for at stable nyt oven på gammelt. Alt projek
 
 ## 6. Status: Fundament vs. Ufærdigt
 
-**Aktivt trin lige nu:** `Fase 3, Trin 1 (refactor/modal-root)`
+**Aktivt trin lige nu:** `Fase 3, Trin 2 (ikke startet endnu, klar efter afsluttet Trin 1 på fase-3-motion)`
 
-### Det statiske fundament der ligger klar nu
-- Komplet teknisk opsætning med Vite, Tailwind CSS v4, `.gitignore` (inkl. lokal `media-raw/`) og ren Git-historik på `main` + `fase-3-motion`.
-- Grundstrukturen for de 7 sektioner, proces-modaler, mobil-overlay, fuldbredde WebP-showcases og responsivt layout på 390px, 768px og 1440px.
-- Alle 17 billeder i `public/media/` er rigtige, komprimerede WebP-assets (nul ubrugte filer, og privat Gmail-adresse er maskeret væk i CMS-screenshots).
+### Det fundament der ligger klar nu (efter Fase 3, Trin 1)
+- Komplet teknisk opsætning med Vite, Tailwind CSS v4, `.gitignore` (inkl. lokal `media-raw/`) og ren Git-historik på `main` + `fase-3-motion` (med `refactor/modal-root` merget i `19d0380`).
+- Isoleret `#modal-root` til proces-popup, centreret desktop-topbar med kompakt solid hvid `KONTAKT`-knap, fleksibel `min-h-[80vh]` i `#top` uden genvejslinks, og generiske `data-module-slot`/`data-before-after`-hooks plus `featured` og 8 `showInTopStrip`-markeringer i `src/data/projects.json`.
+- Alle 17 billeder i `public/media/` er skarpe, komprimerede WebP-assets (inkl. fuldskærms `damsgaard-hero.webp` uden hvid bundkant, nye undersider, opdateret Skovbryn-reservation og usynligt maskeret privat Gmail i CMS-screenshots; nul ubrugte filer).
+- Live UI-finpudsning landet: globalt `cursor: pointer` på knapper, venstrestakket `NAVN` i `#kontakt`, skarpe indrammede sociale link-knapper, fuldhøjde justeret kontaktformular, tydelig hover på mobilens `Menu`/`Luk`-knapper, og klikbar `Pause`/`Afspil`-knap i showcase-bjælken uden utilsigtet hover-pause.
 - Rigtig kontakt-e-mail (`Fdj@newlines.dk`) og rigtige live GitHub Pages-links til både Damsgaard Galloway og Skovbryn Gårdbutik.
-- Produktionsbyg (`vite build`) passerer på ~90 ms uden konsol- eller netværksfejl.
+- Produktionsbyg (`vite build`) passerer rent på ~150 ms uden konsol- eller netværksfejl på `390px`, `768px` og `1440px`.
 
 ### Mangler / Ufærdigt før lancering (Fase 3 & Fase 4)
-1. **Fase 3 (`Trin 1` til `Trin 5`):** Alle 5 trin i tjeklisten i Sektion 0 mangler stadig at blive implementeret og testet live i browseren (`src/modules/` er endnu tom).
+1. **Fase 3 (`Trin 2` til `Trin 5`):** De resterende 4 trin i tjeklisten i Sektion 0 mangler stadig at blive implementeret og testet live i browseren (`src/modules/` er endnu tom).
 2. **Formular-endpoint (Fase 4):** `CONTACT_CONFIG.formEndpoint` (og evt. `web3FormsKey`) i `src/core/site.js` står tom `''`.
 3. **Sociale profil-URL'er (Fase 4):** `LinkedIn` (`linkedin.com/in/filip-damsgaard`) og `Instagram` (`instagram.com/filipdamsgaard`) i `src/core/site.js` er foreløbige placeholders, mens `GitHub` (`github.com/Filip1809`) er rigtig.
 4. **Favicon & Open Graph metadata (Fase 4):** `index.html` mangler eget favicon, meta-beskrivelse og share-billede til deling på LinkedIn m.m.
