@@ -583,7 +583,7 @@ function renderServicesChapter() {
         <article
           data-qa-card="${index}"
           data-accent="${escapeHtml(item.accent)}"
-          class="qa-card service-accent-card p-6 sm:p-7"
+          class="qa-card service-accent-card p-5 sm:p-7"
         >
           <div class="flex items-center justify-between gap-3">
             <div class="flex items-center gap-2.5">
@@ -594,26 +594,29 @@ function renderServicesChapter() {
                 ${renderServiceIcon(item.icon)}
               </span>
             </div>
-            <span class="text-xs font-medium text-[var(--ink-muted)]">${escapeHtml(item.tag)}</span>
+            <span class="hidden text-xs font-medium text-[var(--ink-muted)] sm:inline">${escapeHtml(item.tag)}</span>
           </div>
 
-          <h3 class="mt-5 text-xl font-extrabold tracking-[-0.025em] text-[var(--ink-primary)] sm:text-2xl">
+          <h3 class="mt-4 text-lg font-extrabold tracking-[-0.025em] text-[var(--ink-primary)] sm:mt-5 sm:text-2xl">
             ${escapeHtml(item.title)}
           </h3>
 
-          <p class="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-[15px]">
+          <p class="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)] sm:hidden">
+            ${escapeHtml(item.short || item.description)}
+          </p>
+          <p class="mt-3 hidden text-sm leading-relaxed text-[var(--ink-secondary)] sm:block sm:text-[15px]">
             ${escapeHtml(item.description)}
           </p>
 
-          <div class="service-highlight-line mt-5 rounded-[8px] px-4 py-3 text-xs leading-relaxed text-[var(--ink-secondary)] sm:text-[13px]">
+          <div class="service-highlight-line mt-5 hidden rounded-[8px] px-4 py-3 text-xs leading-relaxed text-[var(--ink-secondary)] sm:block sm:text-[13px]">
             ${escapeHtml(item.highlight)}
           </div>
 
-          <div class="mt-5 flex flex-wrap gap-2">
+          <div class="mt-4 flex flex-wrap gap-2 sm:mt-5">
             ${(item.tags || [])
               .map(
-                (tag) => `
-                <span class="inline-flex items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-base)] px-3 py-1 text-[11px] font-semibold text-[var(--ink-secondary)]">
+                (tag, tagIndex) => `
+                <span class="${tagIndex > 1 ? 'hidden sm:inline-flex' : 'inline-flex'} items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-base)] px-3 py-1 text-[11px] font-semibold text-[var(--ink-secondary)]">
                   ${escapeHtml(tag)}
                 </span>
               `
@@ -644,8 +647,11 @@ function renderServicesChapter() {
             >
               Tre konkrete ting, jeg bygger.
             </h2>
-            <p class="mt-5 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
+            <p class="mt-5 hidden text-sm leading-relaxed text-[var(--ink-secondary)] sm:block sm:text-base">
               Jeg bygger selvstændigt uden projektledere, sælgere og kontorhusleje. Derfor får du hurtige løsninger, direkte kontakt og en pris i et helt andet leje end hos et klassisk webbureau.
+            </p>
+            <p class="mt-4 text-sm leading-relaxed text-[var(--ink-secondary)] sm:hidden">
+              Selvstændig udvikler uden bureau-led. Hurtige løsninger og direkte kontakt.
             </p>
 
             <!-- Skulptureret prisnote -->
@@ -1006,7 +1012,7 @@ function renderProcessChapter() {
         data-step-index="${index}"
         data-accent="${escapeHtml(step.accent)}"
         data-active="${index === 0}"
-        class="wb-timeline-tab flex min-h-[48px] items-center gap-2.5 px-3.5 py-2.5 text-left"
+        class="wb-timeline-tab flex min-h-[44px] items-center gap-2 px-2.5 py-2 text-left sm:min-h-[48px] sm:gap-2.5 sm:px-3.5 sm:py-2.5"
       >
         <span class="wb-tab-num inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold">
           ${escapeHtml(step.num)}
@@ -1035,18 +1041,18 @@ function renderProcessChapter() {
           </span>
         </div>
 
-        <h3 class="mt-5 text-2xl font-extrabold tracking-[-0.025em] text-[var(--ink-primary)] sm:text-[1.7rem]">
+        <h3 class="mt-4 text-xl font-extrabold tracking-[-0.025em] text-[var(--ink-primary)] sm:mt-5 sm:text-2xl lg:text-[1.7rem]">
           ${escapeHtml(step.title)}
         </h3>
-        <p class="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-[15px]">
+        <p class="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)] sm:mt-3 sm:text-[15px]">
           ${escapeHtml(step.text)}
         </p>
 
-        <div class="mt-6 border-t border-[var(--border-subtle)] pt-5">
+        <div class="mt-5 border-t border-[var(--border-subtle)] pt-4 sm:mt-6 sm:pt-5">
           <div class="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">
             Det får du i hånden:
           </div>
-          <ul class="mt-3 space-y-2.5">
+          <ul class="mt-3 space-y-2">
             ${step.deliverables
               .map(
                 (item) => `
@@ -1128,7 +1134,7 @@ function renderProcessChapter() {
               Mindre støj. Mere tydelighed. Løsninger, der faktisk virker i praksis.
             </h2>
           </div>
-          <p class="text-sm leading-relaxed text-[var(--ink-secondary)] lg:col-span-4">
+          <p class="hidden text-sm leading-relaxed text-[var(--ink-secondary)] lg:col-span-4 lg:block">
             Klik gennem de fire trin og prøv selv, hvordan strukturen, prototypen og dit eget admin-panel fungerer i praksis.
           </p>
         </div>
@@ -1139,7 +1145,7 @@ function renderProcessChapter() {
           data-workbench
           data-active-step="0"
           data-accent="${escapeHtml(firstStep.accent)}"
-          class="mt-12"
+          class="mt-8 sm:mt-12"
         >
           <!-- Sammenhængende interaktiv trin-bjælke (01 til 04) -->
           <div class="wb-timeline-shell p-1.5">
@@ -1158,53 +1164,48 @@ function renderProcessChapter() {
           <!-- Bred 50/50 scene -->
           <div class="wb-stage mt-4 grid lg:grid-cols-12">
             <!-- Venstre kolonne: Trin-info og leverancer -->
-            <div class="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
+            <div class="flex flex-col justify-between p-5 sm:p-8 lg:col-span-5">
               <div>
                 ${leftPanelsMarkup}
               </div>
 
-              <div class="mt-8 flex items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-5">
+              <div class="mt-6 flex items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-5 sm:gap-3 lg:mt-8">
                 <button
                   type="button"
                   data-action="wb-prev"
                   disabled
-                  class="ui-control-radius inline-flex min-h-[44px] items-center gap-1.5 border border-[var(--border-subtle)] bg-[var(--bg-base)] px-4 py-2 text-xs font-bold text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] disabled:cursor-not-allowed disabled:opacity-40"
+                  class="ui-control-radius inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap border border-[var(--border-subtle)] bg-[var(--bg-base)] px-2.5 py-2 text-xs font-bold text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] disabled:cursor-not-allowed disabled:opacity-40 sm:flex-none sm:px-4"
                 >
                   <span aria-hidden="true">&larr;</span>
                   <span>Forrige</span>
                 </button>
                 <button
                   type="button"
-                  data-action="wb-next"
-                  class="ui-control-radius inline-flex min-h-[44px] items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-base)] px-4 py-2 text-xs font-bold text-[var(--ink-primary)] transition-colors hover:border-[var(--card-accent)]"
+                  data-action="wb-reset"
+                  aria-label="Nulstil dette trin"
+                  class="ui-control-radius inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-2 text-xs font-bold text-[var(--ink-secondary)] transition-colors hover:border-[var(--card-accent)] hover:text-[var(--ink-primary)] sm:flex-none sm:px-4"
                 >
-                  <span>Næste trin</span>
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2.5 8a5.5 5.5 0 1 1 1.4 3.7" />
+                    <path d="M2.5 4.5V8h3.5" />
+                  </svg>
+                  <span>Nulstil</span>
+                </button>
+                <button
+                  type="button"
+                  data-action="wb-next"
+                  class="ui-control-radius inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap border border-[var(--border-strong)] bg-[var(--bg-base)] px-2.5 py-2 text-xs font-bold text-[var(--ink-primary)] transition-colors hover:border-[var(--card-accent)] sm:flex-none sm:px-4"
+                >
+                  <span>Næste<span class="hidden sm:inline"> trin</span></span>
                   <span aria-hidden="true">&rarr;</span>
                 </button>
               </div>
             </div>
 
             <!-- Højre kolonne: Spilbar Vanilla JS-sandkasse -->
-            <div class="border-t border-[var(--border-subtle)] p-5 sm:p-7 lg:col-span-7 lg:border-t-0 lg:border-l">
-              <div class="wb-sandbox-frame flex h-full flex-col justify-between p-4 sm:p-5">
-                <div>
-                  ${sandboxPanelsMarkup}
-                </div>
-
-                <div class="mt-4 flex items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-3">
-                  <span class="text-[11px] text-[var(--ink-muted)]">Interaktiv forhåndsvisning</span>
-                  <button
-                    type="button"
-                    data-action="wb-reset"
-                    class="ui-control-radius inline-flex min-h-[32px] items-center gap-1.5 border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-semibold text-[var(--ink-secondary)] transition-colors hover:border-[var(--card-accent)] hover:text-[var(--ink-primary)]"
-                  >
-                    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M2.5 8a5.5 5.5 0 1 1 1.4 3.7" />
-                      <path d="M2.5 4.5V8h3.5" />
-                    </svg>
-                    <span>Nulstil</span>
-                  </button>
-                </div>
+            <div class="border-t border-[var(--border-subtle)] p-3 sm:p-7 lg:col-span-7 lg:border-t-0 lg:border-l">
+              <div class="wb-sandbox-frame h-full p-3.5 sm:p-5">
+                ${sandboxPanelsMarkup}
               </div>
             </div>
           </div>

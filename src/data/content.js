@@ -5,6 +5,7 @@ export const SERVICES_ITEMS = [
     icon: 'browser',
     tag: 'Til lokale virksomheder',
     title: 'Hjemmesider fra bunden',
+    short: 'Hurtige, overskuelige sider uden tunge færdigtemaer, så kunderne straks finder pris og kontakt.',
     description:
       'Hurtige, overskuelige sider kodet rent i HTML, CSS og JavaScript uden tunge færdigtemaer. Strukturen er skåret til fra start, så dine besøgende straks finder priser, billeder og kontakt.',
     highlight: 'I praksis: En let, lynhurtig side der står skarpt på både computer og telefon uden plugins der går i stykker.',
@@ -16,6 +17,7 @@ export const SERVICES_ITEMS = [
     icon: 'sliders',
     tag: 'Slut med tunge CMS-systemer',
     title: 'Eget dansk admin-panel',
+    short: 'Ret priser, tekst og billeder selv på under et minut. Kun de knapper, du bruger.',
     description:
       'Ret priser, tekst, billeder og lagerstatus selv på under et minut uden at ringe til en udvikler. Du får kun de få knapper og felter, du faktisk bruger i hverdagen, på almindeligt dansk.',
     highlight: 'I praksis: Nye billeder komprimeres automatisk via Cloudinary, og ændringer slår igennem på siden med det samme.',
@@ -27,6 +29,7 @@ export const SERVICES_ITEMS = [
     icon: 'wrench',
     tag: 'Til konkrete opgaver',
     title: 'Små praktiske webværktøjer',
+    short: 'Beregnere, forudbestilling og tjeklister, der sparer tid i hverdagen.',
     description:
       'Skræddersyede beregnere, forudbestilling, tjeklister eller interne værktøjer der sparer tid i hverdagen. Perfekt når et rodet regneark eller manuelle mails begynder at stjæle for mange timer.',
     highlight: 'I praksis: Et fokuseret værktøj direkte i browseren, bygget præcis omkring din egen arbejdsgang.',
@@ -38,6 +41,7 @@ export const SERVICES_ITEMS = [
     icon: 'shield',
     tag: 'Klare linjer fra start',
     title: 'Det laver jeg ikke',
+    short: 'Ingen tunge temaer og ingen låste abonnementer. Du ejer kode og domæne fra dag ét.',
     description:
       'Ingen tunge WordPress-temaer, ingen månedlige låse-abonnementer og intet uigennemskueligt bureau-sprog. Du ejer både domæne og kode fra dag ét og får altid lige ud besked på jævnt dansk.',
     highlight: 'I praksis: Du betaler for løsningen én gang og er aldrig låst til et dyrt fast abonnement.',
@@ -53,7 +57,7 @@ export const WORKBENCH_STEPS = [
     accent: 'cobalt',
     timeframe: 'Dag 1-2',
     title: 'Vi skærer opgaven ind til benet',
-    text: 'Vi tager en kort, uformel snak om hvad dine kunder leder efter, og hvilke få sider der faktisk giver værdi. Prøv selv at slå moduler til og fra til højre.',
+    text: 'Vi tager en kort, uformel snak om hvad dine kunder leder efter, og hvilke få sider der faktisk giver værdi. Prøv selv at slå moduler til og fra i oversigten.',
     deliverables: [
       'Klar sideoversigt uden fyldsider',
       'Fast pris på skrift før opstart',
@@ -67,7 +71,7 @@ export const WORKBENCH_STEPS = [
     accent: 'amber',
     timeframe: 'Dag 3-5',
     title: 'Klikbar prototype i rigtig kode',
-    text: 'I stedet for statiske skitser får du hurtigt et rigtigt link, du kan klikke rundt i og teste på både skærm og telefon. Skift mellem Desktop og Mobil til højre.',
+    text: 'I stedet for statiske skitser får du hurtigt et rigtigt link, du kan klikke rundt i og teste på både skærm og telefon. Skift mellem Desktop og Mobil i forhåndsvisningen.',
     deliverables: [
       'Levende udkast på privat testlink',
       'Gennemtestet layout på store og små skærme',
@@ -81,7 +85,7 @@ export const WORKBENCH_STEPS = [
     accent: 'emerald',
     timeframe: 'Uge 2',
     title: 'Dit eget enkle danske admin-panel',
-    text: 'Når design og tekst sidder i skabet, kobler jeg rigtige data og dit eget danske panel på. Skriv i feltet eller vip kontakten til højre og se forsiden opdatere live.',
+    text: 'Når design og tekst sidder i skabet, kobler jeg rigtige data og dit eget danske panel på. Skriv i feltet eller vip kontakten i demoen og se forsiden opdatere live.',
     deliverables: [
       'Kun de felter og knapper du bruger i hverdagen',
       'Automatisk billedkomprimering i Cloudinary',

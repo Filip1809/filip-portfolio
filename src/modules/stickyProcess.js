@@ -126,10 +126,12 @@ export function initStickyProcess() {
             <path d="M2.5 8a5.5 5.5 0 1 1 1.4 3.7" />
             <path d="M2.5 4.5V8h3.5" />
           </svg>
-          <span>Start forfra</span>
+          <span class="sm:hidden">Forfra</span>
+          <span class="hidden sm:inline">Start forfra</span>
         `;
       } else {
-        nextBtn.innerHTML = '<span>Næste trin</span><span aria-hidden="true">&rarr;</span>';
+        nextBtn.innerHTML =
+          '<span>Næste<span class="hidden sm:inline"> trin</span></span><span aria-hidden="true">&rarr;</span>';
       }
     }
   }
@@ -268,6 +270,30 @@ export function initStickyProcess() {
       });
       triggers.push(stackTrigger);
     });
+
+    // Rolig scroll-indgang for hvert #ydelser-kort på alle skærmstørrelser (genafspilles ved scroll op/ned)
+    if (!prefersReducedMotion) {
+      document.querySelectorAll('.qa-stack-slot').forEach((slot) => {
+        const tween = gsap.fromTo(
+          slot,
+          { opacity: 0, y: 28 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: slot,
+              start: 'top 88%',
+              toggleActions: 'play none none reset',
+            },
+          }
+        );
+        if (tween.scrollTrigger) {
+          triggers.push(tween.scrollTrigger);
+        }
+      });
+    }
 
     // Genafspilbare scroll-indgange for Trin 4-sektioner (toggleActions: play none none reset)
     if (!prefersReducedMotion) {
