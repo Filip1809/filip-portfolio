@@ -1,5 +1,10 @@
 import { CONTACT_CONFIG, SITE_PROFILE } from './site.js';
 import { escapeHtml, renderRollLabel } from './utils.js';
+import {
+  SERVICES_QA_ITEMS,
+  PROCESS_STEPS,
+  FAQ_ITEMS,
+} from '../data/content.js';
 
 function renderMediaContent(media, showcaseId) {
   if (!media) return '';
@@ -535,29 +540,42 @@ function renderViewsProjectChapter(project, activeViewIndex, index) {
 }
 
 function renderServicesChapter() {
-  const services = [
-    {
-      num: '01',
-      title: 'Ny hjemmeside fra bunden',
-      tag: 'Til lokale virksomheder',
-      text: 'En skarp, hurtig hjemmeside bygget direkte til din forretning. Uden standardtemaer der ligner naboen, og gennemtestet på telefon så kunderne straks finder priser, billeder og kontakt.',
-      fit: 'God til gårde, håndværkere, klinikker og mindre forretninger.',
-    },
-    {
-      num: '02',
-      title: 'Skræddersyet dansk admin-panel',
-      tag: 'Slut med tunge CMS-systemer',
-      text: 'Et simpelt panel på dansk med præcis de knapper, du bruger i hverdagen: ret en pris, slå en vare udsolgt eller upload billeder fra telefonen, som automatisk komprimeres.',
-      fit: 'Bygget på Firebase og Cloudinary med lav eller nul fast drift.',
-    },
-    {
-      num: '03',
-      title: 'Praktiske webværktøjer',
-      tag: 'Til konkrete opgaver',
-      text: 'Har du en tilbagevendende opgave i et rodet regneark, en bestillingsliste eller en prisberegner? Jeg bygger små, fokuserede værktøjer i browseren, der sparer tid hver uge.',
-      fit: 'Ren JavaScript og klare brugerflader uden unødige klik.',
-    },
-  ];
+  const qaCardsMarkup = SERVICES_QA_ITEMS.map(
+    (item) => `
+      <article
+        data-step4-reveal
+        class="qa-card p-6 sm:p-7 ${item.isBoundary ? 'qa-card-boundary' : ''}"
+      >
+        <div class="flex items-center justify-between gap-3">
+          <span class="text-xs font-bold text-[var(--accent-soft)]">${escapeHtml(item.num)}</span>
+          <span class="text-xs text-[var(--ink-muted)]">${escapeHtml(item.tag)}</span>
+        </div>
+
+        <h3 class="mt-3.5 text-lg font-bold tracking-[-0.02em] text-[var(--ink-primary)] sm:text-xl">
+          ${escapeHtml(item.question)}
+        </h3>
+
+        <div class="mt-4 flex items-start gap-3.5">
+          <div class="mt-0.5 h-9 w-9 shrink-0 overflow-hidden rounded-full border border-[var(--border-strong)] bg-[var(--bg-base)]">
+            <img
+              src="${escapeHtml(SITE_PROFILE.portrait)}"
+              alt="${escapeHtml(SITE_PROFILE.shortName)}"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover object-top"
+            />
+          </div>
+          <p class="text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-[15px]">
+            ${escapeHtml(item.answer)}
+          </p>
+        </div>
+
+        <p class="mt-5 border-t border-[var(--border-subtle)] pt-3.5 text-xs leading-relaxed text-[var(--ink-muted)]">
+          ${escapeHtml(item.meta)}
+        </p>
+      </article>
+    `
+  ).join('');
 
   return `
     <section
@@ -566,73 +584,58 @@ function renderServicesChapter() {
       class="border-t border-[var(--border-subtle)]"
     >
       <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24 lg:py-28">
-        <div class="max-w-3xl">
-          <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">
-            Hvad jeg kan hjælpe med
-          </p>
-          <h2
-            data-reveal
-            class="display-agency mt-3 text-3xl text-[var(--ink-primary)] sm:text-5xl"
-          >
-            Tre konkrete ting, jeg bygger.
-          </h2>
-        </div>
+        <div class="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-14">
+          <!-- Fastlåst venstre side på desktop (>= 1024px) -->
+          <div class="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
+            <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">
+              Hvad jeg kan hjælpe med
+            </p>
+            <h2
+              data-reveal
+              class="display-agency mt-3 text-3xl text-[var(--ink-primary)] sm:text-4xl lg:text-[2.6rem]"
+            >
+              Tre konkrete ting, jeg bygger.
+            </h2>
+            <p class="mt-5 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
+              Jeg bygger selvstændigt uden projektledere, sælgere og kontorhusleje. Derfor får du hurtige løsninger, direkte kontakt og en pris i et helt andet leje end hos et klassisk webbureau.
+            </p>
 
-        <div class="mt-10 grid gap-6 lg:mt-14 lg:grid-cols-3">
-          ${services
-            .map(
-              (service) => `
-              <article class="stage-frame flex flex-col justify-between p-6 sm:p-7">
-                <div>
-                  <div class="flex items-center justify-between gap-3">
-                    <span class="text-xs font-bold text-[var(--accent-soft)]">${service.num}</span>
-                    <span class="text-xs text-[var(--ink-muted)]">${escapeHtml(service.tag)}</span>
-                  </div>
-                  <h3 class="heading-agency mt-5 text-xl text-[var(--ink-primary)]">
-                    ${escapeHtml(service.title)}
-                  </h3>
-                  <p class="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                    ${escapeHtml(service.text)}
-                  </p>
-                </div>
-
-                <p class="mt-6 border-t border-[var(--border-subtle)] pt-4 text-xs leading-relaxed text-[var(--ink-muted)]">
-                  ${escapeHtml(service.fit)}
-                </p>
-              </article>
-            `
-            )
-            .join('')}
-        </div>
-
-        <!-- Rolig fuldbredde-blok om pris og rammer i samme stil som "Det laver jeg ikke" -->
-        <div class="ui-card-radius mt-8 border border-[var(--border-strong)] bg-[var(--bg-surface)]/55 p-6 sm:p-8">
-          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
-            <span class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">
-              Pris og rammer
-            </span>
-            <span class="text-xs text-[var(--ink-muted)]">Ingen binding eller skjulte gebyrer</span>
-          </div>
-
-          <div class="mt-6 grid gap-6 lg:grid-cols-12 lg:items-end">
-            <div class="lg:col-span-8">
-              <h3 class="heading-agency text-xl text-[var(--ink-primary)] sm:text-2xl">
-                Fast pris uden bureau-tillæg
-              </h3>
-              <p class="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
-                Fordi jeg bygger selvstændigt uden projektledere, sælgere og kontorhusleje, ligger prisen i et helt andet leje end hos et klassisk webbureau. Skriv kort om hvad du har brug for, så får du et uforpligtende bud på en fast pris, før vi går i gang. Ingen binding og ingen månedlige gebyrer.
+            <div class="ui-card-radius mt-6 border border-[var(--border-subtle)] bg-[var(--bg-surface)]/75 px-4 py-3.5">
+              <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.08em] text-[var(--ink-primary)]">
+                <span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+                <span>Fast pris uden bureau-tillæg</span>
+              </div>
+              <p class="mt-1.5 text-xs leading-relaxed text-[var(--ink-muted)]">
+                Uforpligtende bud på skrift før opstart. Ingen binding og 0 kr./md. i abonnement.
               </p>
             </div>
 
-            <div class="lg:col-span-4 lg:text-right">
+            <!-- Desktop CTA -->
+            <div class="mt-8 hidden lg:block">
               <a
                 href="#kontakt"
                 data-action="scroll-to"
                 data-target="kontakt"
-                class="inline-flex items-center gap-2 text-sm font-bold text-[var(--accent-soft)] transition-colors hover:text-[var(--ink-primary)]"
+                class="btn-primary px-6 py-3.5 text-xs"
               >
-                <span>Få et uforpligtende bud</span>
-                <span aria-hidden="true">&rarr;</span>
+                ${renderRollLabel('Få et uforpligtende bud', '&rarr;')}
+              </a>
+            </div>
+          </div>
+
+          <!-- Scrollende spørgsmål/svar-kort til højre -->
+          <div class="space-y-5 lg:col-span-7">
+            ${qaCardsMarkup}
+
+            <!-- Mobil/tablet CTA under 4. kort (< 1024px) -->
+            <div class="pt-3 lg:hidden">
+              <a
+                href="#kontakt"
+                data-action="scroll-to"
+                data-target="kontakt"
+                class="btn-primary w-full px-6 py-3.5 text-xs sm:w-auto"
+              >
+                ${renderRollLabel('Få et uforpligtende bud', '&rarr;')}
               </a>
             </div>
           </div>
@@ -642,50 +645,156 @@ function renderServicesChapter() {
   `;
 }
 
-function renderProcessChapter() {
-  const steps = [
-    {
-      num: '01',
-      title: 'Ærlig snak om hverdagen',
-      text: 'Vi starter med, hvad der faktisk skal virke hos dig, og hvad dine kunder spørger om. Ingen lange workshops eller smarte buzzwords.',
-    },
-    {
-      num: '02',
-      title: 'Hurtig, klikbar prototype',
-      text: 'I stedet for at tale i løse skitser får du hurtigt en levende version på et link, som du kan klikke rundt i på din egen telefon.',
-    },
-    {
-      num: '03',
-      title: 'Bygget med enkelt panel',
-      text: 'Når design og tekst sidder i skabet, kobler jeg de rigtige data og eventuelt dit eget danske admin-panel på, så du selv har styringen.',
-    },
-    {
-      num: '04',
-      title: 'I drift uden låsning',
-      text: 'Du ejer din kode og din side. Ingen dyre månedlige licenser for at få lov til at rette en åbningstid eller lægge et billede op.',
-    },
-  ];
+function renderProcessMiniPreview(stepId) {
+  if (stepId === 'snak') {
+    return `
+      <div class="process-mini-preview" aria-hidden="true">
+        <div class="space-y-2">
+          <div class="w-4/5 rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-[11px] leading-snug text-[var(--ink-secondary)]">
+            Hvad spørger dine kunder oftest om?
+          </div>
+          <div class="ml-auto w-4/5 rounded-[7px] border border-[var(--accent)]/40 bg-[var(--accent)]/12 px-3 py-2 text-[11px] leading-snug text-[var(--ink-primary)]">
+            Priser, billeder og hvornår vi har åbent.
+          </div>
+        </div>
+      </div>
+    `;
+  }
 
-  const antiList = [
-    {
-      title: 'Ingen tunge WordPress-temaer',
-      text: 'Jeg lapper ikke på sløve skabeloner fyldt med plugins, der går i stykker ved næste opdatering.',
-    },
-    {
-      title: 'Intet konsulentsnak',
-      text: 'Du får lige ud besked på jævnt dansk, også hvis en enklere og billigere løsning giver bedre mening.',
-    },
-    {
-      title: 'Ingen unødvendige abonnementer',
-      text: 'Mindre sider behøver ikke koste flere tusinde kroner om året i faste systemgebyrer.',
-    },
-  ];
+  if (stepId === 'prototype') {
+    return `
+      <div class="process-mini-preview" aria-hidden="true">
+        <div class="flex items-center gap-1.5 border-b border-[var(--border-subtle)] pb-2">
+          <span class="h-1.5 w-1.5 rounded-full bg-[var(--border-strong)]"></span>
+          <span class="h-1.5 w-1.5 rounded-full bg-[var(--border-strong)]"></span>
+          <span class="ml-1 rounded bg-[var(--bg-surface)] px-2 py-0.5 text-[10px] font-medium text-[var(--ink-muted)]">udkast.link</span>
+        </div>
+        <div class="mt-2.5 space-y-2">
+          <div class="h-2 w-2/3 rounded-full bg-[var(--ink-primary)]/80"></div>
+          <div class="h-1.5 w-4/5 rounded-full bg-[var(--ink-muted)]/45"></div>
+          <div class="mt-2.5 inline-flex items-center rounded-[5px] bg-[var(--accent)] px-2.5 py-1 text-[10px] font-bold text-white">
+            Klik på mobilen
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  if (stepId === 'panel') {
+    return `
+      <div class="process-mini-preview">
+        <button
+          type="button"
+          data-action="toggle-demo-status"
+          aria-pressed="false"
+          class="demo-status-switch flex min-h-[44px] w-full items-center justify-between gap-2 rounded-[7px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-left transition-colors hover:border-[var(--accent)]"
+        >
+          <span class="min-w-0">
+            <span class="block text-[10px] font-bold uppercase tracking-[0.1em] text-[var(--ink-muted)]">Stalddørssalg</span>
+            <span class="mt-0.5 flex items-center gap-1.5 text-xs font-bold text-[var(--ink-primary)]">
+              <span data-demo-status-dot class="inline-block h-2 w-2 rounded-full bg-emerald-400"></span>
+              <span data-demo-status-text>Åben</span>
+            </span>
+          </span>
+          <span data-demo-switch-track class="demo-switch-track" aria-hidden="true">
+            <span class="demo-switch-thumb"></span>
+          </span>
+        </button>
+        <div
+          data-demo-status-feedback
+          aria-live="polite"
+          class="mt-2 min-h-[16px] text-[11px] font-medium text-[var(--accent-soft)] opacity-0 transition-opacity duration-200"
+        >
+          Opdateret på 0,4 sek.
+        </div>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="process-mini-preview" aria-hidden="true">
+      <div class="flex items-center justify-between gap-2 rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2">
+        <span class="text-[11px] font-semibold text-[var(--ink-primary)]">Fuldt ejerskab</span>
+        <span class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[var(--accent)]/20 text-[11px] font-bold text-[var(--accent-soft)]">&#10003;</span>
+      </div>
+      <div class="mt-2 flex items-center justify-between px-1 text-[11px]">
+        <span class="text-[var(--ink-muted)]">Fast systemgebyr</span>
+        <span class="font-bold text-[var(--ink-primary)]">0 kr./md.</span>
+      </div>
+    </div>
+  `;
+}
+
+function renderProcessChapter() {
+  const stepNodesMarkup = PROCESS_STEPS.map(
+    (step) => `
+      <div class="relative z-10 flex flex-col items-center">
+        <span class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[var(--accent)]/60 bg-[var(--bg-base)] text-[11px] font-bold text-[var(--accent-soft)] shadow-[0_0_0_4px_rgba(90,141,242,0.12)]">
+          ${escapeHtml(step.num)}
+        </span>
+      </div>
+    `
+  ).join('');
+
+  const processCardsMarkup = PROCESS_STEPS.map(
+    (step) => `
+      <article data-step4-reveal class="process-card flex flex-col justify-between p-5 sm:p-6">
+        <div class="relative z-10 flex h-full flex-col">
+          <div class="mb-4 flex items-center justify-between gap-2">
+            <span class="process-step-badge text-xs font-bold tracking-[0.08em] text-[var(--accent-soft)]">${escapeHtml(step.num)}</span>
+            <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent)]/70" aria-hidden="true"></span>
+          </div>
+
+          ${renderProcessMiniPreview(step.id)}
+
+          <h3 class="mt-5 text-base font-bold tracking-[-0.015em] text-[var(--ink-primary)]">
+            ${escapeHtml(step.title)}
+          </h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+            ${escapeHtml(step.text)}
+          </p>
+        </div>
+      </article>
+    `
+  ).join('');
+
+  const faqItemsMarkup = FAQ_ITEMS.map(
+    (item) => `
+      <div class="faq-item" data-faq-item="${escapeHtml(item.id)}" data-open="false">
+        <button
+          type="button"
+          data-action="toggle-faq"
+          data-faq-id="${escapeHtml(item.id)}"
+          aria-expanded="false"
+          aria-controls="faq-panel-${escapeHtml(item.id)}"
+          class="flex min-h-[56px] w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6"
+        >
+          <span class="text-sm font-bold text-[var(--ink-primary)] sm:text-base">
+            ${escapeHtml(item.question)}
+          </span>
+          <span class="faq-icon flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--border-strong)] text-base leading-none text-[var(--ink-secondary)]" aria-hidden="true">
+            +
+          </span>
+        </button>
+        <div
+          id="faq-panel-${escapeHtml(item.id)}"
+          class="faq-panel-wrap"
+        >
+          <div class="overflow-hidden">
+            <p class="border-t border-[var(--border-subtle)] px-5 pt-4 pb-5 text-sm leading-relaxed text-[var(--ink-secondary)] sm:px-6 sm:text-[15px]">
+              ${escapeHtml(item.answer)}
+            </p>
+          </div>
+        </div>
+      </div>
+    `
+  ).join('');
 
   return `
     <section
       id="tilgang"
       data-scroll-chapter="craft"
-      class="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/45"
+      class="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/35"
     >
       <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24 lg:py-28">
         <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
@@ -705,49 +814,35 @@ function renderProcessChapter() {
           </p>
         </div>
 
-        <!-- 4 konkrete arbejdstrin -->
-        <div class="mt-12 grid gap-8 border-t border-[var(--border-subtle)] pt-10 sm:grid-cols-2 lg:grid-cols-4">
-          ${steps
-            .map(
-              (step) => `
-              <div data-reveal>
-                <div class="text-xs font-bold text-[var(--accent-soft)]">${step.num}</div>
-                <h3 class="mt-3 text-base font-bold tracking-[-0.015em] text-[var(--ink-primary)]">
-                  ${escapeHtml(step.title)}
-                </h3>
-                <p class="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                  ${escapeHtml(step.text)}
-                </p>
-              </div>
-            `
-            )
-            .join('')}
+        <!-- Sammenhængende vandret trin-linje på desktop (01 til 04) -->
+        <div class="relative mt-12 mb-5 hidden lg:grid lg:grid-cols-4 lg:gap-5" aria-hidden="true">
+          <div class="absolute top-1/2 right-[12.5%] left-[12.5%] h-px -translate-y-1/2 bg-[var(--border-subtle)]"></div>
+          ${stepNodesMarkup}
         </div>
 
-        <!-- Tydelig kant: Det laver jeg ikke -->
-        <div class="ui-card-radius mt-14 border border-[var(--border-strong)] bg-[var(--bg-base)] p-6 sm:p-8">
-          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
-            <h3 class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">
-              Det laver jeg ikke
-            </h3>
-            <span class="text-xs text-[var(--ink-muted)]">Klare linjer fra start</span>
-          </div>
+        <!-- 4 visuelle proceskort med deep-cobalt hover-sweep og klikbar kontakt i kort 03 -->
+        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-0 lg:grid-cols-4">
+          ${processCardsMarkup}
+        </div>
 
-          <div class="mt-6 grid gap-6 lg:grid-cols-3">
-            ${antiList
-              .map(
-                (item) => `
-                <div>
-                  <div class="text-sm font-bold text-[var(--ink-primary)]">
-                    ${escapeHtml(item.title)}
-                  </div>
-                  <p class="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                    ${escapeHtml(item.text)}
-                  </p>
-                </div>
-              `
-              )
-              .join('')}
+        <!-- Skulptureret dansk FAQ-harmonika -->
+        <div id="faq" class="mt-16 border-t border-[var(--border-subtle)] pt-14 sm:mt-20 sm:pt-16">
+          <div class="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
+            <div class="lg:col-span-4">
+              <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">
+                Ofte stillede spørgsmål
+              </p>
+              <h3 class="heading-agency mt-3 text-2xl text-[var(--ink-primary)] sm:text-3xl">
+                Kort og klart, før vi starter.
+              </h3>
+              <p class="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                De fem ting jeg oftest bliver spurgt om, når vi tager den første uforpligtende snak.
+              </p>
+            </div>
+
+            <div class="space-y-3 lg:col-span-8">
+              ${faqItemsMarkup}
+            </div>
           </div>
         </div>
       </div>
@@ -1037,11 +1132,11 @@ export function renderChapters(state, projects) {
     <main>
       ${renderOpeningChapter()}
       ${renderStatementChapter()}
+      ${renderServicesChapter()}
       <div id="arbejde" data-module-slot="work-stack">
         ${projectSections}
       </div>
       <div data-module-slot="skills-strip"></div>
-      ${renderServicesChapter()}
       ${renderProcessChapter()}
       ${renderAboutChapter()}
       ${renderContactChapter()}

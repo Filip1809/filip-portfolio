@@ -5,6 +5,7 @@ import { initHeroAurora } from './modules/heroAurora.js';
 import { initHeroEntrance } from './modules/heroEntrance.js';
 import { initScrollRevealText } from './modules/scrollRevealText.js';
 import { initMarqueeStrips } from './modules/marqueeStrips.js';
+import { initStickyProcess } from './modules/stickyProcess.js';
 
 const root = document.querySelector('#app');
 
@@ -17,4 +18,5 @@ if (root) {
   initHeroEntrance();
   initScrollRevealText();
   initMarqueeStrips();
+  initStickyProcess();
 }

@@ -717,6 +717,146 @@
   }
 }
 
+/* Fase 3, Trin 4: Ydelser Q&A-kort, 4 proceskort med deep-cobalt hover-sweep og FAQ */
+.qa-card {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: border-color 180ms ease;
+}
+
+.qa-card:hover {
+  border-color: var(--border-strong);
+}
+
+.qa-card-boundary {
+  border-color: var(--border-strong);
+  background-color: #17191f;
+}
+
+.process-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    box-shadow 240ms ease;
+}
+
+.process-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(155deg, #1c3468 0%, #16274e 52%, #111b36 100%);
+  transform: translateY(102%);
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.process-card:hover,
+.process-card:focus-within {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 16px 34px rgba(0, 0, 0, 0.42);
+}
+
+.process-card:hover::before,
+.process-card:focus-within::before {
+  transform: translateY(0%);
+}
+
+.process-card:hover .process-step-badge,
+.process-card:focus-within .process-step-badge {
+  color: #ffffff;
+}
+
+.process-mini-preview {
+  display: flex;
+  min-height: 112px;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background-color: rgba(20, 21, 24, 0.92);
+  padding: 0.85rem;
+}
+
+.demo-switch-track {
+  position: relative;
+  display: inline-flex;
+  height: 22px;
+  width: 38px;
+  flex-shrink: 0;
+  align-items: center;
+  border-radius: 9999px;
+  background-color: var(--accent);
+  padding: 2px;
+  transition: background-color 180ms ease;
+}
+
+.demo-switch-thumb {
+  display: block;
+  height: 18px;
+  width: 18px;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  transform: translateX(16px);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.demo-status-switch[aria-pressed="true"] .demo-switch-track {
+  background-color: var(--border-strong);
+}
+
+.demo-status-switch[aria-pressed="true"] .demo-switch-thumb {
+  transform: translateX(0);
+}
+
+/* Skulptureret dansk FAQ-harmonika */
+.faq-item {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.faq-item:hover {
+  border-color: var(--border-strong);
+}
+
+.faq-item[data-open="true"] {
+  border-color: rgba(90, 141, 242, 0.65);
+  background-color: #1e2128;
+}
+
+.faq-icon {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, color 180ms ease;
+}
+
+.faq-item[data-open="true"] .faq-icon {
+  transform: rotate(45deg);
+  border-color: var(--accent);
+  color: var(--accent-soft);
+}
+
+.faq-panel-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-item[data-open="true"] .faq-panel-wrap {
+  grid-template-rows: 1fr;
+}
+
 @keyframes showcaseFill {
   from {
     width: 0%;
@@ -785,6 +925,12 @@
     padding-right: 0;
     gap: 0.65rem;
     padding-inline: 1.25rem;
+  }
+  .process-card,
+  .process-card::before,
+  .faq-panel-wrap,
+  .faq-icon {
+    transition: none;
   }
 }
 
