@@ -569,11 +569,40 @@ export function initCore(root) {
     }
   }
 
+  function handleProjectStageEvent(event) {
+    const detail = event.detail;
+    if (!detail || !detail.projectId) return;
+
+    const { projectId, stageKind, stageIndex, slideIndex } = detail;
+    const numericStage = Number(stageIndex);
+    const numericSlide = Number(slideIndex);
+
+    if (stageKind === 'beat' && !Number.isNaN(numericStage)) {
+      syncProjectBeatUI(projectId, numericStage);
+      const showcaseId = `project-${projectId}-beat-${numericStage}`;
+      const ctrl = showcaseControllers.get(showcaseId);
+      if (ctrl && !Number.isNaN(numericSlide)) {
+        ctrl.goTo(numericSlide);
+      }
+      return;
+    }
+
+    if (stageKind === 'view' && !Number.isNaN(numericStage)) {
+      syncProjectViewUI(projectId, numericStage);
+      const showcaseId = `project-${projectId}-view-${numericStage}`;
+      const ctrl = showcaseControllers.get(showcaseId);
+      if (ctrl && !Number.isNaN(numericSlide)) {
+        ctrl.goTo(numericSlide);
+      }
+    }
+  }
+
   root.addEventListener('click', handleClick);
   modalRoot?.addEventListener('click', handleClick);
   root.addEventListener('submit', handleContactSubmit);
   window.addEventListener('keydown', handleKeydown);
   window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+  window.addEventListener('portfolio:select-project-stage', handleProjectStageEvent);
 
   render();
   renderModal(false);
