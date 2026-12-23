@@ -43,6 +43,11 @@ En personlig dansk porteføljehjemmeside for Filip Damsgaard Johannesen, bygget 
 - Hver avanceret animation eller interaktiv funktion bygges som sit eget selvstændige modul i `src/modules/` og kobles på via `data-module-slot`, `data-scroll-chapter` og `data-reveal`-markører i DOM'en.
 - Et modul i `src/modules/` skal kunne slås fra i `src/main.js` eller slettes helt, uden at kernen går i stykker.
 
+## Ansvarsfordeling i kodebasen
+- **Beslutningslag (Filip + Gemini):** Styrer sektionsrækkefølge, UX-adfærd, hvilke projekter/skærme der fremhæves, og datastrukturen i `src/data/projects.json`.
+- **Udførelseslag (Antigravity):** Sikrer at `src/core/` altid kører stabilt alene, bygger Fase 3-eksperimenter som isolerede moduler i `src/modules/` (koblet på i `src/main.js`), og bruger `src/data/projects.json` som samlet datakilde, så nye projekter og demos kan tilføjes uden at ændre modul-kode.
+- **Branch-model:** Hvert trin i Fase 3 udvikles på sin egen branch ud fra `fase-3-motion` og merges først tilbage, når Filip har godkendt det live i browseren.
+
 ## Hovedcases (indhold i `projects.json`)
 1. **Damsgaard Galloway** (Hovedcase / Kundeløsning) - Komplet redesign af hjemmeside til dansk kvægavlsbrug med specialbygget dansk CMS i Firebase og billedhåndtering i Cloudinary. Indeholder `beforeImage` og `afterImage` klar til Før/Efter-sammenligning i Fase 3.
 2. **Skovbryn Gårdbutik** (Case / Demo) - Realistisk portefølje-demo af en dansk gårdbutik med stalddørssalg, sæsonvarer og indbygget lokalt ejer-panel.
