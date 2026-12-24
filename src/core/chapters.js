@@ -1408,15 +1408,14 @@ function renderAboutChapter() {
               data-editorial-portrait
               class="editorial-portrait-card relative aspect-[4/5] w-full max-w-xs overflow-hidden sm:max-w-sm lg:max-w-md"
             >
-              <!-- Subtil Cobalt Blue bagglød -->
-              <div class="editorial-portrait-glow" aria-hidden="true"></div>
-              <!-- Diskrete arkitektoniske hjørne-kryds (+) -->
-              <span class="editorial-cross editorial-cross-tl" aria-hidden="true">+</span>
-              <span class="editorial-cross editorial-cross-tr" aria-hidden="true">+</span>
-              <span class="editorial-cross editorial-cross-bl" aria-hidden="true">+</span>
-              <span class="editorial-cross editorial-cross-br" aria-hidden="true">+</span>
+              <!-- Lag 1 (-6): Dyb Cobalt radial studie-bagglød -->
+              <div data-atropos-offset="-6" class="editorial-portrait-glow" aria-hidden="true"></div>
+              <!-- Lag 2 (-3): Ultra-svagt teknisk prik-/gittermønster bag motivet -->
+              <div data-atropos-offset="-3" class="editorial-portrait-grid" aria-hidden="true"></div>
 
+              <!-- Lag 3 (0): Portræt med blød mørk bundfade -->
               <img
+                data-atropos-offset="0"
                 src="${escapeHtml(SITE_PROFILE.portrait)}"
                 alt="Portræt af ${escapeHtml(SITE_PROFILE.name)}"
                 loading="lazy"
@@ -1427,14 +1426,23 @@ function renderAboutChapter() {
               <!-- Cursor-reaktiv spotlight overlay -->
               <div class="editorial-portrait-spot" aria-hidden="true"></div>
 
-              <!-- Mørk bundfade + rolig redaktionel signatur -->
+              <!-- Mørk bundfade -->
               <div class="editorial-portrait-fade" aria-hidden="true"></div>
-              <div class="absolute inset-x-0 bottom-0 z-20 px-5 pb-4 pt-10">
+
+              <!-- Lag 4 (+6): Fine hjørne-kryds (+), koordinat-tag og redaktionel signatur -->
+              <span data-atropos-offset="6" class="editorial-cross editorial-cross-tl" aria-hidden="true">+</span>
+              <span data-atropos-offset="6" class="editorial-cross editorial-cross-tr" aria-hidden="true">+</span>
+              <span data-atropos-offset="6" class="editorial-cross editorial-cross-bl" aria-hidden="true">+</span>
+              <span data-atropos-offset="6" class="editorial-cross editorial-cross-br" aria-hidden="true">+</span>
+              <div data-atropos-offset="6" class="editorial-portrait-coord" aria-hidden="true">
+                56&deg; N &middot; DK
+              </div>
+              <div data-atropos-offset="6" class="absolute inset-x-0 bottom-0 z-20 px-5 pb-4 pt-10">
                 <div class="text-sm font-bold tracking-[-0.01em] text-[var(--ink-primary)]">
                   ${escapeHtml(SITE_PROFILE.shortName)}
                 </div>
                 <div class="mt-0.5 text-xs text-[var(--ink-secondary)]">
-                  Webudvikler · ${escapeHtml(SITE_PROFILE.base)}
+                  Webudvikler &middot; ${escapeHtml(SITE_PROFILE.base)}
                 </div>
               </div>
             </div>
@@ -1512,6 +1520,7 @@ function renderContactChapter() {
     >
       <div class="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
         <div class="contact-card-shell p-6 sm:p-10 lg:p-12">
+          <div data-module-slot="contact-globe" aria-hidden="true"></div>
           <div class="grid gap-10 lg:grid-cols-12 lg:items-stretch lg:gap-12">
             <!-- Venstre: Direkte kontaktvej med e-mail øverst og tydelige sociale links under -->
             <div class="relative z-10 lg:col-span-5">
@@ -1565,7 +1574,7 @@ function renderContactChapter() {
                 </div>
               </dl>
 
-              <!-- Tydelige sociale links -->
+              <!-- Tydelige sociale links ved siden af COBE-globussen -->
               <div class="mt-6 flex flex-wrap items-center gap-2.5">
                 ${secondarySocials}
               </div>
@@ -1669,7 +1678,9 @@ function renderContactChapter() {
       <!-- Rolig bundlinje -->
       <footer class="border-t border-[var(--border-subtle)]">
         <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-6 text-xs text-[var(--ink-muted)] sm:px-8">
-          <span>&copy; 2026 ${escapeHtml(SITE_PROFILE.name)}</span>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <span>&copy; 2026 ${escapeHtml(SITE_PROFILE.name)}</span>
+          </div>
           <a
             href="#top"
             data-action="scroll-to"

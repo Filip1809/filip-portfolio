@@ -1,7 +1,10 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Flip } from 'gsap/Flip';
+import { EXPERIMENTS } from '../config/experiments.js';
+import { updateStepCounter } from './numberFlowWidgets.js';
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, Flip);
 
 export function initStickyProcess() {
   if (typeof window === 'undefined') return null;
@@ -42,6 +45,8 @@ export function initStickyProcess() {
     return targets;
   }
 
+  let lastQaIndex = -1;
+
   function setActiveQaStep(activeIndex) {
     const progressWrap = document.querySelector('[data-qa-progress]');
     const counter = document.querySelector('[data-qa-progress-counter]');
@@ -54,8 +59,9 @@ export function initStickyProcess() {
     if (progressWrap) {
       progressWrap.dataset.accent = activeAccent;
     }
-    if (counter) {
-      counter.textContent = `${String(clamped + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+    if (counter && clamped !== lastQaIndex) {
+      lastQaIndex = clamped;
+      updateStepCounter(counter, clamped + 1, total);
     }
     pills.forEach((pill) => {
       const idx = Number(pill.dataset.qaIndex);
@@ -75,6 +81,23 @@ export function initStickyProcess() {
     }, 1800);
   }
 
+  function ensureWorkbenchFlipIndicator(wb) {
+    const tablist = wb?.querySelector('[role="tablist"]');
+    if (!tablist) return null;
+    let indicator = tablist.querySelector('[data-wb-flip-pill]');
+    if (!indicator && EXPERIMENTS.gsapExtras) {
+      indicator = document.createElement('span');
+      indicator.className = 'wb-flip-pill';
+      indicator.dataset.wbFlipPill = 'true';
+      indicator.setAttribute('aria-hidden', 'true');
+      const activeTab = tablist.querySelector('[data-active="true"]') || tablist.firstElementChild;
+      if (activeTab) {
+        activeTab.appendChild(indicator);
+      }
+    }
+    return indicator;
+  }
+
   function selectWorkbenchStep(nextIndex) {
     const wb = document.querySelector('[data-workbench]');
     if (!wb) return;
@@ -86,6 +109,12 @@ export function initStickyProcess() {
     const activeTab = tabs[clamped];
     const accent = activeTab?.dataset.accent || 'cobalt';
 
+    const useFlip = EXPERIMENTS.gsapExtras && !prefersReducedMotion;
+    const indicator = ensureWorkbenchFlipIndicator(wb);
+    const stage = wb.querySelector('.wb-stage');
+    const flipState = useFlip && indicator ? Flip.getState(indicator) : null;
+    const stageHeightBefore = useFlip && stage ? stage.offsetHeight : 0;
+
     wb.dataset.activeStep = String(clamped);
     wb.dataset.accent = accent;
 
@@ -94,6 +123,9 @@ export function initStickyProcess() {
       tab.dataset.active = String(isSelected);
       tab.setAttribute('aria-selected', String(isSelected));
       tab.setAttribute('tabindex', isSelected ? '0' : '-1');
+      if (isSelected && indicator && indicator.parentNode !== tab) {
+        tab.appendChild(indicator);
+      }
     });
 
     const fill = wb.querySelector('[data-wb-progress-fill]');
@@ -106,6 +138,12 @@ export function initStickyProcess() {
       const isSelected = idx === clamped;
       panel.dataset.active = String(isSelected);
       panel.classList.toggle('hidden', !isSelected);
+      if (isSelected) {
+        const badge = panel.querySelector('.service-step-badge');
+        if (badge) {
+          updateStepCounter(badge, clamped + 1, total);
+        }
+      }
     });
 
     wb.querySelectorAll('[data-wb-sandbox-panel]').forEach((panel) => {
@@ -114,6 +152,31 @@ export function initStickyProcess() {
       panel.dataset.active = String(isSelected);
       panel.classList.toggle('hidden', !isSelected);
     });
+
+    if (flipState) {
+      Flip.from(flipState, {
+        duration: 0.34,
+        ease: 'power3.out',
+        absolute: false,
+      });
+    }
+
+    if (useFlip && stage && stageHeightBefore > 0) {
+      const stageHeightAfter = stage.offsetHeight;
+      if (Math.abs(stageHeightAfter - stageHeightBefore) > 2) {
+        gsap.fromTo(
+          stage,
+          { height: stageHeightBefore },
+          {
+            height: stageHeightAfter,
+            duration: 0.32,
+            ease: 'power2.out',
+            clearProps: 'height',
+            onComplete: () => ScrollTrigger.refresh(),
+          }
+        );
+      }
+    }
 
     const prevBtn = wb.querySelector('[data-action="wb-prev"]');
     const nextBtn = wb.querySelector('[data-action="wb-next"]');
@@ -524,6 +587,20 @@ export function initStickyProcess() {
   document.addEventListener('click', handleClick);
   document.addEventListener('input', handleInput);
   document.addEventListener('keydown', handleKeydown);
+
+  // Initialize rolling NumberFlow counters & Flip pill on load
+  const initialQaCounter = document.querySelector('[data-qa-progress-counter]');
+  if (initialQaCounter) {
+    lastQaIndex = 0;
+    updateStepCounter(initialQaCounter, 1, 4);
+  }
+  const initialWb = document.querySelector('[data-workbench]');
+  if (initialWb) {
+    ensureWorkbenchFlipIndicator(initialWb);
+    const activeBadge = initialWb.querySelector('[data-wb-info-panel="0"] .service-step-badge');
+    if (activeBadge) updateStepCounter(activeBadge, 1, 4);
+  }
+
   mountAnimations();
 
   return {
