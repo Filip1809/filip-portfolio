@@ -91,8 +91,8 @@ export function initCobeGlobe() {
 
   function getTargetSize() {
     const rect = stage.getBoundingClientRect();
-    const measured = Math.round(rect.width || rect.height || 340);
-    return Math.max(180, Math.min(520, measured));
+    const measured = Math.round(rect.width || rect.height || 260);
+    return Math.max(180, Math.min(340, measured));
   }
 
   function createOrResizeGlobe() {
@@ -116,14 +116,14 @@ export function initCobeGlobe() {
         phi,
         theta,
         dark: 1,
-        diffuse: 1.15,
-        mapSamples: 14000,
-        mapBrightness: 3.5,
-        baseColor: [0.16, 0.24, 0.38],
-        markerColor: [0.353, 0.553, 0.949], // #5A8DF2
-        glowColor: [0.22, 0.36, 0.62],
+        diffuse: 1.5,
+        mapSamples: 16000,
+        mapBrightness: 6.5,
+        baseColor: [0.15, 0.19, 0.27],
+        markerColor: [0.58, 0.8, 1.0],
+        glowColor: [0.35, 0.55, 0.95],
         markers: [{ location: DENMARK_COORDS, size: BASE_MARKER_SIZE }],
-        opacity: 0.92,
+        opacity: 1,
       });
     } catch {
       stage.remove();
