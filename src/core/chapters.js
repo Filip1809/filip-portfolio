@@ -316,7 +316,6 @@ function renderBeatsProjectChapter(project, activeBeatIndex, index) {
             <div>
               <div class="flex items-center justify-between gap-3">
                 <span class="text-xs font-bold text-[var(--accent-soft)]">${escapeHtml(beat.step)}</span>
-                <span class="text-[11px] font-medium text-[var(--ink-muted)]">${escapeHtml(beat.stageLabel || '')}</span>
               </div>
               <h3 class="mt-1.5 text-sm font-extrabold tracking-[-0.02em] uppercase text-[var(--ink-primary)] sm:text-[15px]">
                 ${escapeHtml(beat.title)}
