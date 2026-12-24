@@ -614,7 +614,6 @@ function renderServicesChapter() {
                 ${renderServiceIcon(item.icon)}
               </span>
             </div>
-            <span class="hidden text-xs font-medium text-[var(--ink-muted)] sm:inline">${escapeHtml(item.tag)}</span>
           </div>
 
           <h3 class="mt-4 text-lg font-extrabold tracking-[-0.025em] text-[var(--ink-primary)] sm:mt-5 sm:text-2xl">
