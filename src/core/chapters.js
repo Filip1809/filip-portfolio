@@ -273,11 +273,10 @@ export function renderViewsStageContent(project, activeViewIndex) {
     <div>
       ${renderMediaContent(media, `project-${project.id}-view-${activeViewIndex}`)}
 
-      <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] px-4 py-3.5 sm:px-6">
+      <div class="flex flex-wrap items-center justify-start gap-3 border-t border-[var(--border-subtle)] px-4 py-3.5 sm:px-6">
         <div class="flex flex-wrap gap-2">
           ${viewTabs}
         </div>
-        <span class="text-xs text-[var(--ink-muted)]">${escapeHtml(media?.caption || '')}</span>
       </div>
     </div>
   `;
