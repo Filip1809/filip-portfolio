@@ -131,42 +131,6 @@ export function renderHeader(state) {
       </div>
     </header>
 
-    <!-- Diskret flydende studio-pill nederst til højre (kun desktop md+) -->
-    <aside
-      class="studio-utility-pill hidden md:flex"
-      aria-label="Hurtigmenu og kliklyde"
-      data-studio-pill
-    >
-      <button
-        type="button"
-        data-action="open-command-palette"
-        data-studio-cmd-btn
-        aria-label="Åbn hurtigmenu"
-        class="studio-pill-btn studio-pill-cmd"
-      >
-        <span data-studio-kbd class="studio-pill-kbd">Ctrl K</span>
-      </button>
-      <span class="studio-pill-divider" aria-hidden="true" data-studio-divider></span>
-      <button
-        type="button"
-        data-action="toggle-ui-sound"
-        aria-pressed="false"
-        aria-label="Slå diskrete kliklyde til"
-        data-sound-on="false"
-        class="studio-pill-btn studio-pill-sound"
-      >
-        <svg data-sound-icon="off" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M11 5L6 9H2v6h4l5 4V5z" />
-          <path d="M22 9l-6 6M16 9l6 6" />
-        </svg>
-        <svg data-sound-icon="on" class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M11 5L6 9H2v6h4l5 4V5z" />
-          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-        </svg>
-      </button>
-    </aside>
-
     <div
       id="mobile-overlay"
       role="dialog"
@@ -198,33 +162,8 @@ export function renderHeader(state) {
         </ul>
       </nav>
 
-      <!-- Bund med lydkontrol, sociale medier og kontakt -->
+      <!-- Bund med sociale medier og kontakt -->
       <div class="mobile-menu-item border-t border-[var(--border-subtle)] pt-5 pb-2" style="--menu-index: ${MOBILE_NAV_ITEMS.length}">
-        <button
-          type="button"
-          data-action="toggle-ui-sound"
-          aria-pressed="false"
-          aria-label="Slå diskrete kliklyde til"
-          data-sound-on="false"
-          class="mobile-sound-row mb-5 flex w-full items-center justify-between rounded-[10px] border border-[var(--border-subtle)] bg-white/[0.03] px-4 py-3 text-left transition-colors hover:border-[var(--accent)]"
-        >
-          <span class="flex items-center gap-3 text-sm font-semibold text-[var(--ink-primary)]">
-            <span class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-base)] text-[var(--ink-secondary)]">
-              <svg data-sound-icon="off" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M11 5L6 9H2v6h4l5 4V5z" />
-                <path d="M22 9l-6 6M16 9l6 6" />
-              </svg>
-              <svg data-sound-icon="on" class="hidden" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M11 5L6 9H2v6h4l5 4V5z" />
-                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-              </svg>
-            </span>
-            <span>Kliklyde</span>
-          </span>
-          <span data-sound-status class="sound-status-pill" data-active="false">Fra</span>
-        </button>
-
         <div class="text-xs font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">
           Find mig her
         </div>

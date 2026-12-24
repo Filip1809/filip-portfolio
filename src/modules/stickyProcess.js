@@ -1,10 +1,15 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Flip } from 'gsap/Flip';
-import { EXPERIMENTS } from '../config/experiments.js';
-import { updateStepCounter } from './numberFlowWidgets.js';
 
 gsap.registerPlugin(ScrollTrigger, Flip);
+
+function updateStepCounter(el, current, total) {
+  if (!el) return;
+  const curText = String(current).padStart(2, '0');
+  const totText = String(total).padStart(2, '0');
+  el.innerHTML = `<span class="tabular-nums">${curText}</span> <span class="opacity-55">/</span> <span class="tabular-nums">${totText}</span>`;
+}
 
 export function initStickyProcess() {
   if (typeof window === 'undefined') return null;
@@ -85,7 +90,7 @@ export function initStickyProcess() {
     const tablist = wb?.querySelector('[role="tablist"]');
     if (!tablist) return null;
     let indicator = tablist.querySelector('[data-wb-flip-pill]');
-    if (!indicator && EXPERIMENTS.gsapExtras) {
+    if (!indicator) {
       indicator = document.createElement('span');
       indicator.className = 'wb-flip-pill';
       indicator.dataset.wbFlipPill = 'true';
@@ -109,7 +114,7 @@ export function initStickyProcess() {
     const activeTab = tabs[clamped];
     const accent = activeTab?.dataset.accent || 'cobalt';
 
-    const useFlip = EXPERIMENTS.gsapExtras && !prefersReducedMotion;
+    const useFlip = !prefersReducedMotion;
     const indicator = ensureWorkbenchFlipIndicator(wb);
     const stage = wb.querySelector('.wb-stage');
     const flipState = useFlip && indicator ? Flip.getState(indicator) : null;
@@ -588,7 +593,7 @@ export function initStickyProcess() {
   document.addEventListener('input', handleInput);
   document.addEventListener('keydown', handleKeydown);
 
-  // Initialize rolling NumberFlow counters & Flip pill on load
+  // Initialize step counters & Flip pill on load
   const initialQaCounter = document.querySelector('[data-qa-progress-counter]');
   if (initialQaCounter) {
     lastQaIndex = 0;

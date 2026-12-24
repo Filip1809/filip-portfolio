@@ -136,8 +136,6 @@ function renderOpeningChapter() {
       data-scroll-chapter="opening"
       class="relative flex min-h-[100svh] flex-col overflow-hidden"
     >
-      <div data-module-slot="hero-ambient" aria-hidden="true"></div>
-
       <div class="relative z-10 mx-auto my-auto flex max-w-5xl flex-col items-center justify-center px-5 pt-16 pb-8 text-center sm:px-8 sm:pt-24 sm:pb-10 lg:pt-28 lg:pb-8">
         <p
           data-reveal
@@ -180,9 +178,6 @@ function renderOpeningChapter() {
           </a>
         </div>
       </div>
-
-      <!-- Generisk slot klar til det glidende billedbånd i Fase 3, Trin 3 -->
-      <div data-module-slot="top-strip"></div>
     </section>
   `;
 }
@@ -1378,51 +1373,20 @@ function renderAboutChapter() {
     >
       <div class="mx-auto max-w-6xl px-5 pt-14 pb-12 sm:px-8 sm:pt-24 sm:pb-16 lg:pt-28 lg:pb-20">
         <div class="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
-          <!-- Venstre: Mørkt redaktionelt portræt med blå bagglød, bundfade og svage hjørne-sigtekorn -->
+          <!-- Venstre: Rent, statisk portrætbillede -->
           <div class="lg:col-span-5">
-            <div
+            <figure
               data-module-slot="about-portrait"
-              data-editorial-portrait
-              class="editorial-portrait-card relative aspect-[4/5] w-full max-w-xs overflow-hidden sm:max-w-sm lg:max-w-md"
+              class="relative aspect-[4/5] w-full max-w-xs overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] sm:max-w-sm lg:max-w-md"
             >
-              <!-- Lag 1 (-6): Dyb Cobalt radial studie-bagglød -->
-              <div data-atropos-offset="-6" class="editorial-portrait-glow" aria-hidden="true"></div>
-              <!-- Lag 2 (-3): Ultra-svagt teknisk prik-/gittermønster bag motivet -->
-              <div data-atropos-offset="-3" class="editorial-portrait-grid" aria-hidden="true"></div>
-
-              <!-- Lag 3 (0): Portræt med blød mørk bundfade -->
               <img
-                data-atropos-offset="0"
                 src="${escapeHtml(SITE_PROFILE.portrait)}"
                 alt="Portræt af ${escapeHtml(SITE_PROFILE.name)}"
                 loading="lazy"
                 decoding="async"
-                class="relative z-10 h-full w-full object-cover object-top"
+                class="h-full w-full object-cover object-top"
               />
-
-              <!-- Cursor-reaktiv spotlight overlay -->
-              <div class="editorial-portrait-spot" aria-hidden="true"></div>
-
-              <!-- Mørk bundfade -->
-              <div class="editorial-portrait-fade" aria-hidden="true"></div>
-
-              <!-- Lag 4 (+6): Fine hjørne-kryds (+), koordinat-tag og redaktionel signatur -->
-              <span data-atropos-offset="6" class="editorial-cross editorial-cross-tl" aria-hidden="true">+</span>
-              <span data-atropos-offset="6" class="editorial-cross editorial-cross-tr" aria-hidden="true">+</span>
-              <span data-atropos-offset="6" class="editorial-cross editorial-cross-bl" aria-hidden="true">+</span>
-              <span data-atropos-offset="6" class="editorial-cross editorial-cross-br" aria-hidden="true">+</span>
-              <div data-atropos-offset="6" class="editorial-portrait-coord" aria-hidden="true">
-                56&deg; N &middot; DK
-              </div>
-              <div data-atropos-offset="6" class="absolute inset-x-0 bottom-0 z-20 px-5 pb-4 pt-10">
-                <div class="text-sm font-bold tracking-[-0.01em] text-[var(--ink-primary)]">
-                  ${escapeHtml(SITE_PROFILE.shortName)}
-                </div>
-                <div class="mt-0.5 text-xs text-[var(--ink-secondary)]">
-                  Webudvikler &middot; ${escapeHtml(SITE_PROFILE.base)}
-                </div>
-              </div>
-            </div>
+            </figure>
           </div>
 
           <!-- Højre: Personlig overskrift + 2 interaktive mini-bento-blokke -->
@@ -1494,7 +1458,6 @@ function renderContactChapter() {
     >
       <div class="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
         <div class="contact-card-shell p-6 sm:p-10 lg:p-12">
-          <div data-module-slot="contact-globe" aria-hidden="true"></div>
           <div class="grid gap-10 lg:grid-cols-12 lg:items-stretch lg:gap-12">
             <!-- Venstre: Direkte kontaktvej med e-mail øverst og tydelige sociale links under -->
             <div class="relative z-10 lg:col-span-5">
@@ -1548,7 +1511,7 @@ function renderContactChapter() {
                 </div>
               </dl>
 
-              <!-- Tydelige sociale links ved siden af COBE-globussen -->
+              <!-- Direkte sociale links -->
               <div class="mt-6 flex flex-wrap items-center gap-2.5">
                 ${secondarySocials}
               </div>
@@ -1729,7 +1692,6 @@ export function renderChapters(state, projects) {
         </div>
         ${projectSections}
       </div>
-      <div data-module-slot="skills-strip"></div>
       ${renderProcessChapter()}
       ${renderAboutChapter()}
       ${renderFaqChapter()}

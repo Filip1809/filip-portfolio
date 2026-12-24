@@ -1,6 +1,5 @@
 import PhotoSwipeLightbox from 'photoswipe/lightbox';
 import 'photoswipe/style.css';
-import { EXPERIMENTS } from '../config/experiments.js';
 
 const FALLBACK_WIDTH = 1600;
 const FALLBACK_HEIGHT = 1000;
@@ -23,7 +22,7 @@ function getImageDimensions(imgEl) {
  * - Stops `Escape` in capture phase while open so only PhotoSwipe closes, never the underlying modal
  */
 export function initCaseLightbox() {
-  if (typeof window === 'undefined' || !EXPERIMENTS.photoSwipe) return null;
+  if (typeof window === 'undefined') return null;
 
   const modalRoot = document.querySelector('#modal-root');
   if (!modalRoot) return null;
