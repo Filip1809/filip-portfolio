@@ -12,7 +12,7 @@ function renderGallery(gallery) {
             <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-band)]">
               <img
                 src="${escapeHtml(item.src)}"
-                alt="${escapeHtml(item.caption || item.label || '')}"
+                alt="${escapeHtml(item.alt || item.label || '')}"
                 loading="eager"
                 decoding="async"
                 class="h-full w-full object-cover object-top"
@@ -144,11 +144,11 @@ export function renderProcessModal(project) {
               ${renderList(process.challenges)}
             </section>
 
-            <!-- 02 Design og brugeroplevelse -->
+            <!-- 02 Design og opbygning -->
             <section class="py-5">
               <h3 class="text-sm font-bold text-[var(--ink-primary)] sm:text-base">
                 <span class="mr-2 font-semibold tabular-nums text-[var(--ink-muted)]">02</span>
-                Design og brugeroplevelse
+                Design og opbygning
               </h3>
               <p class="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
                 ${escapeHtml(process.designNote || process.decisions?.[0] || '')}
@@ -156,20 +156,20 @@ export function renderProcessModal(project) {
               ${renderList(process.decisions)}
             </section>
 
-            <!-- 03 Sådan er den bygget -->
+            <!-- 03 Sådan fungerer løsningen -->
             <section class="py-5">
               <h3 class="text-sm font-bold text-[var(--ink-primary)] sm:text-base">
                 <span class="mr-2 font-semibold tabular-nums text-[var(--ink-muted)]">03</span>
-                Sådan er den bygget
+                Sådan fungerer løsningen
               </h3>
               ${renderArchitectureText(process.architecture)}
             </section>
 
-            <!-- 04 Resultat og læring -->
+            <!-- 04 Resultatet -->
             <section class="pt-5 pb-1">
               <h3 class="text-sm font-bold text-[var(--ink-primary)] sm:text-base">
                 <span class="mr-2 font-semibold tabular-nums text-[var(--ink-muted)]">04</span>
-                Resultat og læring
+                Resultatet
               </h3>
               <p class="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
                 ${escapeHtml(process.outcome)}

@@ -99,14 +99,14 @@ function renderOpeningChapter() {
               data-hero-enter
               class="hero-sentence-headline max-w-3xl text-[clamp(2rem,4.1vw,3.35rem)] font-bold tracking-[-0.03em] text-[var(--ink-primary)]"
             >
-              En hjemmeside burde være nemmere at opdatere end et regneark.
+              Gennemførte hjemmesider du selv kan opdatere.
             </h1>
 
             <p
               data-hero-enter
               class="mt-4 max-w-2xl text-[15px] leading-relaxed text-[var(--ink-secondary)] sm:text-[17px]"
             >
-              Jeg designer og bygger hurtige, overskuelige hjemmesider og enkle danske admin-paneler til små virksomheder, så du selv kan rette tekst, billeder og priser uden besvær.
+              Jeg bygger hurtige, troværdige hjemmesider til små virksomheder, tilpasset din forretning frem for en tung færdigskabelon. Du får dit eget danske admin-panel, så du selv kan rette priser, billeder og tekst uden faste bureau-abonnementer.
             </p>
 
             <div
@@ -119,7 +119,7 @@ function renderOpeningChapter() {
                 data-target="arbejde"
                 class="btn-primary px-5 py-2.5 text-[14px]"
               >
-                Se udvalgt arbejde &darr;
+                Se projekter &darr;
               </a>
               <a
                 href="#kontakt"
@@ -127,7 +127,7 @@ function renderOpeningChapter() {
                 data-target="kontakt"
                 class="text-[14px] font-medium text-[var(--ink-primary)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
               >
-                Skriv en uforpligtende besked
+                Skriv en besked
               </a>
             </div>
           </div>
@@ -139,15 +139,15 @@ function renderOpeningChapter() {
           >
             <div class="flex items-baseline justify-between gap-4 py-2.5 text-sm">
               <dt class="text-[var(--ink-muted)]">Fokus</dt>
-              <dd class="text-right font-medium text-[var(--ink-primary)]">Små danske virksomheder</dd>
+              <dd class="text-right font-medium text-[var(--ink-primary)]">Små virksomheder</dd>
             </div>
             <div class="flex items-baseline justify-between gap-4 py-2.5 text-sm">
               <dt class="text-[var(--ink-muted)]">Leverance</dt>
-              <dd class="text-right font-medium text-[var(--ink-primary)]">Hjemmeside &amp; dansk CMS</dd>
+              <dd class="text-right font-medium text-[var(--ink-primary)]">Hjemmeside og eget panel</dd>
             </div>
             <div class="flex items-baseline justify-between gap-4 py-2.5 text-sm">
-              <dt class="text-[var(--ink-muted)]">Base</dt>
-              <dd class="text-right font-medium text-[var(--ink-primary)]">Danmark</dd>
+              <dt class="text-[var(--ink-muted)]">Område</dt>
+              <dd class="text-right font-medium text-[var(--ink-primary)]">Hele Danmark</dd>
             </div>
             <div class="flex items-baseline justify-between gap-4 py-2.5 text-sm">
               <dt class="text-[var(--ink-muted)]">Svar på mail</dt>
@@ -176,7 +176,7 @@ export function renderBeatsStageContent(project, activeBeatIndex) {
         <div class="relative aspect-[16/10] w-full overflow-hidden bg-[var(--bg-band)]">
           <img
             src="${escapeHtml(project.afterImage)}"
-            alt="${escapeHtml(project.title)}"
+            alt="${escapeHtml(project.afterImageAlt || project.title)}"
             loading="eager"
             decoding="async"
             class="h-full w-full object-cover object-top"
@@ -188,7 +188,7 @@ export function renderBeatsStageContent(project, activeBeatIndex) {
 
   const media =
     activeBeat?.media ||
-    (project.image ? { type: 'image', src: project.image, alt: project.title } : null);
+    (project.image ? { type: 'image', src: project.image, alt: project.afterImageAlt || project.title } : null);
 
   return `
     <div>
@@ -267,7 +267,7 @@ function renderBeatsProjectChapter(project, activeBeatIndex) {
   const mobileBeatTabsMarkup = beats
     .map((beat, beatIndex) => {
       const isActive = beatIndex === activeBeatIndex;
-      const shortLabels = ['Før', 'Redesign', 'CMS'];
+      const shortLabels = ['Før', 'Ny side', 'Admin'];
       const shortLabel = shortLabels[beatIndex] || beat.title;
       return `
         <button
@@ -306,9 +306,9 @@ function renderBeatsProjectChapter(project, activeBeatIndex) {
           >
             <div>
               <span class="text-xs font-semibold tabular-nums text-[var(--accent)]">${escapeHtml(beat.step)}</span>
-              <h3 class="mt-1.5 text-[15px] font-bold tracking-[-0.015em] text-[var(--ink-primary)]">
+              <h4 class="mt-1.5 text-[15px] font-bold tracking-[-0.015em] text-[var(--ink-primary)]">
                 ${escapeHtml(beat.title)}
-              </h3>
+              </h4>
               <p class="mt-1 text-xs leading-snug text-[var(--ink-secondary)]">
                 ${escapeHtml(beat.teaser || beat.text)}
               </p>
@@ -343,9 +343,9 @@ function renderBeatsProjectChapter(project, activeBeatIndex) {
               <p class="text-xs font-semibold text-[var(--accent)]">
                 ${escapeHtml(project.number)} · ${escapeHtml(project.label)} · ${escapeHtml(project.year)}
               </p>
-              <h2 class="heading-agency mt-1.5 text-2xl text-[var(--ink-primary)] sm:text-3xl lg:text-[2.25rem]">
+              <h3 class="heading-agency mt-1.5 text-2xl text-[var(--ink-primary)] sm:text-3xl lg:text-[2.25rem]">
                 ${escapeHtml(project.title)}
-              </h2>
+              </h3>
             </div>
 
             <div class="text-left text-xs text-[var(--ink-muted)] sm:text-right">
@@ -438,9 +438,9 @@ function renderViewsProjectChapter(project, activeViewIndex) {
               <p class="text-xs font-semibold text-[var(--accent)]">
                 ${escapeHtml(project.number)} · ${escapeHtml(project.label)} · ${escapeHtml(project.year)}
               </p>
-              <h2 class="heading-agency mt-1.5 text-2xl text-[var(--ink-primary)] sm:text-3xl lg:text-[2.25rem]">
+              <h3 class="heading-agency mt-1.5 text-2xl text-[var(--ink-primary)] sm:text-3xl lg:text-[2.25rem]">
                 ${escapeHtml(project.title)}
-              </h2>
+              </h3>
             </div>
 
             <div class="text-left text-xs text-[var(--ink-muted)] sm:text-right">
@@ -538,10 +538,10 @@ function renderServicesChapter() {
               Ydelser
             </p>
             <h2 class="heading-agency mt-2 text-2xl text-[var(--ink-primary)] sm:text-3xl lg:text-[2.15rem]">
-              Tre konkrete ting, jeg bygger.
+              Hvad jeg bygger, og hvad jeg dropper.
             </h2>
             <p class="mt-4 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-[15px]">
-              Jeg arbejder selvstændigt uden projektledere, sælgere og kontorhusleje. Derfor får du hurtige løsninger, direkte kontakt og en fast pris på skrift uden binding.
+              Jeg arbejder alene uden sælgere, projektledere og dyr kontorhusleje. Derfor snakker du direkte med mig og får en fast pris på skrift uden binding.
             </p>
             <div class="mt-6">
               <a
@@ -550,7 +550,7 @@ function renderServicesChapter() {
                 data-target="kontakt"
                 class="btn-primary px-5 py-2.5 text-[13px]"
               >
-                Få et uforpligtende bud &rarr;
+                Fortæl hvad du bøvler med &rarr;
               </a>
             </div>
           </div>
@@ -595,7 +595,7 @@ function renderProcessChapter() {
             Sådan arbejder jeg
           </p>
           <h2 class="heading-agency mt-2 text-2xl text-[var(--ink-primary)] sm:text-3xl lg:text-[2.25rem]">
-            En enkel proces fra første snak til færdig side.
+            Fra første snak til færdig side.
           </h2>
         </div>
 
@@ -610,7 +610,7 @@ function renderProcessChapter() {
             <div>
               <span class="text-xs font-semibold text-[var(--accent)]">03 · Eget panel</span>
               <h3 class="mt-0.5 text-base font-bold text-[var(--ink-primary)]">
-                Prøv live hvordan dit danske admin-panel opdaterer forsiden
+                Prøv hvordan et dansk admin-panel opdaterer forsiden
               </h3>
             </div>
             <span
@@ -618,7 +618,7 @@ function renderProcessChapter() {
               aria-live="polite"
               class="rounded-full border border-[#166534]/30 bg-[#166534]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#166534] opacity-0 transition-opacity duration-200"
             >
-              Gemt live
+              Opdateret
             </span>
           </div>
 
@@ -709,7 +709,7 @@ function renderProcessChapter() {
                 </div>
               </div>
               <p class="mt-2.5 text-[11px] text-[var(--ink-muted)]">
-                Ændringer slår igennem på forsiden med det samme.
+                Skriv i feltet eller skift status til venstre. Ændringerne vises på forsiden med det samme.
               </p>
             </div>
           </div>
@@ -802,7 +802,7 @@ function renderAboutChapter() {
             >
               <img
                 src="${escapeHtml(SITE_PROFILE.portrait)}"
-                alt="Portræt af ${escapeHtml(SITE_PROFILE.name)}"
+                alt="Portræt af ${escapeHtml(SITE_PROFILE.name)}, freelance webudvikler"
                 loading="lazy"
                 decoding="async"
                 class="h-full w-full object-cover object-top"
@@ -816,7 +816,7 @@ function renderAboutChapter() {
               Om mig
             </p>
             <h2 class="heading-agency mt-2 text-2xl text-[var(--ink-primary)] sm:text-3xl lg:text-[2.25rem]">
-              Rødder i den virkelige verden frem for bureauverdenen.
+              Rødder i praksis, ikke et webbureau.
             </h2>
 
             <!-- 3-kolonne baggrund delt af 1px linjer -->
@@ -890,10 +890,10 @@ function renderFaqChapter() {
               Ofte stillede spørgsmål
             </p>
             <h2 class="heading-agency mt-2 text-2xl text-[var(--ink-primary)] sm:text-3xl">
-              Kort og klart, før vi starter.
+              Spørgsmål om pris, tid og ejerskab.
             </h2>
             <p class="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
-              De fem ting jeg oftest bliver spurgt om, når vi tager den første uforpligtende snak.
+              De spørgsmål jeg oftest får, før vi går i gang.
             </p>
           </div>
 
@@ -938,10 +938,10 @@ function renderContactChapter() {
               Kontakt
             </p>
             <h2 class="heading-agency mt-2 text-3xl text-[var(--ink-primary)] sm:text-4xl">
-              Skal vi bygge noget, der holder?
+              Skal vi se på din hjemmeside?
             </h2>
             <p class="mt-4 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-[15px]">
-              Skriv helt uformelt, hvad du går og overvejer eller bøvler med. Det behøver hverken være en færdig kravspecifikation eller et pænt oplæg. Jeg vender hurtigt tilbage med et ærligt svar.
+              Skriv helt uformelt, hvad du går og overvejer eller bøvler med. Det behøver hverken være en færdig plan eller et langt oplæg. Jeg hjælper virksomheder i hele Danmark og vender hurtigt tilbage med et ærligt svar.
             </p>
 
             <dl class="mt-7 divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
@@ -1042,7 +1042,7 @@ function renderContactChapter() {
                     name="message"
                     rows="4"
                     required
-                    placeholder="Fortæl kort hvad du vil bygge, eller hvad du har brug for hjælp til."
+                    placeholder="Fortæl kort hvad du har brug for hjælp til, eller indsæt et link til din nuværende side."
                     class="ws-input min-h-[120px] resize-y"
                   ></textarea>
                 </div>
@@ -1056,7 +1056,7 @@ function renderContactChapter() {
                     Send besked &rarr;
                   </button>
                   <p class="text-xs text-[var(--ink-muted)]">
-                    Helt uforpligtende, intet nyhedsbrev.
+                    Ingen binding og intet nyhedsbrev.
                   </p>
                 </div>
 
@@ -1134,10 +1134,10 @@ export function renderChapters(state, projects) {
         <div class="mx-auto flex max-w-6xl flex-col gap-3 px-5 pb-2 sm:flex-row sm:items-end sm:justify-between sm:px-8 sm:pb-3">
           <div>
             <p class="text-xs font-semibold text-[var(--accent)]">
-              Udvalgt arbejde
+              Udvalgte projekter
             </p>
             <h2 class="heading-agency mt-1 text-2xl text-[var(--ink-primary)] sm:text-3xl">
-              To projekter bygget i praksis.
+              En kundeside og en live-demo.
             </h2>
           </div>
           <nav aria-label="Hop mellem projekter" class="flex flex-wrap gap-2">

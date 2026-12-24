@@ -15,13 +15,13 @@ export const CONTACT_CONFIG = {
 export const SITE_PROFILE = {
   name: 'Filip Damsgaard Johannesen',
   shortName: 'Filip Damsgaard',
-  base: 'Danmark',
+  base: 'Hele Danmark',
   portrait: './media/filip-portraet.webp',
   heroFacts: [
-    { label: 'Fokus', value: 'Skræddersyede sider & danske admin-paneler' },
-    { label: 'Pris', value: 'Fast pris uden bureau-tillæg' },
-    { label: 'Drift', value: '0 kr./md. i abonnement' },
-    { label: 'Status', value: 'Åben for nye projekter', highlight: true },
+    { label: 'Fokus', value: 'Små virksomheder' },
+    { label: 'Leverance', value: 'Hjemmeside og eget panel' },
+    { label: 'Område', value: 'Hele Danmark' },
+    { label: 'Svar på mail', value: 'Typisk samme dag' },
   ],
   socials: [
     {
