@@ -333,15 +333,6 @@ export function initCommandPalette() {
         </div>
 
         <div class="cmd-palette-list" data-lenis-prevent role="listbox" aria-label="Kommandoer"></div>
-
-        <div class="cmd-palette-footer">
-          <div class="cmd-palette-hints">
-            <span><kbd>&uarr;&darr;</kbd> naviger</span>
-            <span><kbd>&crarr;</kbd> vælg</span>
-            <span><kbd>Esc</kbd> luk</span>
-          </div>
-          <span class="cmd-palette-shortcut-note">${escapeHtml(shortcutLabel)}</span>
-        </div>
       </div>
     `;
 

@@ -954,10 +954,6 @@ function renderWorkbenchSandbox(stepId) {
                 </p>
               </div>
             </div>
-
-            <div class="mt-2.5 hidden border-t border-[var(--border-subtle)] pt-2.5 text-[10px] text-[var(--ink-muted)] sm:mt-4 sm:block">
-              Opdaterer øjeblikkeligt på hvert tastetryk
-            </div>
           </div>
         </div>
       </div>
