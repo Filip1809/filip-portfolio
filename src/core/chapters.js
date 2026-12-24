@@ -1408,14 +1408,12 @@ function renderAboutChapter() {
               data-editorial-portrait
               class="editorial-portrait-card relative aspect-[4/5] w-full max-w-xs overflow-hidden sm:max-w-sm lg:max-w-md"
             >
-              <!-- Subtil Cobalt Blue bagglød -->
-              <div data-atropos-offset="-4" class="editorial-portrait-glow" aria-hidden="true"></div>
-              <!-- Diskrete arkitektoniske hjørne-kryds (+) -->
-              <span data-atropos-offset="5" class="editorial-cross editorial-cross-tl" aria-hidden="true">+</span>
-              <span data-atropos-offset="5" class="editorial-cross editorial-cross-tr" aria-hidden="true">+</span>
-              <span data-atropos-offset="5" class="editorial-cross editorial-cross-bl" aria-hidden="true">+</span>
-              <span data-atropos-offset="5" class="editorial-cross editorial-cross-br" aria-hidden="true">+</span>
+              <!-- Lag 1 (-6): Dyb Cobalt radial studie-bagglød -->
+              <div data-atropos-offset="-6" class="editorial-portrait-glow" aria-hidden="true"></div>
+              <!-- Lag 2 (-3): Ultra-svagt teknisk prik-/gittermønster bag motivet -->
+              <div data-atropos-offset="-3" class="editorial-portrait-grid" aria-hidden="true"></div>
 
+              <!-- Lag 3 (0): Portræt med blød mørk bundfade -->
               <img
                 data-atropos-offset="0"
                 src="${escapeHtml(SITE_PROFILE.portrait)}"
@@ -1428,14 +1426,23 @@ function renderAboutChapter() {
               <!-- Cursor-reaktiv spotlight overlay -->
               <div class="editorial-portrait-spot" aria-hidden="true"></div>
 
-              <!-- Mørk bundfade + rolig redaktionel signatur -->
+              <!-- Mørk bundfade -->
               <div class="editorial-portrait-fade" aria-hidden="true"></div>
-              <div data-atropos-offset="5" class="absolute inset-x-0 bottom-0 z-20 px-5 pb-4 pt-10">
+
+              <!-- Lag 4 (+6): Fine hjørne-kryds (+), koordinat-tag og redaktionel signatur -->
+              <span data-atropos-offset="6" class="editorial-cross editorial-cross-tl" aria-hidden="true">+</span>
+              <span data-atropos-offset="6" class="editorial-cross editorial-cross-tr" aria-hidden="true">+</span>
+              <span data-atropos-offset="6" class="editorial-cross editorial-cross-bl" aria-hidden="true">+</span>
+              <span data-atropos-offset="6" class="editorial-cross editorial-cross-br" aria-hidden="true">+</span>
+              <div data-atropos-offset="6" class="editorial-portrait-coord" aria-hidden="true">
+                56&deg; N &middot; DK
+              </div>
+              <div data-atropos-offset="6" class="absolute inset-x-0 bottom-0 z-20 px-5 pb-4 pt-10">
                 <div class="text-sm font-bold tracking-[-0.01em] text-[var(--ink-primary)]">
                   ${escapeHtml(SITE_PROFILE.shortName)}
                 </div>
                 <div class="mt-0.5 text-xs text-[var(--ink-secondary)]">
-                  Webudvikler · ${escapeHtml(SITE_PROFILE.base)}
+                  Webudvikler &middot; ${escapeHtml(SITE_PROFILE.base)}
                 </div>
               </div>
             </div>

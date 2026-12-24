@@ -16,6 +16,8 @@ import {
   initSplitTextHero,
   initRoughNotation,
   initAtroposDepth,
+  initCardSpotlight,
+  initMagneticCta,
 } from './modules/wowEffects.js';
 import { initCobeGlobe } from './modules/cobeGlobe.js';
 import { initCommandPalette } from './modules/commandPalette.js';
@@ -44,13 +46,15 @@ if (root) {
   initCaseShowcase();
   initUiSound();
 
-  // Wow Lab (Batch 1 & 2) — styres via src/config/experiments.js
+  // Wow Lab (Batch 1, 2 & Polish) — styres via src/config/experiments.js
   initFilmGrain();
   const heroRevealPromise = initSplitTextHero();
   initRoughNotation(heroRevealPromise);
   initAtroposDepth();
   initCobeGlobe();
   initCommandPalette();
+  initCardSpotlight();
+  initMagneticCta();
 
   window.requestAnimationFrame(() => {
     ScrollTrigger.refresh();

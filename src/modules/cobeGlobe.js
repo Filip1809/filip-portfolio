@@ -6,7 +6,9 @@ const DENMARK_COORDS = [56.2639, 9.5018];
 // Starting angles so Europe / Denmark faces forward calmly
 const INITIAL_PHI = 4.55;
 const INITIAL_THETA = 0.42;
-const AUTO_ROTATE_SPEED = 0.0022;
+const AUTO_ROTATE_SPEED = 0.0014;
+const RECENTER_DELAY_MS = 2500;
+const BASE_MARKER_SIZE = 0.048;
 
 const REDUCED_MOTION = () =>
   typeof window !== 'undefined' &&
@@ -26,13 +28,32 @@ function canUseWebGL() {
   }
 }
 
+function getDanishClockText() {
+  try {
+    const time = new Intl.DateTimeFormat('da-DK', {
+      timeZone: 'Europe/Copenhagen',
+      hour: '2-digit',
+      minute: '2-digit',
+    }).format(new Date());
+    return `Danmark · ${time}`;
+  } catch {
+    return 'Danmark · CET';
+  }
+}
+
+function shortestAngleDiff(current, target) {
+  const twoPi = Math.PI * 2;
+  let diff = ((target - current + Math.PI) % twoPi + twoPi) % twoPi - Math.PI;
+  return diff;
+}
+
 /**
  * Minimalist dark-mode 3D globe powered by COBE inside the `#kontakt` closing card.
  * - Matches Soft Charcoal + Cobalt Blue (#5A8DF2) palette
- * - Highlights Denmark with one crisp glowing marker pin
- * - Supports pointer drag with gentle inertial easing
+ * - Breathing marker pin on Denmark
+ * - Smooth drag-to-spin; gently recenters toward Europe/Denmark ~2.5s after release
+ * - Minimal live Danish clock pill (`Danmark · HH:MM`) that spins straight back to Denmark on click
  * - Pauses automatically via IntersectionObserver when scrolled out of view
- * - Renders a calm static frame when `prefers-reduced-motion: reduce` is active
  */
 export function initCobeGlobe() {
   if (typeof window === 'undefined' || !EXPERIMENTS.cobeGlobe) return null;
@@ -54,29 +75,53 @@ export function initCobeGlobe() {
   canvas.setAttribute('aria-hidden', 'true');
   stage.appendChild(canvas);
 
-  const caption = document.createElement('div');
-  caption.className = 'cobe-globe-caption';
-  caption.setAttribute('aria-hidden', 'true');
-  caption.innerHTML =
-    '<span class="cobe-globe-dot"></span><span>Danmark · 56.26° N, 9.50° Ø</span>';
-  stage.appendChild(caption);
-
   slot.appendChild(stage);
+
+  // Live Danish clock pill mounted inside the contact card shell (clickable to recenter on Denmark)
+  const cardShell = slot.closest('.contact-card-shell') || section;
+  const clockBtn = document.createElement('button');
+  clockBtn.type = 'button';
+  clockBtn.className = 'cobe-clock-pill';
+  clockBtn.setAttribute('aria-label', 'Dansk tid, klik for at dreje globussen tilbage til Danmark');
+  clockBtn.title = 'Klik for at fokusere på Danmark';
+  clockBtn.innerHTML = `<span class="cobe-clock-dot" aria-hidden="true"></span><span data-cobe-clock-text>${getDanishClockText()}</span>`;
+  cardShell.appendChild(clockBtn);
+
+  const clockTextEl = clockBtn.querySelector('[data-cobe-clock-text]');
+  const updateClock = () => {
+    if (clockTextEl) {
+      clockTextEl.textContent = getDanishClockText();
+    }
+  };
+  const clockInterval = window.setInterval(updateClock, 60_000);
 
   let globe = null;
   let rafId = null;
   let isVisible = false;
   let isDragging = false;
+  let isRecentering = false;
   let activePointerId = null;
   let lastPointerX = 0;
   let lastPointerY = 0;
+  let lastReleaseTime = 0;
   let phi = INITIAL_PHI;
   let theta = INITIAL_THETA;
   let velocityPhi = 0;
   let velocityTheta = 0;
   let currentSize = 0;
+  let pulseStart = performance.now();
   let resizeObserver = null;
   let visibilityObserver = null;
+
+  function triggerRecenter() {
+    isRecentering = true;
+    velocityPhi = 0;
+    velocityTheta = 0;
+    lastReleaseTime = 0;
+    startLoop();
+  }
+
+  clockBtn.addEventListener('click', triggerRecenter);
 
   function getTargetSize() {
     const rect = stage.getBoundingClientRect();
@@ -111,48 +156,84 @@ export function initCobeGlobe() {
         baseColor: [0.16, 0.24, 0.38],
         markerColor: [0.353, 0.553, 0.949], // #5A8DF2
         glowColor: [0.22, 0.36, 0.62],
-        markers: [{ location: DENMARK_COORDS, size: 0.045 }],
-        opacity: 0.9,
+        markers: [{ location: DENMARK_COORDS, size: BASE_MARKER_SIZE }],
+        opacity: 0.92,
       });
     } catch {
       stage.remove();
+      clockBtn.remove();
       globe = null;
     }
   }
 
-  function renderFrame() {
+  function renderFrame(now) {
     if (!globe) return;
 
     if (!isDragging) {
-      if (!reduced) {
-        phi += AUTO_ROTATE_SPEED;
+      if (isRecentering) {
+        const dPhi = shortestAngleDiff(phi, INITIAL_PHI);
+        const dTheta = INITIAL_THETA - theta;
+        phi += dPhi * (reduced ? 1 : 0.085);
+        theta += dTheta * (reduced ? 1 : 0.085);
+
+        if (Math.abs(dPhi) < 0.004 && Math.abs(dTheta) < 0.004) {
+          phi = INITIAL_PHI;
+          theta = INITIAL_THETA;
+          isRecentering = false;
+        }
+      } else {
+        phi += velocityPhi;
+        theta += velocityTheta;
+
+        // Clamp tilt gently so the globe stays balanced
+        theta = Math.max(-0.5, Math.min(1.05, theta));
+
+        // Inertial decay
+        velocityPhi *= 0.92;
+        velocityTheta *= 0.92;
+        if (Math.abs(velocityPhi) < 0.00001) velocityPhi = 0;
+        if (Math.abs(velocityTheta) < 0.00001) velocityTheta = 0;
+
+        const idleLongEnough =
+          lastReleaseTime > 0 && now - lastReleaseTime >= RECENTER_DELAY_MS;
+
+        if (idleLongEnough && !reduced) {
+          isRecentering = true;
+        } else if (!reduced && lastReleaseTime === 0) {
+          // Gentle calm drift around Europe/Denmark before user drags
+          phi += AUTO_ROTATE_SPEED * Math.cos(((now - pulseStart) * 0.00022));
+        }
       }
-      phi += velocityPhi;
-      theta += velocityTheta;
-
-      // Clamp tilt gently so the globe stays balanced
-      theta = Math.max(-0.5, Math.min(1.05, theta));
-
-      // Inertial decay
-      velocityPhi *= 0.92;
-      velocityTheta *= 0.92;
-      if (Math.abs(velocityPhi) < 0.00001) velocityPhi = 0;
-      if (Math.abs(velocityTheta) < 0.00001) velocityTheta = 0;
     }
 
-    globe.update({ phi, theta });
+    // Subtle breathing pulse on Denmark marker
+    const pulse = reduced
+      ? 0
+      : Math.sin(((now - pulseStart) * 0.0032)) * 0.016;
+    const markerSize = Math.max(0.036, BASE_MARKER_SIZE + pulse);
+
+    globe.update({
+      phi,
+      theta,
+      markers: [{ location: DENMARK_COORDS, size: markerSize }],
+    });
   }
 
-  function loop() {
+  function loop(now) {
     if (!globe || !isVisible) {
       rafId = null;
       return;
     }
 
-    renderFrame();
+    renderFrame(now);
 
-    // Under reduced motion, stop the loop once inertia settles
-    if (reduced && !isDragging && velocityPhi === 0 && velocityTheta === 0) {
+    if (
+      reduced &&
+      !isDragging &&
+      !isRecentering &&
+      velocityPhi === 0 &&
+      velocityTheta === 0
+    ) {
       rafId = null;
       return;
     }
@@ -175,9 +256,11 @@ export function initCobeGlobe() {
   function handlePointerDown(event) {
     if (event.button !== 0 && event.pointerType === 'mouse') return;
     isDragging = true;
+    isRecentering = false;
     activePointerId = event.pointerId;
     lastPointerX = event.clientX;
     lastPointerY = event.clientY;
+    lastReleaseTime = 0;
     velocityPhi = 0;
     velocityTheta = 0;
     canvas.setPointerCapture?.(event.pointerId);
@@ -208,6 +291,7 @@ export function initCobeGlobe() {
     if (!isDragging || event.pointerId !== activePointerId) return;
     isDragging = false;
     activePointerId = null;
+    lastReleaseTime = performance.now();
     canvas.releasePointerCapture?.(event.pointerId);
     delete stage.dataset.dragging;
     startLoop();
@@ -253,14 +337,16 @@ export function initCobeGlobe() {
     startLoop();
   }
 
-  // Reveal gracefully after mount
   window.requestAnimationFrame(() => {
     stage.dataset.ready = 'true';
   });
 
   return {
+    recenter: triggerRecenter,
     destroy() {
       stopLoop();
+      window.clearInterval(clockInterval);
+      clockBtn.removeEventListener('click', triggerRecenter);
       visibilityObserver?.disconnect();
       resizeObserver?.disconnect();
       window.removeEventListener('resize', handleResize);
@@ -271,6 +357,7 @@ export function initCobeGlobe() {
       globe?.destroy();
       globe = null;
       stage.remove();
+      clockBtn.remove();
     },
   };
 }

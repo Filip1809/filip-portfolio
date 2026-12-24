@@ -1,6 +1,5 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { scrambleStepCounter } from './wowEffects.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -56,10 +55,7 @@ export function initStickyProcess() {
       progressWrap.dataset.accent = activeAccent;
     }
     if (counter) {
-      scrambleStepCounter(
-        counter,
-        `${String(clamped + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`
-      );
+      counter.textContent = `${String(clamped + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
     }
     pills.forEach((pill) => {
       const idx = Number(pill.dataset.qaIndex);
@@ -113,9 +109,7 @@ export function initStickyProcess() {
       if (isSelected) {
         const badge = panel.querySelector('.service-step-badge');
         if (badge) {
-          const stepLabel = `${String(clamped + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
-          badge.dataset.scrambleTarget = '';
-          scrambleStepCounter(badge, stepLabel);
+          badge.textContent = `${String(clamped + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
         }
       }
     });

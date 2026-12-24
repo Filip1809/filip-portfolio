@@ -11,7 +11,7 @@ const VERTEX_SHADER = `
   }
 `;
 
-// Restrained Soft Charcoal (#141518) + deep Cobalt Blue (#5A8DF2) silk/aurora waves
+// Silky liquid Cobalt shader: #141518 base, deep indigo #1A2744, Cobalt #5A8DF2 ridges, #93C5FD peak crests
 const FRAGMENT_SHADER = `
   precision mediump float;
 
@@ -19,6 +19,8 @@ const FRAGMENT_SHADER = `
   uniform float uTime;
   uniform vec2 uResolution;
   uniform vec2 uMouse;
+  uniform vec2 uMouseVel;
+  uniform float uWake;
   uniform float uScroll;
 
   float hash(vec2 p) {
@@ -42,7 +44,7 @@ const FRAGMENT_SHADER = `
     mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
     for (int i = 0; i < 4; i++) {
       v += a * noise(p);
-      p = rot * p * 1.95;
+      p = rot * p * 1.98;
       a *= 0.5;
     }
     return v;
@@ -53,47 +55,63 @@ const FRAGMENT_SHADER = `
     float aspect = uResolution.x / max(uResolution.y, 1.0);
     vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
 
-    // Subtle pointer & scroll drift
-    vec2 mouseShift = (uMouse - 0.5) * vec2(0.28, 0.18);
-    p -= mouseShift * 0.55;
+    // Distance from pointer in aspect-corrected space
+    vec2 toMouse = (uv - uMouse) * vec2(aspect, 1.0);
+    float distMouse = length(toMouse);
+
+    // Subtle liquid wake distortion pushed by pointer velocity
+    float wakeRadius = 0.22 + uWake * 0.22;
+    float wakeMask = exp(-(distMouse * distMouse) / max(wakeRadius * wakeRadius, 0.001));
+    p -= uMouseVel * wakeMask * 1.35;
+
+    // Gentle drift from pointer & scroll
+    vec2 mouseShift = (uMouse - 0.5) * vec2(0.24, 0.16);
+    p -= mouseShift * 0.48;
     p.y += uScroll * 0.22;
 
-    float t = uTime * 0.16;
+    float t = uTime * 0.18;
 
-    // Layered silk waves
+    // Domain-warped liquid silk waves
     vec2 q = vec2(
-      fbm(p * 1.45 + vec2(t * 0.7, -t * 0.35)),
-      fbm(p * 1.35 + vec2(-t * 0.45, t * 0.55))
+      fbm(p * 1.38 + vec2(t * 0.65, -t * 0.32)),
+      fbm(p * 1.32 + vec2(-t * 0.42, t * 0.52))
     );
 
-    float ridge1 = fbm(p * 1.65 + q * 1.35 + vec2(t * 0.4, -t * 0.25));
-    float ridge2 = fbm(p * 2.1 - q * 0.95 + vec2(-t * 0.3, t * 0.32));
+    float ridge1 = fbm(p * 1.72 + q * 1.48 + vec2(t * 0.38, -t * 0.24));
+    float ridge2 = fbm(p * 2.25 - q * 1.05 + vec2(-t * 0.28, t * 0.34));
 
-    // Diagonal sculptural ribbon mask (lower-right sweeping softly up-left)
-    float diag = uv.y + (uv.x - 0.5) * 0.38;
-    float ribbon = exp(-pow((diag - 0.34 - (ridge1 - 0.5) * 0.36) * 2.35, 2.0));
-    float upperGlow = exp(-pow((diag - 0.88 + (ridge2 - 0.5) * 0.28) * 2.4, 2.0)) * 0.45;
+    // Crisp folded-silk crest mask
+    float fold = sin((ridge1 * 3.8 + ridge2 * 1.6) * 3.14159);
+    float crest = smoothstep(0.55, 0.98, fold * 0.5 + 0.5);
 
-    // Soft pointer spotlight
-    float distMouse = length((uv - uMouse) * vec2(aspect, 1.0));
-    float pointerGlow = exp(-distMouse * distMouse * 5.0) * 0.22;
+    // Sculptural diagonal ribbon + calm upper echo
+    float diag = uv.y + (uv.x - 0.5) * 0.36;
+    float ribbon = exp(-pow((diag - 0.34 - (ridge1 - 0.5) * 0.34) * 2.25, 2.0));
+    float upperGlow = exp(-pow((diag - 0.87 + (ridge2 - 0.5) * 0.26) * 2.35, 2.0)) * 0.48;
+
+    // Soft luminous Cobalt ripple along cursor wake
+    float rippleRing = exp(-pow((distMouse - (0.08 + uWake * 0.14)) * 9.0, 2.0)) * uWake * 0.32;
+    float pointerGlow = exp(-distMouse * distMouse * 4.4) * (0.18 + uWake * 0.28);
 
     vec3 baseCharcoal = vec3(0.078, 0.082, 0.094);   // #141518
-    vec3 deepNavy     = vec3(0.078, 0.157, 0.360);   // deep cobalt navy
+    vec3 deepIndigo   = vec3(0.102, 0.153, 0.267);   // #1A2744
     vec3 cobalt       = vec3(0.353, 0.553, 0.949);   // #5A8DF2
-    vec3 silkLight    = vec3(0.580, 0.718, 0.980);   // soft cobalt crest
+    vec3 skyCrest     = vec3(0.576, 0.773, 0.992);   // #93C5FD
 
     vec3 col = baseCharcoal;
-    col = mix(col, deepNavy, clamp(ribbon * 0.68 + upperGlow * 0.55, 0.0, 1.0));
+    col = mix(col, deepIndigo, clamp(ribbon * 0.85 + upperGlow * 0.65, 0.0, 1.0));
 
-    float silkBand = smoothstep(0.42, 0.82, ridge1) * ribbon;
-    col += cobalt * (silkBand * 0.34 + pointerGlow * (0.45 + ribbon * 0.55));
-    col += silkLight * pow(clamp(silkBand, 0.0, 1.0), 2.4) * 0.18;
+    float silkBand = smoothstep(0.38, 0.84, ridge1) * ribbon;
+    col += cobalt * (silkBand * 0.42 + (pointerGlow + rippleRing) * (0.48 + ribbon * 0.52));
+
+    // Delicate sky-blue highlights strictly on peak folds
+    float peak = pow(clamp(silkBand * crest, 0.0, 1.0), 1.9);
+    col += skyCrest * (peak * 0.34 + rippleRing * 0.16);
 
     // Center text-legibility vignette
     float centerDist = length((uv - vec2(0.5, 0.46)) * vec2(1.05, 1.25));
     float centerVignette = smoothstep(0.18, 0.82, centerDist);
-    col = mix(mix(col, baseCharcoal, 0.42), col, centerVignette);
+    col = mix(mix(col, baseCharcoal, 0.44), col, centerVignette);
 
     // Bottom fade seamlessly into #141518
     float bottomFade = smoothstep(0.0, 0.34, uv.y);
@@ -168,6 +186,9 @@ export function initHeroWebgl() {
 
   const mouseTarget = [0.5, 0.5];
   const mouseCurrent = [0.5, 0.5];
+  const mouseVel = [0, 0];
+  let wakeCurrent = 0;
+  let wakeTarget = 0;
   let scrollTarget = 0;
   let scrollCurrent = 0;
 
@@ -179,6 +200,8 @@ export function initHeroWebgl() {
       uTime: { value: 0 },
       uResolution: { value: [slot.clientWidth || window.innerWidth, slot.clientHeight || window.innerHeight] },
       uMouse: { value: mouseCurrent },
+      uMouseVel: { value: mouseVel },
+      uWake: { value: 0 },
       uScroll: { value: 0 },
     },
   });
@@ -231,12 +254,28 @@ export function initHeroWebgl() {
     }
 
     const elapsed = (now - startTime) * 0.001;
-    mouseCurrent[0] += (mouseTarget[0] - mouseCurrent[0]) * 0.045;
-    mouseCurrent[1] += (mouseTarget[1] - mouseCurrent[1]) * 0.045;
+    const prevX = mouseCurrent[0];
+    const prevY = mouseCurrent[1];
+
+    // Smooth inertia follow
+    mouseCurrent[0] += (mouseTarget[0] - mouseCurrent[0]) * 0.05;
+    mouseCurrent[1] += (mouseTarget[1] - mouseCurrent[1]) * 0.05;
+
+    const dx = mouseCurrent[0] - prevX;
+    const dy = mouseCurrent[1] - prevY;
+    mouseVel[0] += (dx * 3.5 - mouseVel[0]) * 0.14;
+    mouseVel[1] += (dy * 3.5 - mouseVel[1]) * 0.14;
+
+    const speed = Math.min(1, Math.hypot(dx, dy) * 38);
+    wakeTarget = Math.max(speed, wakeTarget * 0.94);
+    wakeCurrent += (wakeTarget - wakeCurrent) * 0.08;
+
     scrollCurrent += (scrollTarget - scrollCurrent) * 0.06;
 
     program.uniforms.uTime.value = elapsed;
     program.uniforms.uMouse.value = mouseCurrent;
+    program.uniforms.uMouseVel.value = mouseVel;
+    program.uniforms.uWake.value = wakeCurrent;
     program.uniforms.uScroll.value = scrollCurrent;
 
     renderer.render({ scene: mesh });

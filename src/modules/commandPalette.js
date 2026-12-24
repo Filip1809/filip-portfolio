@@ -42,6 +42,15 @@ async function copyText(text) {
 }
 
 function scrollToSection(sectionId) {
+  if (sectionId === 'top') {
+    if (window.__portfolioLenis && typeof window.__portfolioLenis.scrollTo === 'function') {
+      window.__portfolioLenis.scrollTo(0);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    return;
+  }
+
   const target = document.getElementById(sectionId);
   if (!target) return;
 
@@ -67,18 +76,54 @@ function toggleSoundAndSync() {
     soundBtn.click();
     return soundBtn.getAttribute('aria-pressed') === 'true';
   }
-  return false;
+  return Boolean(window.__portfolioSoundEnabled);
 }
 
 function getSoundEnabled() {
   const soundBtn = document.querySelector('[data-action="toggle-ui-sound"]');
-  return soundBtn?.getAttribute('aria-pressed') === 'true';
+  if (soundBtn) return soundBtn.getAttribute('aria-pressed') === 'true';
+  return Boolean(window.__portfolioSoundEnabled);
+}
+
+/**
+ * Shared global bottom-center dark toast pill (auto-dismiss after 2.2s).
+ */
+let globalToastEl = null;
+let globalToastTimer = null;
+
+export function showGlobalToast(message) {
+  if (typeof document === 'undefined' || !message) return;
+
+  if (!globalToastEl) {
+    globalToastEl = document.createElement('div');
+    globalToastEl.className = 'studio-toast';
+    globalToastEl.setAttribute('role', 'status');
+    globalToastEl.setAttribute('aria-live', 'polite');
+    globalToastEl.dataset.open = 'false';
+    globalToastEl.innerHTML =
+      '<span class="studio-toast-dot" aria-hidden="true"></span><span data-toast-text></span>';
+    document.body.appendChild(globalToastEl);
+  }
+
+  const textEl = globalToastEl.querySelector('[data-toast-text]');
+  if (textEl) textEl.textContent = message;
+
+  if (globalToastTimer) window.clearTimeout(globalToastTimer);
+  globalToastEl.dataset.open = 'true';
+
+  globalToastTimer = window.setTimeout(() => {
+    if (globalToastEl) {
+      globalToastEl.dataset.open = 'false';
+    }
+  }, 2200);
 }
 
 const ICONS = {
+  top: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>',
   nav: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>',
   case: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>',
-  copy: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+  mail: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+  link: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11 4.93"/><path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 1 0 7.07 7.07L13 19.07"/></svg>',
   sound: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>',
 };
 
@@ -87,6 +132,15 @@ function buildCommands() {
 
   return [
     // Navigation
+    {
+      id: 'nav-top',
+      group: 'Navigation',
+      label: 'Gå til toppen',
+      hint: 'Tilbage til forsiden',
+      keywords: 'top toppen start forside hero',
+      icon: ICONS.top,
+      run: () => scrollToSection('top'),
+    },
     {
       id: 'nav-ydelser',
       group: 'Navigation',
@@ -169,50 +223,70 @@ function buildCommands() {
       label: 'Kopiér e-mail',
       hint: CONTACT_CONFIG.email,
       keywords: 'kopiér email e-mail mail kontakt adresse',
-      icon: ICONS.copy,
-      keepOpenBriefly: true,
-      run: async ({ showFeedback }) => {
+      icon: ICONS.mail,
+      run: async () => {
         const ok = await copyText(CONTACT_CONFIG.email);
-        showFeedback(ok ? `E-mail kopieret: ${CONTACT_CONFIG.email}` : CONTACT_CONFIG.email);
+        showGlobalToast(ok ? `E-mail kopieret: ${CONTACT_CONFIG.email}` : CONTACT_CONFIG.email);
+      },
+    },
+    {
+      id: 'act-copy-link',
+      group: 'Handlinger',
+      label: 'Kopiér side-link',
+      hint: window.location.origin + window.location.pathname,
+      keywords: 'kopiér link url del side',
+      icon: ICONS.link,
+      run: async () => {
+        const url = `${window.location.origin}${window.location.pathname}`;
+        const ok = await copyText(url);
+        showGlobalToast(ok ? 'Side-link kopieret' : url);
       },
     },
     {
       id: 'act-toggle-sound',
       group: 'Handlinger',
       label: soundOn ? 'Slå kliklyde fra' : 'Slå kliklyde til',
-      hint: soundOn ? 'Aktiv nu' : 'Slået fra',
+      hint: 'Diskrete UI-kliklyde',
       keywords: 'lyd kliklyde lydløs audio sound',
       icon: ICONS.sound,
+      badge: soundOn ? 'Til' : 'Fra',
+      badgeActive: soundOn,
       run: () => {
-        toggleSoundAndSync();
+        const nextEnabled = toggleSoundAndSync();
+        showGlobalToast(nextEnabled ? 'Kliklyde slået til' : 'Kliklyde slået fra');
       },
     },
   ];
 }
 
 /**
- * Keyboard-first Ctrl+K / ⌘K Command Palette.
- * Pure Vanilla JS + CSS, synchronized cleanly with Lenis and `uiSound`.
+ * Keyboard-first Ctrl+K / ⌘K Command Palette bound to the floating bottom-right utility capsule.
  */
 export function initCommandPalette() {
-  if (typeof window === 'undefined' || !EXPERIMENTS.commandPalette) return null;
+  if (typeof window === 'undefined') return null;
+
+  const studioCmdBtn = document.querySelector('[data-studio-cmd-btn]');
+  const studioDivider = document.querySelector('[data-studio-divider]');
+  const studioKbd = document.querySelector('[data-studio-kbd]');
+
+  if (!EXPERIMENTS.commandPalette) {
+    studioCmdBtn?.classList.add('hidden');
+    studioDivider?.classList.add('hidden');
+    return null;
+  }
 
   const isMac = isMacPlatform();
   const shortcutLabel = isMac ? '⌘K' : 'Ctrl K';
 
-  // Mount understated shortcut pill in the floating top bar next to the sound button
-  const triggerSlot = document.querySelector('[data-module-slot="command-palette-trigger"]');
-  let triggerBtn = null;
-
-  if (triggerSlot && !triggerSlot.querySelector('[data-action="open-command-palette"]')) {
-    triggerBtn = document.createElement('button');
-    triggerBtn.type = 'button';
-    triggerBtn.dataset.action = 'open-command-palette';
-    triggerBtn.setAttribute('aria-label', 'Åbn hurtigmenu');
-    triggerBtn.setAttribute('aria-keyshortcuts', isMac ? 'Meta+K' : 'Control+K');
-    triggerBtn.className = 'cmd-palette-trigger';
-    triggerBtn.innerHTML = `<span class="cmd-palette-kbd">${escapeHtml(shortcutLabel)}</span>`;
-    triggerSlot.appendChild(triggerBtn);
+  if (studioCmdBtn) {
+    studioCmdBtn.classList.remove('hidden');
+    studioCmdBtn.setAttribute('aria-keyshortcuts', isMac ? 'Meta+K' : 'Control+K');
+  }
+  if (studioDivider) {
+    studioDivider.classList.remove('hidden');
+  }
+  if (studioKbd) {
+    studioKbd.textContent = shortcutLabel;
   }
 
   let isOpen = false;
@@ -221,8 +295,6 @@ export function initCommandPalette() {
   let overlay = null;
   let input = null;
   let listEl = null;
-  let feedbackEl = null;
-  let feedbackTimer = null;
   let closeTimer = null;
   let savedOverflow = '';
   let previousFocus = null;
@@ -258,15 +330,13 @@ export function initCommandPalette() {
           </button>
         </div>
 
-        <div class="cmd-palette-feedback hidden" role="status" aria-live="polite"></div>
-
         <div class="cmd-palette-list" data-lenis-prevent role="listbox" aria-label="Kommandoer"></div>
 
         <div class="cmd-palette-footer">
           <div class="cmd-palette-hints">
-            <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> Naviger</span>
-            <span><kbd>&crarr;</kbd> Vælg</span>
-            <span><kbd>Esc</kbd> Luk</span>
+            <span><kbd>&uarr;&darr;</kbd> naviger</span>
+            <span><kbd>&crarr;</kbd> vælg</span>
+            <span><kbd>Esc</kbd> luk</span>
           </div>
           <span class="cmd-palette-shortcut-note">${escapeHtml(shortcutLabel)}</span>
         </div>
@@ -277,7 +347,6 @@ export function initCommandPalette() {
 
     input = overlay.querySelector('.cmd-palette-input');
     listEl = overlay.querySelector('.cmd-palette-list');
-    feedbackEl = overlay.querySelector('.cmd-palette-feedback');
 
     overlay.addEventListener('click', (event) => {
       if (event.target === overlay || event.target.closest('[data-cmd-close]')) {
@@ -331,20 +400,6 @@ export function initCommandPalette() {
     return overlay;
   }
 
-  function showFeedback(message) {
-    if (!feedbackEl) return;
-    if (feedbackTimer) window.clearTimeout(feedbackTimer);
-    feedbackEl.textContent = message;
-    feedbackEl.classList.remove('hidden');
-  }
-
-  function hideFeedback() {
-    if (!feedbackEl) return;
-    if (feedbackTimer) window.clearTimeout(feedbackTimer);
-    feedbackEl.classList.add('hidden');
-    feedbackEl.textContent = '';
-  }
-
   function renderList(query = '') {
     if (!listEl) return;
 
@@ -381,6 +436,10 @@ export function initCommandPalette() {
       parts.push(`<div class="cmd-palette-group-label">${escapeHtml(groupName)}</div>`);
       items.forEach(({ cmd, idx }) => {
         const isActive = idx === activeIndex;
+        const badgeHtml = cmd.badge
+          ? `<span class="sound-status-pill" data-active="${Boolean(cmd.badgeActive)}">${escapeHtml(cmd.badge)}</span>`
+          : `<span class="cmd-palette-item-enter" aria-hidden="true">&crarr;</span>`;
+
         parts.push(`
           <button
             type="button"
@@ -395,7 +454,7 @@ export function initCommandPalette() {
               <span class="cmd-palette-item-label">${escapeHtml(cmd.label)}</span>
               <span class="cmd-palette-item-hint">${escapeHtml(cmd.hint)}</span>
             </span>
-            <span class="cmd-palette-item-enter" aria-hidden="true">&crarr;</span>
+            ${badgeHtml}
           </button>
         `);
       });
@@ -442,7 +501,6 @@ export function initCommandPalette() {
 
     previousFocus = document.activeElement;
     ensureModal();
-    hideFeedback();
     activeIndex = 0;
     input.value = '';
     renderList('');
@@ -450,7 +508,6 @@ export function initCommandPalette() {
     isOpen = true;
     lockScroll();
     overlay.style.display = 'flex';
-    // Force reflow so CSS transition plays cleanly
     void overlay.offsetWidth;
     overlay.dataset.open = 'true';
     playUiTick(660, 0.025);
@@ -477,25 +534,14 @@ export function initCommandPalette() {
     }
   }
 
-  async function executeCommand(idx) {
+  function executeCommand(idx) {
     const cmd = filteredCommands[idx];
     if (!cmd) return;
 
     playUiTick(700, 0.028);
-
-    if (cmd.keepOpenBriefly) {
-      await cmd.run({ showFeedback });
-      if (feedbackTimer) window.clearTimeout(feedbackTimer);
-      feedbackTimer = window.setTimeout(() => {
-        close();
-      }, 950);
-      return;
-    }
-
     close({ restoreFocus: false });
-    // Wait one tick so Lenis is started again before smooth-scroll jumps
     window.requestAnimationFrame(() => {
-      cmd.run({ showFeedback });
+      cmd.run();
     });
   }
 
@@ -511,7 +557,6 @@ export function initCommandPalette() {
           target.tagName === 'TEXTAREA' ||
           target.isContentEditable);
 
-      // Ignore Ctrl/Cmd+K inside inputs/textareas UNLESS it's our own palette input
       if (isFormField && target !== input) return;
 
       event.preventDefault();
@@ -533,24 +578,29 @@ export function initCommandPalette() {
     open();
   }
 
+  function handleSoundChanged() {
+    if (isOpen && input) {
+      renderList(input.value);
+    }
+  }
+
   document.addEventListener('keydown', handleGlobalKeydown);
-  triggerBtn?.addEventListener('click', handleTriggerClick);
+  studioCmdBtn?.addEventListener('click', handleTriggerClick);
+  window.addEventListener('portfolio:sound-changed', handleSoundChanged);
 
   return {
     open,
     close,
     destroy() {
       document.removeEventListener('keydown', handleGlobalKeydown);
-      triggerBtn?.removeEventListener('click', handleTriggerClick);
-      if (feedbackTimer) window.clearTimeout(feedbackTimer);
+      studioCmdBtn?.removeEventListener('click', handleTriggerClick);
+      window.removeEventListener('portfolio:sound-changed', handleSoundChanged);
       if (closeTimer) window.clearTimeout(closeTimer);
       if (isOpen) {
         unlockScroll();
       }
       overlay?.remove();
-      triggerBtn?.remove();
       overlay = null;
-      triggerBtn = null;
     },
   };
 }

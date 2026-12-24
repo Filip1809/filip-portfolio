@@ -13,6 +13,10 @@ const REDUCED_MOTION = () =>
   typeof window !== 'undefined' &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+const CAN_HOVER = () =>
+  typeof window !== 'undefined' &&
+  window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
 /**
  * 1. Ultra-subtle inline-SVG film grain overlay
  */
@@ -54,7 +58,6 @@ export function initSplitTextHero() {
 
   return new Promise((resolve) => {
     const startReveal = () => {
-      // Ensure element itself is visible before splitting so opacity stays crisp
       gsap.set(headline, { opacity: 1, y: 0, clearProps: 'transform' });
 
       const split = SplitText.create(headline, {
@@ -131,7 +134,6 @@ function wrapStatementPhrase(container, phraseWords) {
     return null;
   }
 
-  // Fallback when scrollRevealText didn't run (e.g., reduced motion)
   const targetText = phraseWords.join(' ');
   const fullText = container.textContent || '';
   const idx = fullText.toLowerCase().indexOf(targetText.toLowerCase());
@@ -152,39 +154,53 @@ function wrapStatementPhrase(container, phraseWords) {
 }
 
 /**
- * 3. Hand-drawn rough-notation accents:
- *    - Hero `regneark` word (drawn ONLY after SplitText promise resolves)
- *    - `#statement` key phrase (`uden faste abonnementer.`) triggered via ScrollTrigger
+ * 3. Hand-drawn rough-notation accents with debounced resize refresh:
+ *    - Hero `regneark` word (Cobalt #5A8DF2, drawn after SplitText resolves)
+ *    - `#statement` key phrase (`uden faste abonnementer.`) in restrained Emerald (#34D399)
  */
 export function initRoughNotation(heroRevealPromise = Promise.resolve(false)) {
   if (typeof window === 'undefined' || !EXPERIMENTS.roughNotation) return null;
 
   const reduced = REDUCED_MOTION();
-  const annotations = [];
+  const entries = [];
   const triggers = [];
+  let resizeTimer = null;
+  let lastWidth = window.innerWidth;
+
+  function createAndRegister(el, options, showImmediately) {
+    const instance = annotate(el, options);
+    const entry = { el, options, instance, shown: false };
+    entries.push(entry);
+    if (showImmediately) {
+      entry.shown = true;
+      instance.show();
+    }
+    return entry;
+  }
 
   // Hero underline: wait until SplitText has finished splitting & animating
   heroRevealPromise.then(() => {
     const heroEm = document.querySelector('#top .hero-sentence-headline em');
     if (!heroEm) return;
 
-    // Wait one extra frame so final layout/bounding box is settled
     window.requestAnimationFrame(() => {
-      const heroAnnotation = annotate(heroEm, {
-        type: 'underline',
-        color: '#5A8DF2',
-        strokeWidth: 2.2,
-        padding: 3,
-        iterations: 2,
-        animate: !reduced,
-        animationDuration: 680,
-      });
-      annotations.push(heroAnnotation);
-      heroAnnotation.show();
+      createAndRegister(
+        heroEm,
+        {
+          type: 'underline',
+          color: '#5A8DF2',
+          strokeWidth: 2.2,
+          padding: 3,
+          iterations: 2,
+          animate: !reduced,
+          animationDuration: 680,
+        },
+        true
+      );
     });
   });
 
-  // Statement underline: triggered when scrolled into view
+  // Statement underline: restrained Emerald (#34D399) to echo the studio's live status accent
   const statementText = document.querySelector('#statement [data-scroll-reveal-text]');
   if (statementText) {
     const phraseTarget = wrapStatementPhrase(statementText, [
@@ -194,26 +210,30 @@ export function initRoughNotation(heroRevealPromise = Promise.resolve(false)) {
     ]);
 
     if (phraseTarget) {
-      const statementAnnotation = annotate(phraseTarget, {
-        type: 'underline',
-        color: '#5A8DF2',
-        strokeWidth: 2,
-        padding: 2,
-        iterations: 2,
-        animate: !reduced,
-        animationDuration: 760,
-      });
-      annotations.push(statementAnnotation);
+      const statementEntry = createAndRegister(
+        phraseTarget,
+        {
+          type: 'underline',
+          color: '#34D399',
+          strokeWidth: 2,
+          padding: 2,
+          iterations: 2,
+          animate: !reduced,
+          animationDuration: 760,
+        },
+        reduced
+      );
 
-      if (reduced) {
-        statementAnnotation.show();
-      } else {
+      if (!reduced) {
         const trigger = ScrollTrigger.create({
           trigger: statementText,
           start: 'top 62%',
           once: true,
           onEnter: () => {
-            statementAnnotation.show();
+            if (!statementEntry.shown) {
+              statementEntry.shown = true;
+              statementEntry.instance.show();
+            }
           },
         });
         triggers.push(trigger);
@@ -221,23 +241,54 @@ export function initRoughNotation(heroRevealPromise = Promise.resolve(false)) {
     }
   }
 
+  // Debounced resize refresh so rough-notation SVGs stay aligned across breakpoints
+  function handleResize() {
+    const currentWidth = window.innerWidth;
+    if (Math.abs(currentWidth - lastWidth) < 2) return;
+    lastWidth = currentWidth;
+
+    if (resizeTimer) window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      entries.forEach((entry) => {
+        if (!entry.shown || !document.body.contains(entry.el)) return;
+        entry.instance?.remove();
+        entry.instance = annotate(entry.el, {
+          ...entry.options,
+          animate: false,
+        });
+        entry.instance.show();
+      });
+    }, 180);
+  }
+
+  window.addEventListener('resize', handleResize, { passive: true });
+
   return {
     destroy() {
+      window.removeEventListener('resize', handleResize);
+      if (resizeTimer) window.clearTimeout(resizeTimer);
       triggers.forEach((st) => st.kill());
-      annotations.forEach((a) => a.remove());
+      entries.forEach((entry) => entry.instance?.remove());
     },
   };
 }
 
 /**
- * Helper to wrap an element's children in the required Atropos 3D structure.
+ * 4. Multi-layer 4-layer 3D depth with Atropos on #om-mig Editorial Portrait ONLY.
+ *    (Skovbryn Gårdbutik stays crisp, flat, and unified with Damsgaard Galloway.)
  */
-function wrapElementWithAtropos(hostEl, extraClass = '') {
-  if (!hostEl) return null;
-  if (hostEl.querySelector(':scope > .wow-atropos-stage')) return null;
+export function initAtroposDepth() {
+  if (typeof window === 'undefined' || !EXPERIMENTS.atroposDepth || REDUCED_MOTION()) {
+    return null;
+  }
 
-  const wrapper = document.createElement('div');
-  wrapper.className = `atropos wow-atropos ${extraClass}`.trim();
+  const portraitCard = document.querySelector('[data-editorial-portrait]');
+  if (!portraitCard || portraitCard.dataset.atroposMounted === 'true') {
+    return null;
+  }
+
+  const outer = document.createElement('div');
+  outer.className = 'atropos wow-atropos wow-atropos-portrait';
 
   const scale = document.createElement('div');
   scale.className = 'atropos-scale';
@@ -246,115 +297,168 @@ function wrapElementWithAtropos(hostEl, extraClass = '') {
   rotate.className = 'atropos-rotate';
 
   const inner = document.createElement('div');
-  inner.className = 'atropos-inner';
+  inner.className = 'atropos-inner wow-atropos-portrait-inner';
 
-  while (hostEl.firstChild) {
-    inner.appendChild(hostEl.firstChild);
-  }
-
+  portraitCard.parentNode.insertBefore(outer, portraitCard);
+  portraitCard.classList.add('wow-portrait-inside-atropos');
+  inner.appendChild(portraitCard);
   rotate.appendChild(inner);
   scale.appendChild(rotate);
-  wrapper.appendChild(scale);
+  outer.appendChild(scale);
 
-  hostEl.appendChild(wrapper);
-  hostEl.dataset.atroposMounted = 'true';
+  portraitCard.dataset.atroposMounted = 'true';
 
-  const instance = Atropos({
-    el: wrapper,
+  const portraitInstance = Atropos({
+    el: outer,
     activeOffset: 24,
     shadow: false,
     highlight: true,
-    rotateXMax: 8,
-    rotateYMax: 8,
-    duration: 360,
+    rotateXMax: 10,
+    rotateYMax: 10,
+    duration: 380,
   });
-
-  return instance;
-}
-
-/**
- * 4. Multi-layer 3D depth with Atropos on:
- *    - #om-mig Editorial Portrait
- *    - Skovbryn Gårdbutik media preview stage (NOT Damsgaard Galloway's Before/After slider)
- */
-export function initAtroposDepth() {
-  if (typeof window === 'undefined' || !EXPERIMENTS.atroposDepth || REDUCED_MOTION()) {
-    return null;
-  }
-
-  const instances = [];
-  let skovbrynInstance = null;
-
-  // 1) #om-mig Editorial Portrait
-  const portraitCard = document.querySelector('[data-editorial-portrait]');
-  if (portraitCard && portraitCard.dataset.atroposMounted !== 'true') {
-    const outer = document.createElement('div');
-    outer.className = 'atropos wow-atropos wow-atropos-portrait';
-
-    const scale = document.createElement('div');
-    scale.className = 'atropos-scale';
-
-    const rotate = document.createElement('div');
-    rotate.className = 'atropos-rotate';
-
-    const inner = document.createElement('div');
-    inner.className = 'atropos-inner wow-atropos-portrait-inner';
-
-    portraitCard.parentNode.insertBefore(outer, portraitCard);
-    portraitCard.classList.add('wow-portrait-inside-atropos');
-    inner.appendChild(portraitCard);
-    rotate.appendChild(inner);
-    scale.appendChild(rotate);
-    outer.appendChild(scale);
-
-    portraitCard.dataset.atroposMounted = 'true';
-
-    const portraitInstance = Atropos({
-      el: outer,
-      activeOffset: 20,
-      shadow: false,
-      highlight: true,
-      rotateXMax: 8,
-      rotateYMax: 8,
-      duration: 380,
-    });
-    instances.push(portraitInstance);
-  }
-
-  // 2) Skovbryn Gårdbutik preview stage ONLY (never wrap Damsgaard Galloway Before/After slider)
-  const skovbrynStage = document.querySelector('#project-stage-skovbryn-gaardbutik');
-  let skovbrynObserver = null;
-
-  function mountSkovbryn() {
-    if (!skovbrynStage) return;
-    if (skovbrynStage.querySelector(':scope > .wow-atropos-stage')) return;
-    skovbrynInstance?.destroy?.();
-    skovbrynInstance = wrapElementWithAtropos(skovbrynStage, 'wow-atropos-stage');
-  }
-
-  if (skovbrynStage) {
-    mountSkovbryn();
-    skovbrynObserver = new MutationObserver(() => {
-      if (!skovbrynStage.querySelector(':scope > .wow-atropos-stage')) {
-        mountSkovbryn();
-      }
-    });
-    skovbrynObserver.observe(skovbrynStage, { childList: true });
-  }
 
   return {
     destroy() {
-      skovbrynObserver?.disconnect();
-      skovbrynInstance?.destroy?.();
-      instances.forEach((inst) => inst?.destroy?.());
+      portraitInstance?.destroy?.();
     },
   };
 }
 
 /**
- * 5. Fast numeric ScrambleText decode for step counters (`01 / 04` -> `04 / 04`).
- * Falls back to instant text swap when `EXPERIMENTS.scrambleText` is false or
- * `prefers-reduced-motion: reduce` is active.
+ * 5. Cursor-following subtle radial Cobalt sheen (~6% opacity) on main dark cards.
+ *    Desktop `@media (hover: hover)` only; rAF-throttled.
+ */
+export function initCardSpotlight() {
+  if (typeof window === 'undefined' || !EXPERIMENTS.cardSpotlight || !CAN_HOVER()) {
+    return null;
+  }
+
+  const selector = [
+    '#ydelser .qa-card',
+    '#arbejde .showcase-frame',
+    '#arbejde .project-meta-card',
+    '#tilgang .wb-stage',
+    '#om-mig .about-bento-card',
+    '#kontakt .contact-card-shell',
+  ].join(', ');
+
+  const cards = Array.from(document.querySelectorAll(selector));
+  if (!cards.length) return null;
+
+  const cleanups = [];
+
+  cards.forEach((card) => {
+    card.dataset.cardSpotlight = 'true';
+    let rafId = 0;
+    let pendingX = 0;
+    let pendingY = 0;
+
+    function handleMove(event) {
+      pendingX = event.clientX;
+      pendingY = event.clientY;
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${(pendingX - rect.left).toFixed(1)}px`);
+        card.style.setProperty('--mouse-y', `${(pendingY - rect.top).toFixed(1)}px`);
+        rafId = 0;
+      });
+    }
+
+    function handleEnter() {
+      card.dataset.spotlightHover = 'true';
+    }
+
+    function handleLeave() {
+      delete card.dataset.spotlightHover;
+    }
+
+    card.addEventListener('pointermove', handleMove, { passive: true });
+    card.addEventListener('pointerenter', handleEnter, { passive: true });
+    card.addEventListener('pointerleave', handleLeave, { passive: true });
+
+    cleanups.push(() => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      card.removeEventListener('pointermove', handleMove);
+      card.removeEventListener('pointerenter', handleEnter);
+      card.removeEventListener('pointerleave', handleLeave);
+      delete card.dataset.cardSpotlight;
+      delete card.dataset.spotlightHover;
+    });
+  });
+
+  return {
+    destroy() {
+      cleanups.forEach((fn) => fn());
+    },
+  };
+}
+
+/**
+ * 6. Subtle springy 5px GSAP quickTo magnetic pull on primary Hero & #kontakt CTAs.
+ *    Desktop `@media (hover: hover)` only; skipped under prefers-reduced-motion.
+ */
+export function initMagneticCta() {
+  if (
+    typeof window === 'undefined' ||
+    !EXPERIMENTS.magneticCta ||
+    !CAN_HOVER() ||
+    REDUCED_MOTION()
+  ) {
+    return null;
+  }
+
+  const MAX_PULL = 5;
+  const targets = Array.from(
+    document.querySelectorAll('#top .btn-primary, #kontakt [data-contact-submit]')
+  );
+  if (!targets.length) return null;
+
+  const cleanups = [];
+
+  targets.forEach((el) => {
+    const xTo = gsap.quickTo(el, 'x', { duration: 0.36, ease: 'power3.out' });
+    const yTo = gsap.quickTo(el, 'y', { duration: 0.36, ease: 'power3.out' });
+
+    function handleMove(event) {
+      const rect = el.getBoundingClientRect();
+      const relX = (event.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+      const relY = (event.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+      xTo(Math.max(-MAX_PULL, Math.min(MAX_PULL, relX * MAX_PULL)));
+      yTo(Math.max(-MAX_PULL, Math.min(MAX_PULL, relY * MAX_PULL)));
+    }
+
+    function handleLeave() {
+      gsap.to(el, {
+        x: 0,
+        y: 0,
+        duration: 0.45,
+        ease: 'elastic.out(1, 0.5)',
+        overwrite: true,
+      });
+    }
+
+    el.addEventListener('pointermove', handleMove, { passive: true });
+    el.addEventListener('pointerleave', handleLeave, { passive: true });
+
+    cleanups.push(() => {
+      el.removeEventListener('pointermove', handleMove);
+      el.removeEventListener('pointerleave', handleLeave);
+      gsap.set(el, { clearProps: 'x,y' });
+    });
+  });
+
+  return {
+    destroy() {
+      cleanups.forEach((fn) => fn());
+    },
+  };
+}
+
+/**
+ * Dormant helper: Fast numeric ScrambleText decode for step counters (`01 / 04` -> `04 / 04`).
+ * Kept intact in wowEffects.js for potential future reuse (detached from #ydelser / #tilgang).
  */
 export function scrambleStepCounter(el, nextText) {
   if (!el) return;

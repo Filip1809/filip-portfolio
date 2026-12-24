@@ -10,16 +10,18 @@ export const EXPERIMENTS = {
   webglHero: true,
   /** GSAP SplitText masked upward reveal on the Hero headline */
   splitTextHero: true,
-  /** Hand-drawn rough-notation Cobalt accents on Hero keyword & #statement phrase */
+  /** Hand-drawn rough-notation accents on Hero keyword & #statement phrase */
   roughNotation: true,
-  /** Multi-layer 3D depth with Atropos on #om-mig portrait & Skovbryn preview stage */
+  /** Multi-layer 4-layer 3D depth with Atropos on #om-mig portrait */
   atroposDepth: true,
 
-  // Batch 2
-  /** Minimalist dark-mode 3D WebGL globe with COBE in #kontakt */
+  // Batch 2 & Polish
+  /** Minimalist dark-mode 3D WebGL globe with COBE and live Danish clock in #kontakt */
   cobeGlobe: true,
   /** Keyboard-first Ctrl+K / ⌘K command palette modal */
   commandPalette: true,
-  /** Fast numeric ScrambleTextPlugin decode on #ydelser and #tilgang step counters */
-  scrambleText: true,
+  /** Cursor-following subtle radial Cobalt sheen on main dark cards (desktop hover only) */
+  cardSpotlight: true,
+  /** Subtle 5px GSAP quickTo magnetic pull on primary Hero & #kontakt CTAs (desktop hover only) */
+  magneticCta: true,
 };

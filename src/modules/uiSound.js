@@ -61,7 +61,16 @@ export function initUiSound() {
       const onIcon = btn.querySelector('[data-sound-icon="on"]');
       if (offIcon) offIcon.classList.toggle('hidden', enabled);
       if (onIcon) onIcon.classList.toggle('hidden', !enabled);
+      const statusPill = btn.querySelector('[data-sound-status]');
+      if (statusPill) {
+        statusPill.textContent = enabled ? 'Til' : 'Fra';
+        statusPill.dataset.active = String(enabled);
+      }
     });
+    window.__portfolioSoundEnabled = enabled;
+    window.dispatchEvent(
+      new CustomEvent('portfolio:sound-changed', { detail: { enabled } })
+    );
   }
 
   function handleClick(event) {
