@@ -1574,11 +1574,10 @@ function renderContactChapter() {
                 </div>
               </dl>
 
-              <!-- Tydelige sociale links + live dansk ur ved siden af COBE-globussen -->
+              <!-- Tydelige sociale links ved siden af COBE-globussen -->
               <div class="mt-6 flex flex-wrap items-center gap-2.5">
                 ${secondarySocials}
               </div>
-              <div data-module-slot="contact-clock" class="mt-4"></div>
             </div>
 
             <!-- Højre: Stilren 3-felters kontaktformular klar til Formspree / Web3Forms -->

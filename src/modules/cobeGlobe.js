@@ -1,6 +1,5 @@
 import createGlobe from 'cobe';
 import { EXPERIMENTS } from '../config/experiments.js';
-import { mountDanishClockPill } from './numberFlowWidgets.js';
 
 const DENMARK_COORDS = [56.2639, 9.5018];
 
@@ -63,9 +62,6 @@ export function initCobeGlobe() {
   stage.appendChild(canvas);
 
   slot.appendChild(stage);
-
-  const clockSlot = document.querySelector('[data-module-slot="contact-clock"]');
-  const clockHandle = clockSlot ? mountDanishClockPill(clockSlot) : null;
 
   let globe = null;
   let rafId = null;
@@ -323,7 +319,6 @@ export function initCobeGlobe() {
       window.removeEventListener('pointercancel', handlePointerUp);
       globe?.destroy();
       globe = null;
-      clockHandle?.destroy();
       stage.remove();
     },
   };
