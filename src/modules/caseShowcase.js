@@ -1,8 +1,4 @@
-import gsap from 'gsap';
-import { Flip } from 'gsap/Flip';
 import { escapeHtml } from '../core/utils.js';
-
-gsap.registerPlugin(Flip);
 
 function createBeforeAfterMarkup(beforeSrc, afterSrc, projectTitle) {
   return `
@@ -90,7 +86,6 @@ function attachSliderBehavior(slider) {
   }
 
   viewport.addEventListener('pointerdown', (event) => {
-    // Kun primær knap / touch
     if (event.pointerType === 'mouse' && event.button !== 0) return;
     dragging = true;
     try {
@@ -173,79 +168,24 @@ export function initCaseShowcase() {
     observer.observe(workStack, { childList: true, subtree: true });
   }
 
-  // Aktiv markering i projekt-hop-bjælken og #om-mig vinkel-switcher (med GSAP Flip pill & height morph)
-  function ensureAboutFlipIndicator(switcher) {
-    const tablist = switcher?.querySelector('[role="tablist"]');
-    if (!tablist) return null;
-    let indicator = tablist.querySelector('[data-about-flip-pill]');
-    if (!indicator) {
-      indicator = document.createElement('span');
-      indicator.className = 'about-flip-pill';
-      indicator.dataset.aboutFlipPill = 'true';
-      indicator.setAttribute('aria-hidden', 'true');
-      const activeTab = tablist.querySelector('[data-active="true"]') || tablist.firstElementChild;
-      if (activeTab) {
-        activeTab.appendChild(indicator);
-      }
-    }
-    return indicator;
-  }
-
-  const initialAboutSwitcher = document.querySelector('[data-about-switcher]');
-  if (initialAboutSwitcher) {
-    ensureAboutFlipIndicator(initialAboutSwitcher);
-  }
-
+  // Rolig underline-tab switcher i #om-mig
   function selectAboutTab(tabId) {
     const switcher = document.querySelector('[data-about-switcher]');
     if (!switcher) return;
-
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const useFlip = !prefersReduced;
-    const indicator = ensureAboutFlipIndicator(switcher);
-    const flipState = useFlip && indicator ? Flip.getState(indicator) : null;
-    const heightBefore = useFlip ? switcher.offsetHeight : 0;
 
     switcher.querySelectorAll('[data-action="select-about-tab"]').forEach((btn) => {
       const isActive = btn.dataset.aboutTab === tabId;
       btn.dataset.active = String(isActive);
       btn.setAttribute('aria-selected', String(isActive));
       btn.setAttribute('tabindex', isActive ? '0' : '-1');
-      if (isActive && indicator && indicator.parentNode !== btn) {
-        btn.appendChild(indicator);
-      }
     });
     switcher.querySelectorAll('[data-about-panel]').forEach((panel) => {
       const isActive = panel.dataset.aboutPanel === tabId;
       panel.classList.toggle('hidden', !isActive);
     });
-
-    if (flipState) {
-      Flip.from(flipState, {
-        duration: 0.34,
-        ease: 'power3.out',
-        absolute: false,
-      });
-    }
-
-    if (useFlip && heightBefore > 0) {
-      const heightAfter = switcher.offsetHeight;
-      if (Math.abs(heightAfter - heightBefore) > 2) {
-        gsap.fromTo(
-          switcher,
-          { height: heightBefore },
-          {
-            height: heightAfter,
-            duration: 0.32,
-            ease: 'power2.out',
-            clearProps: 'height',
-          }
-        );
-      }
-    }
   }
 
-  function handleJumpClick(event) {
+  function handleClick(event) {
     const aboutTabBtn = event.target.closest('[data-action="select-about-tab"]');
     if (aboutTabBtn && aboutTabBtn.dataset.aboutTab) {
       selectAboutTab(aboutTabBtn.dataset.aboutTab);
@@ -279,13 +219,13 @@ export function initCaseShowcase() {
     }
   }
 
-  document.addEventListener('click', handleJumpClick);
+  document.addEventListener('click', handleClick);
   document.addEventListener('keydown', handleAboutTabKeydown);
 
   return {
     destroy() {
       observer?.disconnect();
-      document.removeEventListener('click', handleJumpClick);
+      document.removeEventListener('click', handleClick);
       document.removeEventListener('keydown', handleAboutTabKeydown);
     },
   };

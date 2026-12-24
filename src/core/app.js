@@ -187,7 +187,10 @@ export function initCore(root) {
   function syncProjectViewUI(projectId, nextIndex) {
     const project = projects.find((item) => item.id === projectId);
     if (!project || !Array.isArray(project.views)) return;
-    if (nextIndex < 0 || nextIndex >= project.views.length) return;
+    const flatSlides = project.views.flatMap((view) =>
+      Array.isArray(view.slides) && view.slides.length > 0 ? view.slides : [view]
+    );
+    if (nextIndex < 0 || nextIndex >= flatSlides.length) return;
     if ((state.viewByProject[projectId] || 0) === nextIndex) return;
 
     state.viewByProject[projectId] = nextIndex;
