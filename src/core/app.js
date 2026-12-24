@@ -3,8 +3,8 @@ import { CONTACT_CONFIG } from './site.js';
 import { renderHeader } from './header.js';
 import {
   renderChapters,
-  renderFeaturedStageContent,
-  renderSecondaryStageContent,
+  renderBeatsStageContent,
+  renderViewsStageContent,
 } from './chapters.js';
 import { renderProcessModal } from './modal.js';
 
@@ -12,15 +12,15 @@ const SLIDE_DURATION_MS = 4000;
 
 export function initCore(root) {
   const projects = Array.isArray(projectsData) ? projectsData : [];
-  const featuredProject = projects.find((item) => item.featured) || projects[0];
+  const modalRoot = document.querySelector('#modal-root');
   const prefersReducedMotion =
     typeof window !== 'undefined' &&
     window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
   const state = {
     mobileMenuOpen: false,
-    activeBeatIndex: 0,
-    secondaryViewByProject: {},
+    beatByProject: {},
+    viewByProject: {},
     activeProcessProjectId: null,
   };
 
@@ -65,6 +65,31 @@ export function initCore(root) {
       let lastTick = performance.now();
       let rafId = null;
 
+      function syncPauseButton() {
+        container.dataset.paused = String(paused);
+        const btn = container.querySelector('[data-action="toggle-showcase-pause"]');
+        if (!btn) return;
+
+        btn.setAttribute('aria-pressed', String(paused));
+        btn.setAttribute(
+          'aria-label',
+          paused ? 'Genoptag billedserien' : 'Sæt billedserien på pause'
+        );
+
+        const iconEl = btn.querySelector('[data-pause-icon]');
+        const textEl = btn.querySelector('[data-pause-text]');
+
+        if (iconEl) {
+          iconEl.innerHTML = paused
+            ? '<span class="block h-0 w-0 border-y-[4px] border-y-transparent border-l-[6px] border-l-current"></span>'
+            : '<span class="block h-2 w-[2px] bg-current"></span><span class="block h-2 w-[2px] bg-current"></span>';
+        }
+
+        if (textEl) {
+          textEl.textContent = paused ? 'Afspil' : 'Pause';
+        }
+      }
+
       function applySlide(nextIndex) {
         currentIndex = ((nextIndex % slideCount) + slideCount) % slideCount;
         elapsed = 0;
@@ -87,11 +112,15 @@ export function initCore(root) {
           if (idx < currentIndex) {
             bar.dataset.state = 'done';
           } else if (idx === currentIndex) {
-            bar.dataset.state = 'pending';
-            if (fill) {
-              void fill.offsetWidth;
+            if (paused) {
+              bar.dataset.state = 'paused-active';
+            } else {
+              bar.dataset.state = 'pending';
+              if (fill) {
+                void fill.offsetWidth;
+              }
+              bar.dataset.state = 'active';
             }
-            bar.dataset.state = 'active';
           } else {
             bar.dataset.state = 'pending';
           }
@@ -114,6 +143,27 @@ export function initCore(root) {
         }
       }
 
+      function togglePause() {
+        paused = !paused;
+        syncPauseButton();
+
+        if (!paused) {
+          lastTick = performance.now();
+          const activeBar = container.querySelector(
+            `.showcase-bar[data-slide-index="${currentIndex}"]`
+          );
+          if (activeBar && activeBar.dataset.state === 'paused-active') {
+            elapsed = 0;
+            const fill = activeBar.querySelector('.showcase-bar-fill');
+            activeBar.dataset.state = 'pending';
+            if (fill) {
+              void fill.offsetWidth;
+            }
+            activeBar.dataset.state = 'active';
+          }
+        }
+      }
+
       function tick(now) {
         if (!document.body.contains(container)) {
           destroy();
@@ -131,28 +181,12 @@ export function initCore(root) {
         rafId = window.requestAnimationFrame(tick);
       }
 
-      function handleEnter() {
-        paused = true;
-        container.dataset.paused = 'true';
-      }
-
-      function handleLeave() {
-        paused = false;
-        lastTick = performance.now();
-        container.dataset.paused = 'false';
-      }
-
       function destroy() {
         if (rafId !== null) {
           window.cancelAnimationFrame(rafId);
           rafId = null;
         }
-        container.removeEventListener('mouseenter', handleEnter);
-        container.removeEventListener('mouseleave', handleLeave);
       }
-
-      container.addEventListener('mouseenter', handleEnter);
-      container.addEventListener('mouseleave', handleLeave);
 
       if (!prefersReducedMotion) {
         rafId = window.requestAnimationFrame(tick);
@@ -160,6 +194,7 @@ export function initCore(root) {
 
       showcaseControllers.set(id, {
         goTo: applySlide,
+        togglePause,
         destroy,
       });
     });
@@ -196,44 +231,75 @@ export function initCore(root) {
     }
   }
 
-  function syncActiveBeatUI(nextIndex) {
-    if (!featuredProject || !Array.isArray(featuredProject.beats)) return;
-    if (nextIndex < 0 || nextIndex >= featuredProject.beats.length) return;
-    if (state.activeBeatIndex === nextIndex) return;
+  function syncMobileMenuUI(restoreScroll = true) {
+    const overlay = root.querySelector('#mobile-overlay');
+    const toggleBtn = root.querySelector('[data-action="toggle-mobile-menu"]');
 
-    state.activeBeatIndex = nextIndex;
-
-    root.querySelectorAll('[data-story-beat]').forEach((el) => {
-      const idx = Number(el.dataset.storyBeat);
-      const isActive = idx === state.activeBeatIndex;
-      el.dataset.active = String(isActive);
-
-      const button = el.querySelector('button[data-action="select-beat"]');
-      if (button) {
-        button.setAttribute('aria-pressed', String(isActive));
+    if (overlay) {
+      overlay.dataset.open = String(state.mobileMenuOpen);
+      overlay.setAttribute('aria-hidden', String(!state.mobileMenuOpen));
+      if (state.mobileMenuOpen) {
+        overlay.removeAttribute('inert');
+      } else {
+        overlay.setAttribute('inert', '');
       }
-    });
+    }
 
-    const stage = root.querySelector('#featured-stage');
+    if (toggleBtn) {
+      toggleBtn.setAttribute('aria-expanded', String(state.mobileMenuOpen));
+    }
+
+    syncScrollLock(restoreScroll);
+  }
+
+  function renderModal(restoreScroll = true) {
+    if (!modalRoot) return;
+    const processProject = projects.find((item) => item.id === state.activeProcessProjectId);
+    modalRoot.innerHTML = renderProcessModal(processProject);
+    syncScrollLock(restoreScroll);
+  }
+
+  function syncProjectBeatUI(projectId, nextIndex) {
+    const project = projects.find((item) => item.id === projectId);
+    if (!project || !Array.isArray(project.beats)) return;
+    if (nextIndex < 0 || nextIndex >= project.beats.length) return;
+    if ((state.beatByProject[projectId] || 0) === nextIndex) return;
+
+    state.beatByProject[projectId] = nextIndex;
+
+    root
+      .querySelectorAll(`[data-story-beat][data-project-id="${projectId}"]`)
+      .forEach((el) => {
+        const idx = Number(el.dataset.storyBeat);
+        const isActive = idx === nextIndex;
+        el.dataset.active = String(isActive);
+
+        const button = el.querySelector('button[data-action="select-beat"]');
+        if (button) {
+          button.setAttribute('aria-pressed', String(isActive));
+        }
+      });
+
+    const stage = root.querySelector(`[data-project-stage="${projectId}"]`);
     if (stage) {
       clearShowcaseTimers(stage);
-      stage.innerHTML = renderFeaturedStageContent(featuredProject, state.activeBeatIndex);
+      stage.innerHTML = renderBeatsStageContent(project, nextIndex);
       setupShowcases(stage);
     }
   }
 
-  function syncSecondaryViewUI(projectId, nextIndex) {
+  function syncProjectViewUI(projectId, nextIndex) {
     const project = projects.find((item) => item.id === projectId);
     if (!project || !Array.isArray(project.views)) return;
     if (nextIndex < 0 || nextIndex >= project.views.length) return;
-    if ((state.secondaryViewByProject[projectId] || 0) === nextIndex) return;
+    if ((state.viewByProject[projectId] || 0) === nextIndex) return;
 
-    state.secondaryViewByProject[projectId] = nextIndex;
+    state.viewByProject[projectId] = nextIndex;
 
-    const stage = root.querySelector(`#secondary-stage-${projectId}`);
+    const stage = root.querySelector(`[data-project-stage="${projectId}"]`);
     if (stage) {
       clearShowcaseTimers(stage);
-      stage.innerHTML = renderSecondaryStageContent(project, nextIndex);
+      stage.innerHTML = renderViewsStageContent(project, nextIndex);
       setupShowcases(stage);
     }
   }
@@ -271,13 +337,28 @@ export function initCore(root) {
       window.clearTimeout(copyResetTimer);
     }
 
-    button.textContent = copied ? 'Kopieret' : email;
-    button.style.borderColor = 'var(--accent)';
+    const originalHtml = button.dataset.originalHtml || button.innerHTML;
+    if (!button.dataset.originalHtml) {
+      button.dataset.originalHtml = originalHtml;
+    }
+
+    if (copied) {
+      button.innerHTML = `
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 8.5l3.2 3.2L13 4.8" />
+        </svg>
+        <span style="color: #34D399;">Kopieret</span>
+      `;
+      button.style.borderColor = 'rgba(52, 211, 153, 0.55)';
+    } else {
+      button.textContent = email;
+      button.style.borderColor = 'var(--accent)';
+    }
     button.style.color = 'var(--ink-primary)';
 
     copyResetTimer = window.setTimeout(() => {
       if (document.body.contains(button)) {
-        button.textContent = 'Kopiér';
+        button.innerHTML = button.dataset.originalHtml;
         button.style.borderColor = '';
         button.style.color = '';
       }
@@ -332,7 +413,6 @@ export function initCore(root) {
       return;
     }
 
-    // Statisk formular-integration (Formspree eller Web3Forms konfigureres i src/core/site.js)
     if (!CONTACT_CONFIG.formEndpoint) {
       setFormFeedback(
         feedbackEl,
@@ -386,19 +466,25 @@ export function initCore(root) {
     }
   }
 
+  function syncHeaderScroll() {
+    const header = root.querySelector('[data-site-header]');
+    if (!header) return;
+    const currentY = lockedScrollY !== null ? lockedScrollY : window.scrollY;
+    header.dataset.scrolled = String(currentY >= 40);
+  }
+
   function render(restoreScroll = true) {
     clearShowcaseTimers(root);
-    const processProject = projects.find((item) => item.id === state.activeProcessProjectId);
 
     root.innerHTML = `
       <div class="min-h-screen bg-[var(--bg-base)] text-[var(--ink-primary)]">
         ${renderHeader(state)}
         ${renderChapters(state, projects)}
-        ${renderProcessModal(processProject)}
       </div>
     `;
 
     syncScrollLock(restoreScroll);
+    syncHeaderScroll();
     setupShowcases(root);
   }
 
@@ -410,15 +496,18 @@ export function initCore(root) {
 
     if (action === 'toggle-mobile-menu') {
       state.mobileMenuOpen = !state.mobileMenuOpen;
-      state.activeProcessProjectId = null;
-      render();
+      if (state.activeProcessProjectId) {
+        state.activeProcessProjectId = null;
+        renderModal(false);
+      }
+      syncMobileMenuUI(true);
       return;
     }
 
     if (action === 'close-mobile-menu') {
       if (state.mobileMenuOpen) {
         state.mobileMenuOpen = false;
-        render();
+        syncMobileMenuUI(true);
       }
       return;
     }
@@ -427,8 +516,11 @@ export function initCore(root) {
       const projectId = trigger.dataset.projectId;
       if (projects.some((item) => item.id === projectId)) {
         state.activeProcessProjectId = projectId;
-        state.mobileMenuOpen = false;
-        render();
+        if (state.mobileMenuOpen) {
+          state.mobileMenuOpen = false;
+          syncMobileMenuUI(false);
+        }
+        renderModal();
       }
       return;
     }
@@ -436,7 +528,7 @@ export function initCore(root) {
     if (action === 'close-process') {
       if (state.activeProcessProjectId) {
         state.activeProcessProjectId = null;
-        render();
+        renderModal(true);
       }
       return;
     }
@@ -448,7 +540,7 @@ export function initCore(root) {
         event.preventDefault();
         if (state.mobileMenuOpen) {
           state.mobileMenuOpen = false;
-          render(true);
+          syncMobileMenuUI(true);
         }
         const freshTarget = document.getElementById(targetId);
         freshTarget?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -457,18 +549,19 @@ export function initCore(root) {
     }
 
     if (action === 'select-beat') {
+      const projectId = trigger.dataset.projectId;
       const nextIndex = Number(trigger.dataset.beatIndex);
-      if (!Number.isNaN(nextIndex)) {
-        syncActiveBeatUI(nextIndex);
+      if (projectId && !Number.isNaN(nextIndex)) {
+        syncProjectBeatUI(projectId, nextIndex);
       }
       return;
     }
 
-    if (action === 'select-secondary-view') {
+    if (action === 'select-project-view') {
       const projectId = trigger.dataset.projectId;
       const nextIndex = Number(trigger.dataset.viewIndex);
       if (projectId && !Number.isNaN(nextIndex)) {
-        syncSecondaryViewUI(projectId, nextIndex);
+        syncProjectViewUI(projectId, nextIndex);
       }
       return;
     }
@@ -483,6 +576,15 @@ export function initCore(root) {
       return;
     }
 
+    if (action === 'toggle-showcase-pause') {
+      const showcaseId = trigger.dataset.showcaseId;
+      const ctrl = showcaseId ? showcaseControllers.get(showcaseId) : null;
+      if (ctrl) {
+        ctrl.togglePause();
+      }
+      return;
+    }
+
     if (action === 'copy-email') {
       handleCopyEmail(trigger);
     }
@@ -493,19 +595,51 @@ export function initCore(root) {
 
     if (state.activeProcessProjectId) {
       state.activeProcessProjectId = null;
-      render();
+      renderModal(true);
       return;
     }
 
     if (state.mobileMenuOpen) {
       state.mobileMenuOpen = false;
-      render();
+      syncMobileMenuUI(true);
+    }
+  }
+
+  function handleProjectStageEvent(event) {
+    const detail = event.detail;
+    if (!detail || !detail.projectId) return;
+
+    const { projectId, stageKind, stageIndex, slideIndex } = detail;
+    const numericStage = Number(stageIndex);
+    const numericSlide = Number(slideIndex);
+
+    if (stageKind === 'beat' && !Number.isNaN(numericStage)) {
+      syncProjectBeatUI(projectId, numericStage);
+      const showcaseId = `project-${projectId}-beat-${numericStage}`;
+      const ctrl = showcaseControllers.get(showcaseId);
+      if (ctrl && !Number.isNaN(numericSlide)) {
+        ctrl.goTo(numericSlide);
+      }
+      return;
+    }
+
+    if (stageKind === 'view' && !Number.isNaN(numericStage)) {
+      syncProjectViewUI(projectId, numericStage);
+      const showcaseId = `project-${projectId}-view-${numericStage}`;
+      const ctrl = showcaseControllers.get(showcaseId);
+      if (ctrl && !Number.isNaN(numericSlide)) {
+        ctrl.goTo(numericSlide);
+      }
     }
   }
 
   root.addEventListener('click', handleClick);
+  modalRoot?.addEventListener('click', handleClick);
   root.addEventListener('submit', handleContactSubmit);
   window.addEventListener('keydown', handleKeydown);
+  window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+  window.addEventListener('portfolio:select-project-stage', handleProjectStageEvent);
 
   render();
+  renderModal(false);
 }

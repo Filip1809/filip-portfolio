@@ -16,7 +16,7 @@ export const SITE_PROFILE = {
   name: 'Filip Damsgaard Johannesen',
   shortName: 'Filip Damsgaard',
   base: 'Danmark',
-  portrait: 'media/filip-portraet.webp',
+  portrait: './media/filip-portraet.webp',
   heroFacts: [
     { label: 'Fokus', value: 'Skræddersyede sider & danske admin-paneler' },
     { label: 'Pris', value: 'Fast pris uden bureau-tillæg' },
