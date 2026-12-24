@@ -20,7 +20,7 @@
   - Løftede flader: `#FFFFFF` / `#EFECE6`
   - Kanter (`1px` hairlines): `#E2DFD7` / `#C9C4B8`
   - Tekst (blæk): `#151618` (primær), `#4E535D` (sekundær), `#737882` (afdæmpet)
-  - Accent (kun én): Deep Nordic Cobalt `#1F4B99` (hover `#183C7D`)
+  - Accent (kun én): Deep Nordic Cobalt `#19345E` (hover `#122647`)
 - **Typografi:** `Plus Jakarta Sans` i sentence case overalt. Brug åbne redaktionelle kolonner og skarpe `1px`-linjer frem for bokse inden i bokse.
 - **Header og Hero:** Fuldbredde sticky header uden flydende pill-kollisioner over skærmbilleder. Asymmetrisk, arbejdsfokuseret Hero med `Damsgaard Galloway` (Før/Efter-slider) placeret direkte over `#ydelser`.
 - **Stier og sprog:**

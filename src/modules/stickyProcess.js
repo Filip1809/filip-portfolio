@@ -41,7 +41,7 @@ export function initStickyProcess() {
         dotEl.classList.toggle('bg-[var(--ink-muted)]', nextSoldOut);
       }
       if (liveBadge) liveBadge.dataset.soldOut = String(nextSoldOut);
-      if (liveBadgeText) liveBadgeText.textContent = nextSoldOut ? 'Udsolgt' : 'Åben nu';
+      if (liveBadgeText) liveBadgeText.textContent = nextSoldOut ? 'Udsolgt' : 'Åben i dag';
 
       flashCmsSaved();
       return;

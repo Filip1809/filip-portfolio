@@ -59,11 +59,11 @@ function renderMediaContent(media, showcaseId) {
           ${slidesMarkup}
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-3 bg-[var(--bg-surface)] px-4 py-3 sm:px-5">
-          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Skift mellem skærmbilleder">
+        <div class="flex items-center justify-between gap-3 bg-[var(--bg-surface)] px-3.5 py-2.5 sm:px-5 sm:py-3">
+          <div class="mobile-subtab-rail" role="group" aria-label="Skift mellem skærmbilleder">
             ${slideTabs}
           </div>
-          <span data-showcase-counter class="text-[11px] font-medium tabular-nums text-[var(--ink-muted)]">01 / ${String(slides.length).padStart(2, '0')}</span>
+          <span data-showcase-counter class="shrink-0 text-[11px] font-medium tabular-nums text-[var(--ink-muted)]">01 / ${String(slides.length).padStart(2, '0')}</span>
         </div>
       </div>
     `;
@@ -91,7 +91,7 @@ function renderOpeningChapter() {
       data-scroll-chapter="opening"
       class="bg-[var(--bg-base)]"
     >
-      <div class="mx-auto max-w-6xl px-5 pt-8 pb-6 sm:px-8 sm:pt-11 sm:pb-8 lg:pt-12 lg:pb-10">
+      <div class="mx-auto max-w-6xl px-5 pt-7 pb-5 sm:px-8 sm:pt-9 sm:pb-6 lg:pt-9 lg:pb-7">
         <div class="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
           <!-- Venstre: Stram, venstrestillet Hero -->
           <div class="lg:col-span-8">
@@ -239,11 +239,11 @@ export function renderViewsStageContent(project, activeViewIndex) {
         />
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-3 bg-[var(--bg-surface)] px-4 py-3 sm:px-5">
-        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Skift mellem visninger på ${escapeHtml(project.title)}">
+      <div class="flex items-center justify-between gap-3 bg-[var(--bg-surface)] px-3.5 py-2.5 sm:px-5 sm:py-3">
+        <div class="mobile-subtab-rail" role="group" aria-label="Skift mellem visninger på ${escapeHtml(project.title)}">
           ${singleRowTabs}
         </div>
-        <span class="text-[11px] font-medium tabular-nums text-[var(--ink-muted)]">
+        <span class="shrink-0 text-[11px] font-medium tabular-nums text-[var(--ink-muted)]">
           ${String(clampedIndex + 1).padStart(2, '0')} / ${String(flatSlides.length).padStart(2, '0')}
         </span>
       </div>
@@ -261,6 +261,30 @@ function getStageSlotAttrs(project) {
 
 function renderBeatsProjectChapter(project, activeBeatIndex) {
   const beats = Array.isArray(project.beats) ? project.beats : [];
+
+  const activeBeat = beats[activeBeatIndex] || beats[0];
+
+  const mobileBeatTabsMarkup = beats
+    .map((beat, beatIndex) => {
+      const isActive = beatIndex === activeBeatIndex;
+      const shortLabels = ['Før', 'Redesign', 'CMS'];
+      const shortLabel = shortLabels[beatIndex] || beat.title;
+      return `
+        <button
+          type="button"
+          data-action="select-beat"
+          data-beat-index="${beatIndex}"
+          data-mobile-beat-tab="${beatIndex}"
+          data-project-id="${escapeHtml(project.id)}"
+          data-active="${isActive}"
+          aria-pressed="${isActive}"
+          class="mobile-beat-tab"
+        >
+          ${escapeHtml(beat.step)} ${escapeHtml(shortLabel)}
+        </button>
+      `;
+    })
+    .join('');
 
   const beatsMarkup = beats
     .map((beat, beatIndex) => {
@@ -344,7 +368,21 @@ function renderBeatsProjectChapter(project, activeBeatIndex) {
               ${renderBeatsStageContent(project, activeBeatIndex)}
             </div>
 
-            <div class="mt-4 grid gap-3 lg:grid-cols-3">
+            <!-- Mobil (< 768px): Kompakt enkelt-rækkes 3-trins skifter + aktiv beskrivelse -->
+            <div class="mt-3 md:hidden">
+              <div class="grid grid-cols-3 gap-1 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-band)] p-1" role="group" aria-label="Skift mellem projekttrin">
+                ${mobileBeatTabsMarkup}
+              </div>
+              <p
+                data-mobile-beat-desc="${escapeHtml(project.id)}"
+                class="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]"
+              >
+                ${escapeHtml(activeBeat?.teaser || activeBeat?.text || '')}
+              </p>
+            </div>
+
+            <!-- Desktop (>= 768px): 3-kolonne trin-kort -->
+            <div class="mt-4 hidden gap-3 md:grid md:grid-cols-3">
               ${beatsMarkup}
             </div>
 
@@ -478,7 +516,7 @@ function renderServicesChapter() {
           </p>
           ${
             item.highlight
-              ? `<p class="mt-2.5 text-xs leading-relaxed text-[var(--ink-muted)] sm:text-[13px]">${escapeHtml(item.highlight)}</p>`
+              ? `<p class="mt-2.5 text-[13px] leading-relaxed text-[var(--ink-secondary)]">${escapeHtml(item.highlight)}</p>`
               : ''
           }
         </div>
@@ -622,35 +660,56 @@ function renderProcessChapter() {
               </button>
             </div>
 
-            <!-- Højre: Live forside-visning -->
-            <div class="flex flex-col justify-between bg-[var(--bg-base)]/60 p-5 sm:p-7">
-              <div>
-                <div class="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
-                  <span class="text-xs font-semibold text-[var(--ink-muted)]">Live forside</span>
-                  <span
-                    data-cms-live-badge
-                    data-sold-out="false"
-                    class="wb-live-badge inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
-                  >
-                    <span class="wb-live-badge-dot h-1.5 w-1.5 rounded-full"></span>
-                    <span data-cms-live-badge-text>Åben nu</span>
+            <!-- Højre: Mini-butiksforside der opdaterer live -->
+            <div class="flex flex-col justify-center bg-[var(--bg-band)]/60 p-4 sm:p-6">
+              <div class="overflow-hidden rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-base)] shadow-[0_2px_10px_rgba(21,22,24,0.05)]">
+                <!-- Mini-site header -->
+                <div class="flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[#FFFFFF] px-3.5 py-2.5 sm:px-4">
+                  <span class="text-xs font-bold tracking-[-0.015em] text-[var(--ink-primary)]">
+                    Skovbryn Gårdbutik
                   </span>
+                  <div class="flex items-center gap-3 text-[11px] font-medium text-[var(--ink-muted)]">
+                    <span>Gårdbutik</span>
+                    <span class="hidden sm:inline">Kødkasser</span>
+                    <span>Kontakt</span>
+                  </div>
                 </div>
 
-                <div class="mt-5">
-                  <div class="text-xs text-[var(--ink-muted)]">
-                    Aktuelt på gården
+                <!-- Varmt papir-hero/opslagsbånd -->
+                <div class="p-4 sm:p-5">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-[11px] font-medium text-[var(--ink-muted)]">
+                      Aktuelt på gården
+                    </span>
+                    <span
+                      data-cms-live-badge
+                      data-sold-out="false"
+                      class="wb-live-badge inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+                    >
+                      <span class="wb-live-badge-dot h-1.5 w-1.5 rounded-full"></span>
+                      <span data-cms-live-badge-text>Åben i dag</span>
+                    </span>
                   </div>
+
                   <p
                     data-cms-live-headline
-                    class="mt-1.5 text-lg font-bold leading-snug text-[var(--ink-primary)] sm:text-xl"
+                    class="mt-2.5 text-lg font-bold leading-snug tracking-[-0.02em] text-[var(--ink-primary)] sm:text-xl"
                   >
                     Stalddørssalg lørdag kl. 10-14
                   </p>
+
+                  <p class="mt-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                    Afhentning direkte ved stalden. Ingen forudbetaling på hjemmesiden.
+                  </p>
+
+                  <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3 text-[11px] text-[var(--ink-muted)]">
+                    <span>Sæsonvarer og krogmodnet oksekød</span>
+                    <span class="font-medium text-[var(--accent)]">Se udvalg &rarr;</span>
+                  </div>
                 </div>
               </div>
-              <p class="mt-6 text-xs text-[var(--ink-muted)]">
-                Ændringer gemmes med det samme uden genindlæsning.
+              <p class="mt-2.5 text-[11px] text-[var(--ink-muted)]">
+                Ændringer slår igennem på forsiden med det samme.
               </p>
             </div>
           </div>

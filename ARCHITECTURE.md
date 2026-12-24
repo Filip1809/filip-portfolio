@@ -12,7 +12,7 @@ En personlig dansk porteføljehjemmeside for Filip Damsgaard Johannesen i en rol
   - Skarpe `1px`-linjer (hairlines): `#E2DFD7` (subtil) og `#C9C4B8` (markant)
   - Primær blæk (tekst): `#151618`
   - Sekundær / afdæmpet tekst: `#4E535D` / `#737882`
-  - Eneste accentfarve: Deep Nordic Cobalt `#1F4B99` (hover `#183C7D`)
+  - Eneste accentfarve: Deep Nordic Cobalt `#19345E` (hover `#122647`)
 - **Typografi:** `Plus Jakarta Sans` udelukkende i sentence case. Ingen pyntet monospace, bog-serifer eller kursive accentord.
 - **Struktur:**
   - Åbne redaktionelle kolonner og skarpe `1px`-skillelinjer frem for mørke kort-i-kort-bokse.

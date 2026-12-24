@@ -176,6 +176,21 @@ export function initCore(root) {
         }
       });
 
+    root
+      .querySelectorAll(`[data-mobile-beat-tab][data-project-id="${projectId}"]`)
+      .forEach((btn) => {
+        const idx = Number(btn.dataset.mobileBeatTab);
+        const isActive = idx === nextIndex;
+        btn.dataset.active = String(isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
+      });
+
+    const mobileDesc = root.querySelector(`[data-mobile-beat-desc="${projectId}"]`);
+    if (mobileDesc) {
+      const activeBeat = project.beats[nextIndex];
+      mobileDesc.textContent = activeBeat?.teaser || activeBeat?.text || '';
+    }
+
     const stage = root.querySelector(`[data-project-stage="${projectId}"]`);
     if (stage) {
       clearShowcaseTimers(stage);
