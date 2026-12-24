@@ -22,6 +22,8 @@ const FRAGMENT_SHADER = `
   uniform vec2 uMouseVel;
   uniform float uWake;
   uniform float uScroll;
+  uniform float uGlowIntensity;
+  uniform float uWakeStrength;
 
   float hash(vec2 p) {
     return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
@@ -62,7 +64,7 @@ const FRAGMENT_SHADER = `
     // Subtle liquid wake distortion pushed by pointer velocity
     float wakeRadius = 0.22 + uWake * 0.22;
     float wakeMask = exp(-(distMouse * distMouse) / max(wakeRadius * wakeRadius, 0.001));
-    p -= uMouseVel * wakeMask * 1.35;
+    p -= uMouseVel * wakeMask * 1.35 * uWakeStrength;
 
     // Gentle drift from pointer & scroll
     vec2 mouseShift = (uMouse - 0.5) * vec2(0.24, 0.16);
@@ -90,8 +92,8 @@ const FRAGMENT_SHADER = `
     float upperGlow = exp(-pow((diag - 0.87 + (ridge2 - 0.5) * 0.26) * 2.35, 2.0)) * 0.48;
 
     // Soft luminous Cobalt ripple along cursor wake
-    float rippleRing = exp(-pow((distMouse - (0.08 + uWake * 0.14)) * 9.0, 2.0)) * uWake * 0.32;
-    float pointerGlow = exp(-distMouse * distMouse * 4.4) * (0.18 + uWake * 0.28);
+    float rippleRing = exp(-pow((distMouse - (0.08 + uWake * 0.14)) * 9.0, 2.0)) * uWake * 0.32 * uWakeStrength;
+    float pointerGlow = exp(-distMouse * distMouse * 4.4) * (0.18 + uWake * 0.28 * uWakeStrength) * uGlowIntensity;
 
     vec3 baseCharcoal = vec3(0.078, 0.082, 0.094);   // #141518
     vec3 deepIndigo   = vec3(0.102, 0.153, 0.267);   // #1A2744
@@ -99,14 +101,14 @@ const FRAGMENT_SHADER = `
     vec3 skyCrest     = vec3(0.576, 0.773, 0.992);   // #93C5FD
 
     vec3 col = baseCharcoal;
-    col = mix(col, deepIndigo, clamp(ribbon * 0.85 + upperGlow * 0.65, 0.0, 1.0));
+    col = mix(col, deepIndigo, clamp((ribbon * 0.85 + upperGlow * 0.65) * uGlowIntensity, 0.0, 1.0));
 
     float silkBand = smoothstep(0.38, 0.84, ridge1) * ribbon;
-    col += cobalt * (silkBand * 0.42 + (pointerGlow + rippleRing) * (0.48 + ribbon * 0.52));
+    col += cobalt * ((silkBand * 0.42 * uGlowIntensity) + (pointerGlow + rippleRing) * (0.48 + ribbon * 0.52));
 
     // Delicate sky-blue highlights strictly on peak folds
     float peak = pow(clamp(silkBand * crest, 0.0, 1.0), 1.9);
-    col += skyCrest * (peak * 0.34 + rippleRing * 0.16);
+    col += skyCrest * ((peak * 0.34 * uGlowIntensity) + rippleRing * 0.16);
 
     // Center text-legibility vignette
     float centerDist = length((uv - vec2(0.5, 0.46)) * vec2(1.05, 1.25));
@@ -192,6 +194,12 @@ export function initHeroWebgl() {
   let scrollTarget = 0;
   let scrollCurrent = 0;
 
+  const liveParams = {
+    waveSpeed: 1.0,
+    glowIntensity: 1.0,
+    wakeStrength: 1.0,
+  };
+
   const geometry = new Triangle(gl);
   const program = new Program(gl, {
     vertex: VERTEX_SHADER,
@@ -203,6 +211,8 @@ export function initHeroWebgl() {
       uMouseVel: { value: mouseVel },
       uWake: { value: 0 },
       uScroll: { value: 0 },
+      uGlowIntensity: { value: liveParams.glowIntensity },
+      uWakeStrength: { value: liveParams.wakeStrength },
     },
   });
   const mesh = new Mesh(gl, { geometry, program });
@@ -245,7 +255,8 @@ export function initHeroWebgl() {
 
   let rafId = 0;
   let isVisible = true;
-  let startTime = performance.now();
+  let shaderTime = 0;
+  let lastFrameTime = performance.now();
 
   function renderFrame(now) {
     if (contextLost || !isVisible) {
@@ -253,7 +264,10 @@ export function initHeroWebgl() {
       return;
     }
 
-    const elapsed = (now - startTime) * 0.001;
+    const dt = Math.min(0.1, Math.max(0, (now - lastFrameTime) * 0.001));
+    lastFrameTime = now;
+    shaderTime += dt * liveParams.waveSpeed;
+
     const prevX = mouseCurrent[0];
     const prevY = mouseCurrent[1];
 
@@ -272,11 +286,13 @@ export function initHeroWebgl() {
 
     scrollCurrent += (scrollTarget - scrollCurrent) * 0.06;
 
-    program.uniforms.uTime.value = elapsed;
+    program.uniforms.uTime.value = shaderTime;
     program.uniforms.uMouse.value = mouseCurrent;
     program.uniforms.uMouseVel.value = mouseVel;
     program.uniforms.uWake.value = wakeCurrent;
     program.uniforms.uScroll.value = scrollCurrent;
+    program.uniforms.uGlowIntensity.value = liveParams.glowIntensity;
+    program.uniforms.uWakeStrength.value = liveParams.wakeStrength;
 
     renderer.render({ scene: mesh });
     rafId = window.requestAnimationFrame(renderFrame);
@@ -284,6 +300,7 @@ export function initHeroWebgl() {
 
   function startLoop() {
     if (rafId || contextLost || !isVisible) return;
+    lastFrameTime = performance.now();
     rafId = window.requestAnimationFrame(renderFrame);
   }
 
@@ -310,8 +327,29 @@ export function initHeroWebgl() {
 
   startLoop();
 
-  return {
+  const controller = {
     active: true,
+    setWaveSpeed(val) {
+      liveParams.waveSpeed = Math.max(0.05, Math.min(4.0, Number(val) || 1.0));
+    },
+    setGlowIntensity(val) {
+      liveParams.glowIntensity = Math.max(0.1, Math.min(3.0, Number(val) || 1.0));
+      program.uniforms.uGlowIntensity.value = liveParams.glowIntensity;
+    },
+    setWakeStrength(val) {
+      liveParams.wakeStrength = Math.max(0.0, Math.min(3.0, Number(val) || 0.0));
+      program.uniforms.uWakeStrength.value = liveParams.wakeStrength;
+    },
+    getParams() {
+      return { ...liveParams };
+    },
+    resetParams() {
+      liveParams.waveSpeed = 1.0;
+      liveParams.glowIntensity = 1.0;
+      liveParams.wakeStrength = 1.0;
+      program.uniforms.uGlowIntensity.value = 1.0;
+      program.uniforms.uWakeStrength.value = 1.0;
+    },
     destroy() {
       stopLoop();
       intersectionObserver.disconnect();
@@ -323,6 +361,10 @@ export function initHeroWebgl() {
         slot.removeChild(canvas);
       }
       delete slot.dataset.webglMounted;
+      delete window.__portfolioHeroWebgl;
     },
   };
+
+  window.__portfolioHeroWebgl = controller;
+  return controller;
 }

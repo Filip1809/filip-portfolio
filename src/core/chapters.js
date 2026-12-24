@@ -1574,10 +1574,11 @@ function renderContactChapter() {
                 </div>
               </dl>
 
-              <!-- Tydelige sociale links -->
+              <!-- Tydelige sociale links + live dansk ur ved siden af COBE-globussen -->
               <div class="mt-6 flex flex-wrap items-center gap-2.5">
                 ${secondarySocials}
               </div>
+              <div data-module-slot="contact-clock" class="mt-4"></div>
             </div>
 
             <!-- Højre: Stilren 3-felters kontaktformular klar til Formspree / Web3Forms -->
@@ -1678,7 +1679,10 @@ function renderContactChapter() {
       <!-- Rolig bundlinje -->
       <footer class="border-t border-[var(--border-subtle)]">
         <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-6 text-xs text-[var(--ink-muted)] sm:px-8">
-          <span>&copy; 2026 ${escapeHtml(SITE_PROFILE.name)}</span>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <span>&copy; 2026 ${escapeHtml(SITE_PROFILE.name)}</span>
+            <div data-module-slot="github-pulse"></div>
+          </div>
           <a
             href="#top"
             data-action="scroll-to"

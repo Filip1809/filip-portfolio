@@ -2,12 +2,14 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { ScrambleTextPlugin } from 'gsap/ScrambleTextPlugin';
+import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
+import { Flip } from 'gsap/Flip';
 import { annotate } from 'rough-notation';
 import Atropos from 'atropos';
 import 'atropos/css';
 import { EXPERIMENTS } from '../config/experiments.js';
 
-gsap.registerPlugin(ScrollTrigger, SplitText, ScrambleTextPlugin);
+gsap.registerPlugin(ScrollTrigger, SplitText, ScrambleTextPlugin, DrawSVGPlugin, Flip);
 
 const REDUCED_MOTION = () =>
   typeof window !== 'undefined' &&
@@ -422,6 +424,10 @@ export function initMagneticCta() {
     const yTo = gsap.quickTo(el, 'y', { duration: 0.36, ease: 'power3.out' });
 
     function handleMove(event) {
+      if (document.body.dataset.labDisableMagnetic === 'true') {
+        gsap.set(el, { x: 0, y: 0 });
+        return;
+      }
       const rect = el.getBoundingClientRect();
       const relX = (event.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
       const relY = (event.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
@@ -452,6 +458,52 @@ export function initMagneticCta() {
   return {
     destroy() {
       cleanups.forEach((fn) => fn());
+    },
+  };
+}
+
+/**
+ * 7. Zero-package GSAP Extras: DrawSVGPlugin on the inline SVG connector arrows
+ *    inside `"03 Sådan er den bygget"` when the `"Læs processen"` modal opens.
+ *    (Flip pill morphs are wired directly in caseShowcase.js & stickyProcess.js.)
+ */
+export function initGsapExtras() {
+  if (typeof window === 'undefined' || !EXPERIMENTS.gsapExtras) return null;
+
+  const modalRoot = document.querySelector('#modal-root');
+  if (!modalRoot) return null;
+
+  function animateModalConnectors() {
+    if (REDUCED_MOTION()) return;
+    const modal = modalRoot.querySelector('#process-modal');
+    if (!modal || modal.dataset.drawSvgRan === 'true') return;
+    const paths = modal.querySelectorAll('section svg path, section svg line');
+    if (!paths.length) return;
+
+    modal.dataset.drawSvgRan = 'true';
+    gsap.fromTo(
+      paths,
+      { drawSVG: '0%' },
+      {
+        drawSVG: '100%',
+        duration: 0.72,
+        stagger: 0.16,
+        delay: 0.18,
+        ease: 'power2.out',
+        clearProps: 'strokeDashoffset,strokeDasharray',
+      }
+    );
+  }
+
+  const observer = new MutationObserver(() => {
+    animateModalConnectors();
+  });
+  observer.observe(modalRoot, { childList: true, subtree: true });
+  animateModalConnectors();
+
+  return {
+    destroy() {
+      observer.disconnect();
     },
   };
 }

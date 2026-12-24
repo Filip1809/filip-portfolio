@@ -18,9 +18,13 @@ import {
   initAtroposDepth,
   initCardSpotlight,
   initMagneticCta,
+  initGsapExtras,
 } from './modules/wowEffects.js';
 import { initCobeGlobe } from './modules/cobeGlobe.js';
 import { initCommandPalette } from './modules/commandPalette.js';
+import { initCaseLightbox } from './modules/caseLightbox.js';
+import { initStudioLab } from './modules/studioLab.js';
+import { initGithubPulse } from './modules/githubPulse.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -46,7 +50,7 @@ if (root) {
   initCaseShowcase();
   initUiSound();
 
-  // Wow Lab (Batch 1, 2 & Polish) — styres via src/config/experiments.js
+  // Wow Lab (Batch 1, 2, 3A & Polish) — styres via src/config/experiments.js
   initFilmGrain();
   const heroRevealPromise = initSplitTextHero();
   initRoughNotation(heroRevealPromise);
@@ -55,6 +59,10 @@ if (root) {
   initCommandPalette();
   initCardSpotlight();
   initMagneticCta();
+  initCaseLightbox();
+  initStudioLab(heroWebgl);
+  initGsapExtras();
+  initGithubPulse();
 
   window.requestAnimationFrame(() => {
     ScrollTrigger.refresh();

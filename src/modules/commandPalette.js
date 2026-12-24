@@ -125,12 +125,15 @@ const ICONS = {
   mail: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
   link: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11 4.93"/><path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 1 0 7.07 7.07L13 19.07"/></svg>',
   sound: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>',
+  lab: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.2l-4.6 8.3A2 2 0 0 0 7.1 20h9.8a2 2 0 0 0 1.7-2.5L14 9.2V3"/><path d="M8.5 14h7"/></svg>',
 };
 
 function buildCommands() {
   const soundOn = getSoundEnabled();
+  const studioLabApi = EXPERIMENTS.studioLab ? window.__portfolioStudioLab : null;
+  const studioLabOpen = Boolean(studioLabApi?.isOpen?.());
 
-  return [
+  const commands = [
     // Navigation
     {
       id: 'nav-top',
@@ -257,6 +260,24 @@ function buildCommands() {
       },
     },
   ];
+
+  if (studioLabApi) {
+    commands.push({
+      id: 'act-toggle-studio-lab',
+      group: 'Handlinger',
+      label: studioLabOpen ? 'Luk Studio Lab' : 'Åbn Studio Lab',
+      hint: 'Live-kontroller til Hero WebGL og visuelle lag',
+      keywords: 'studio lab tweakpane debug inspector shader webgl indstillinger',
+      icon: ICONS.lab,
+      badge: studioLabOpen ? 'Åben' : 'Skjult',
+      badgeActive: studioLabOpen,
+      run: () => {
+        studioLabApi.toggle();
+      },
+    });
+  }
+
+  return commands;
 }
 
 /**
