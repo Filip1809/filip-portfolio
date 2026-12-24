@@ -18,14 +18,14 @@ export function initHeroEntrance() {
     targets,
     {
       opacity: 0,
-      y: 16,
+      y: 10,
     },
     {
       opacity: 1,
       y: 0,
-      duration: 0.6,
-      stagger: 0.06,
-      ease: 'power3.out',
+      duration: 0.45,
+      stagger: 0.05,
+      ease: 'power2.out',
       clearProps: 'transform,opacity',
     }
   );

@@ -29,7 +29,7 @@ function renderMediaContent(media, showcaseId) {
       )
       .join('');
 
-    const progressBars = slides
+    const slideTabs = slides
       .map(
         (slide, index) => `
         <button
@@ -37,13 +37,12 @@ function renderMediaContent(media, showcaseId) {
           data-action="select-slide"
           data-showcase-id="${escapeHtml(showcaseId)}"
           data-slide-index="${index}"
-          data-state="${index === 0 ? 'active' : 'pending'}"
-          aria-label="Vis billede ${index + 1}: ${escapeHtml(slide.label || '')}"
-          class="showcase-bar group flex-1 py-2 text-left"
+          data-slide-label="${escapeHtml(slide.label || `Skærm ${index + 1}`)}"
+          data-active="${index === 0}"
+          aria-pressed="${index === 0}"
+          class="manual-slide-btn"
         >
-          <span class="block h-[3px] w-full overflow-hidden bg-white/25 transition-colors group-hover:bg-white/50">
-            <span class="showcase-bar-fill"></span>
-          </span>
+          ${String(index + 1).padStart(2, '0')} · ${escapeHtml(slide.label || `Skærm ${index + 1}`)}
         </button>
       `
       )
@@ -54,38 +53,18 @@ function renderMediaContent(media, showcaseId) {
         data-showcase="${escapeHtml(showcaseId)}"
         data-slide-count="${slides.length}"
         data-current-slide="0"
-        data-paused="false"
         class="select-none"
       >
-        <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-base)]">
+        <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-band)]">
           ${slidesMarkup}
         </div>
 
-        <!-- Ren fremdriftslinje direkte under billedet med klikbar Pause/Afspil-knap -->
-        <div class="bg-[var(--bg-surface)]/80 px-4 py-2.5 sm:px-6">
-          <div class="flex items-center justify-between gap-3 text-[11px] font-semibold text-[var(--ink-secondary)]">
-            <span data-showcase-label>${escapeHtml(slides[0].label || '')}</span>
-            <div class="flex items-center gap-3">
-              <button
-                type="button"
-                data-action="toggle-showcase-pause"
-                data-showcase-id="${escapeHtml(showcaseId)}"
-                aria-pressed="false"
-                aria-label="Sæt billedserien på pause"
-                class="showcase-pause-btn inline-flex items-center gap-1.5 border border-[var(--border-subtle)] bg-[var(--bg-base)] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--ink-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--ink-primary)]"
-              >
-                <span data-pause-icon class="inline-flex items-center gap-[2px]" aria-hidden="true">
-                  <span class="block h-2 w-[2px] bg-current"></span>
-                  <span class="block h-2 w-[2px] bg-current"></span>
-                </span>
-                <span data-pause-text>Pause</span>
-              </button>
-              <span data-showcase-counter class="text-[var(--ink-muted)]">01 / ${String(slides.length).padStart(2, '0')}</span>
-            </div>
+        <!-- Rolige manuelle visningsskift uden auto-afspilning -->
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-[var(--bg-surface)] px-4 py-3 sm:px-5">
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Skift mellem skærmbilleder">
+            ${slideTabs}
           </div>
-          <div class="mt-1.5 flex items-center gap-2">
-            ${progressBars}
-          </div>
+          <span data-showcase-counter class="text-[11px] font-medium tabular-nums text-[var(--ink-muted)]">01 / ${String(slides.length).padStart(2, '0')}</span>
         </div>
       </div>
     `;
@@ -134,48 +113,71 @@ function renderOpeningChapter() {
     <section
       id="top"
       data-scroll-chapter="opening"
-      class="relative flex min-h-[100svh] flex-col overflow-hidden"
+      class="bg-[var(--bg-base)]"
     >
-      <div class="relative z-10 mx-auto my-auto flex max-w-5xl flex-col items-center justify-center px-5 pt-16 pb-8 text-center sm:px-8 sm:pt-24 sm:pb-10 lg:pt-28 lg:pb-8">
-        <p
-          data-reveal
-          data-hero-enter
-          class="inline-flex items-center gap-2 text-xs font-medium tracking-[0.04em] text-[var(--ink-secondary)]"
-        >
-          <span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
-          <span>Filip Damsgaard · Webudvikler</span>
-        </p>
+      <div class="mx-auto max-w-6xl px-5 pt-10 pb-8 sm:px-8 sm:pt-14 sm:pb-12 lg:pt-16 lg:pb-14">
+        <div class="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
+          <!-- Venstre: Asymmetrisk, rolig editorial åbning -->
+          <div class="lg:col-span-8">
+            <h1
+              data-hero-enter
+              class="hero-sentence-headline max-w-3xl text-[clamp(2.15rem,4.6vw,3.65rem)] font-bold tracking-[-0.03em] text-[var(--ink-primary)]"
+            >
+              En hjemmeside burde være nemmere at opdatere end et regneark.
+            </h1>
 
-        <h1
-          data-reveal
-          data-hero-enter
-          class="hero-sentence-headline mt-6 max-w-4xl text-[clamp(2.15rem,4.7vw,3.95rem)] font-extrabold tracking-[-0.035em] text-[var(--ink-primary)]"
-        >
-          En hjemmeside burde være nemmere at opdatere end et
-          <em class="font-bold italic text-[var(--accent-soft)]">regneark</em>.
-        </h1>
+            <p
+              data-hero-enter
+              class="mt-5 max-w-2xl text-base leading-relaxed text-[var(--ink-secondary)] sm:text-[17px]"
+            >
+              Jeg designer og bygger hurtige, overskuelige hjemmesider og enkle danske admin-paneler til små virksomheder, så du selv kan rette tekst, billeder og priser uden besvær.
+            </p>
 
-        <div
-          data-reveal
-          data-hero-enter
-          class="mt-10 flex w-full flex-col items-center justify-center gap-3.5 sm:w-auto sm:flex-row"
-        >
-          <a
-            href="#arbejde"
-            data-action="scroll-to"
-            data-target="arbejde"
-            class="btn-primary w-full px-6 py-3.5 text-xs sm:w-auto"
+            <div
+              data-hero-enter
+              class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3"
+            >
+              <a
+                href="#arbejde"
+                data-action="scroll-to"
+                data-target="arbejde"
+                class="btn-primary px-5 py-3 text-[14px]"
+              >
+                Se udvalgt arbejde &darr;
+              </a>
+              <a
+                href="#kontakt"
+                data-action="scroll-to"
+                data-target="kontakt"
+                class="hero-secondary-link text-[14px] font-medium text-[var(--ink-primary)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
+              >
+                Skriv en uforpligtende besked
+              </a>
+            </div>
+          </div>
+
+          <!-- Højre: Rolig redaktionel faktakolonne med 1px linjer -->
+          <dl
+            data-hero-enter
+            class="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)] lg:col-span-4"
           >
-            ${renderRollLabel('Se udvalgt arbejde', '&darr;')}
-          </a>
-          <a
-            href="#ydelser"
-            data-action="scroll-to"
-            data-target="ydelser"
-            class="btn-secondary w-full bg-[var(--bg-surface)]/65 px-6 py-3.5 text-xs sm:w-auto"
-          >
-            ${renderRollLabel('Sådan hjælper jeg')}
-          </a>
+            <div class="flex items-baseline justify-between gap-4 py-3 text-sm">
+              <dt class="text-[var(--ink-muted)]">Fokus</dt>
+              <dd class="text-right font-medium text-[var(--ink-primary)]">Små danske virksomheder</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 py-3 text-sm">
+              <dt class="text-[var(--ink-muted)]">Leverance</dt>
+              <dd class="text-right font-medium text-[var(--ink-primary)]">Hjemmeside &amp; dansk CMS</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 py-3 text-sm">
+              <dt class="text-[var(--ink-muted)]">Base</dt>
+              <dd class="text-right font-medium text-[var(--ink-primary)]">Danmark</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 py-3 text-sm">
+              <dt class="text-[var(--ink-muted)]">Svar på mail</dt>
+              <dd class="text-right font-medium text-[var(--ink-primary)]">Typisk samme dag</dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>
@@ -325,8 +327,7 @@ function renderBeatsProjectChapter(project, activeBeatIndex, index) {
                 <span aria-hidden="true">&rarr;</span>
               </span>
               <span class="beat-cue-active">
-                <span class="inline-block h-1.5 w-1.5 bg-[var(--accent)]" aria-hidden="true"></span>
-                <span>Aktiv visning</span>
+                <span>Valgt visning</span>
               </span>
             </div>
           </button>
@@ -347,35 +348,28 @@ function renderBeatsProjectChapter(project, activeBeatIndex, index) {
           <!-- Kapitelhoved -->
           <div class="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">
+              <p class="text-xs font-semibold text-[var(--accent)]">
                 ${escapeHtml(project.number)} · ${escapeHtml(project.label)} · ${escapeHtml(project.year)}
               </p>
               <h2
                 data-reveal
-                class="heading-agency mt-2.5 text-2xl text-[var(--ink-primary)] sm:text-4xl lg:text-[2.6rem]"
+                class="heading-agency mt-2 text-2xl text-[var(--ink-primary)] sm:text-4xl lg:text-[2.4rem]"
               >
                 ${escapeHtml(project.title)}
               </h2>
             </div>
 
-            <div class="text-left sm:text-right">
-              <div class="text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--ink-muted)]">
-                Status
-              </div>
-              <div class="mt-1 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-400/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-300">
-                <span class="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
-                <span>${escapeHtml(project.status)}</span>
-              </div>
+            <div class="text-left text-xs text-[var(--ink-muted)] sm:text-right">
+              <div>${escapeHtml(project.category || project.label)}</div>
+              <div class="mt-0.5 font-medium text-[var(--ink-secondary)]">${escapeHtml(project.status)}</div>
             </div>
           </div>
 
-          <p class="mt-4 max-w-3xl text-sm font-medium leading-relaxed text-[var(--ink-secondary)] sm:text-base lg:text-lg">
+          <p class="mt-4 max-w-3xl text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base lg:text-[17px]">
             ${escapeHtml(project.headline)}
           </p>
 
-          ${renderImpactStrip(project.impact)}
-
-          <!-- Stort fuldbredde 16:10 preview-vindue med generiske Fase 3-hooks -->
+          <!-- Stort fuldbredde 16:10 preview-vindue -->
           <div class="mt-6 lg:mt-8">
             <div
               id="project-stage-${escapeHtml(project.id)}"
@@ -463,34 +457,28 @@ function renderViewsProjectChapter(project, activeViewIndex, index) {
         <div class="work-case-card p-5 sm:p-8 lg:p-10">
           <div class="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">
+              <p class="text-xs font-semibold text-[var(--accent)]">
                 ${escapeHtml(project.number)} · ${escapeHtml(project.label)} · ${escapeHtml(project.year)}
               </p>
               <h2
                 data-reveal
-                class="heading-agency mt-2.5 text-2xl text-[var(--ink-primary)] sm:text-4xl lg:text-[2.6rem]"
+                class="heading-agency mt-2 text-2xl text-[var(--ink-primary)] sm:text-4xl lg:text-[2.4rem]"
               >
                 ${escapeHtml(project.title)}
               </h2>
             </div>
 
-            <div class="text-left sm:text-right">
-              <div class="text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--ink-muted)]">
-                Type
-              </div>
-              <div class="mt-1 inline-flex items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-base)] px-2.5 py-0.5 text-xs font-semibold text-[var(--ink-primary)]">
-                ${escapeHtml(project.category)}
-              </div>
+            <div class="text-left text-xs text-[var(--ink-muted)] sm:text-right">
+              <div>Type</div>
+              <div class="mt-0.5 font-medium text-[var(--ink-secondary)]">${escapeHtml(project.category)}</div>
             </div>
           </div>
 
-          <p class="mt-4 max-w-3xl text-sm font-medium leading-relaxed text-[var(--ink-secondary)] sm:text-base lg:text-lg">
+          <p class="mt-4 max-w-3xl text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base lg:text-[17px]">
             ${escapeHtml(project.headline)}
           </p>
 
-          ${renderImpactStrip(project.impact)}
-
-          <!-- Stort fuldbredde 16:10 preview-vindue med skifteknapper -->
+          <!-- Stort fuldbredde 16:10 preview-vindue med manuelle skifteknapper -->
           <div class="mt-8 lg:mt-10">
             <div
               id="project-stage-${escapeHtml(project.id)}"
@@ -878,7 +866,7 @@ function renderWorkbenchSandbox(stepId) {
           <span
             data-demo-status-feedback
             aria-live="polite"
-            class="rounded-full border border-emerald-400/40 bg-emerald-400/12 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300 opacity-0 transition-opacity duration-200"
+            class="rounded-full border border-[#166534]/30 bg-[#166534]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#166534] opacity-0 transition-opacity duration-200"
           >
             Gemt live
           </span>
@@ -907,12 +895,12 @@ function renderWorkbenchSandbox(stepId) {
               type="button"
               data-action="toggle-demo-status"
               aria-pressed="false"
-              class="demo-status-switch mt-2 flex min-h-[40px] w-full items-center justify-between gap-2 rounded-[7px] border border-[var(--border-strong)] bg-[var(--bg-base)] px-3 py-1.5 text-left transition-colors hover:border-emerald-400 sm:mt-3 sm:min-h-[44px] sm:py-2"
+              class="demo-status-switch mt-2 flex min-h-[40px] w-full items-center justify-between gap-2 rounded-[7px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 text-left transition-colors hover:border-[#166534] sm:mt-3 sm:min-h-[44px] sm:py-2"
             >
               <span class="min-w-0">
                 <span class="block text-[10px] font-bold uppercase tracking-[0.1em] text-[var(--ink-muted)]">Status</span>
                 <span class="mt-0.5 flex items-center gap-1.5 text-xs font-bold text-[var(--ink-primary)]">
-                  <span data-demo-status-dot class="inline-block h-2 w-2 rounded-full bg-emerald-400"></span>
+                  <span data-demo-status-dot class="inline-block h-2 w-2 rounded-full bg-[#166534]"></span>
                   <span data-demo-status-text>Åben</span>
                 </span>
               </span>
@@ -966,13 +954,13 @@ function renderWorkbenchSandbox(stepId) {
     <div class="workbench-sandbox-inner">
       <div class="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
         <span class="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">Overlevering & ejerskab</span>
-        <span data-ownership-label class="text-xs font-bold text-emerald-400">4/4 klar · 100 % dit ejerskab</span>
+        <span data-ownership-label class="text-xs font-bold text-[#166534]">4/4 klar · 100 % dit ejerskab</span>
       </div>
 
       <div class="mt-3.5 h-2 w-full overflow-hidden rounded-full bg-[var(--bg-surface)]">
         <div
           data-ownership-bar
-          class="h-full rounded-full bg-emerald-400 transition-all duration-300"
+          class="h-full rounded-full bg-[#166534] transition-all duration-300"
           style="width: 100%"
         ></div>
       </div>
@@ -1674,15 +1662,13 @@ export function renderChapters(state, projects) {
   return `
     <main>
       ${renderOpeningChapter()}
-      ${renderStatementChapter()}
-      ${renderServicesChapter()}
-      <div id="arbejde" data-module-slot="work-stack" class="border-t border-[var(--border-subtle)] bg-[var(--bg-base)] pt-14 pb-6 sm:pt-20 sm:pb-10">
-        <div class="mx-auto flex max-w-6xl flex-col gap-4 px-5 pb-4 sm:flex-row sm:items-end sm:justify-between sm:px-8 sm:pb-6">
+      <div id="arbejde" data-module-slot="work-stack" class="border-t border-[var(--border-subtle)] bg-[var(--bg-band)]/55 pt-10 pb-6 sm:pt-14 sm:pb-10">
+        <div class="mx-auto flex max-w-6xl flex-col gap-4 px-5 pb-3 sm:flex-row sm:items-end sm:justify-between sm:px-8 sm:pb-5">
           <div>
-            <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">
+            <p class="text-xs font-semibold text-[var(--accent)]">
               Udvalgt arbejde
             </p>
-            <h2 class="heading-agency mt-2 text-3xl text-[var(--ink-primary)] sm:text-4xl">
+            <h2 class="heading-agency mt-1.5 text-2xl text-[var(--ink-primary)] sm:text-3xl lg:text-[2.2rem]">
               To projekter bygget i praksis.
             </h2>
           </div>
@@ -1692,6 +1678,7 @@ export function renderChapters(state, projects) {
         </div>
         ${projectSections}
       </div>
+      ${renderServicesChapter()}
       ${renderProcessChapter()}
       ${renderAboutChapter()}
       ${renderFaqChapter()}

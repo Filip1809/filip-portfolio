@@ -8,14 +8,9 @@ import {
 } from './chapters.js';
 import { renderProcessModal } from './modal.js';
 
-const SLIDE_DURATION_MS = 4000;
-
 export function initCore(root) {
   const projects = Array.isArray(projectsData) ? projectsData : [];
   const modalRoot = document.querySelector('#modal-root');
-  const prefersReducedMotion =
-    typeof window !== 'undefined' &&
-    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
   const state = {
     mobileMenuOpen: false,
@@ -60,82 +55,33 @@ export function initCore(root) {
       }
 
       let currentIndex = 0;
-      let paused = false;
-      let elapsed = 0;
-      let lastTick = performance.now();
-      let rafId = null;
-
-      function syncPauseButton() {
-        container.dataset.paused = String(paused);
-        const btn = container.querySelector('[data-action="toggle-showcase-pause"]');
-        if (!btn) return;
-
-        btn.setAttribute('aria-pressed', String(paused));
-        btn.setAttribute(
-          'aria-label',
-          paused ? 'Genoptag billedserien' : 'Sæt billedserien på pause'
-        );
-
-        const iconEl = btn.querySelector('[data-pause-icon]');
-        const textEl = btn.querySelector('[data-pause-text]');
-
-        if (iconEl) {
-          iconEl.innerHTML = paused
-            ? '<span class="block h-0 w-0 border-y-[4px] border-y-transparent border-l-[6px] border-l-current"></span>'
-            : '<span class="block h-2 w-[2px] bg-current"></span><span class="block h-2 w-[2px] bg-current"></span>';
-        }
-
-        if (textEl) {
-          textEl.textContent = paused ? 'Afspil' : 'Pause';
-        }
-      }
 
       function applySlide(nextIndex) {
         currentIndex = ((nextIndex % slideCount) + slideCount) % slideCount;
-        elapsed = 0;
-        lastTick = performance.now();
         container.dataset.currentSlide = String(currentIndex);
 
-        const slides = container.querySelectorAll('[data-slide-index]');
+        const slides = container.querySelectorAll('img[data-slide-index]');
         slides.forEach((el) => {
-          if (el.tagName === 'IMG') {
-            const idx = Number(el.dataset.slideIndex);
-            el.dataset.active = String(idx === currentIndex);
-          }
+          const idx = Number(el.dataset.slideIndex);
+          el.dataset.active = String(idx === currentIndex);
         });
 
-        const bars = container.querySelectorAll('.showcase-bar');
-        bars.forEach((bar) => {
-          const idx = Number(bar.dataset.slideIndex);
-          const fill = bar.querySelector('.showcase-bar-fill');
-
-          if (idx < currentIndex) {
-            bar.dataset.state = 'done';
-          } else if (idx === currentIndex) {
-            if (paused) {
-              bar.dataset.state = 'paused-active';
-            } else {
-              bar.dataset.state = 'pending';
-              if (fill) {
-                void fill.offsetWidth;
-              }
-              bar.dataset.state = 'active';
-            }
-          } else {
-            bar.dataset.state = 'pending';
-          }
+        const tabButtons = container.querySelectorAll('button[data-action="select-slide"]');
+        tabButtons.forEach((btn) => {
+          const idx = Number(btn.dataset.slideIndex);
+          const isActive = idx === currentIndex;
+          btn.dataset.active = String(isActive);
+          btn.setAttribute('aria-pressed', String(isActive));
         });
 
-        const activeBar = container.querySelector(
-          `.showcase-bar[data-slide-index="${currentIndex}"]`
+        const activeBtn = container.querySelector(
+          `button[data-action="select-slide"][data-slide-index="${currentIndex}"]`
         );
         const labelEl = container.querySelector('[data-showcase-label]');
         const counterEl = container.querySelector('[data-showcase-counter]');
 
-        if (labelEl && activeBar) {
-          const ariaLabel = activeBar.getAttribute('aria-label') || '';
-          const parts = ariaLabel.split(': ');
-          labelEl.textContent = parts[1] || '';
+        if (labelEl && activeBtn) {
+          labelEl.textContent = activeBtn.dataset.slideLabel || activeBtn.textContent?.trim() || '';
         }
 
         if (counterEl) {
@@ -143,59 +89,9 @@ export function initCore(root) {
         }
       }
 
-      function togglePause() {
-        paused = !paused;
-        syncPauseButton();
-
-        if (!paused) {
-          lastTick = performance.now();
-          const activeBar = container.querySelector(
-            `.showcase-bar[data-slide-index="${currentIndex}"]`
-          );
-          if (activeBar && activeBar.dataset.state === 'paused-active') {
-            elapsed = 0;
-            const fill = activeBar.querySelector('.showcase-bar-fill');
-            activeBar.dataset.state = 'pending';
-            if (fill) {
-              void fill.offsetWidth;
-            }
-            activeBar.dataset.state = 'active';
-          }
-        }
-      }
-
-      function tick(now) {
-        if (!document.body.contains(container)) {
-          destroy();
-          return;
-        }
-
-        if (!paused && !document.hidden) {
-          elapsed += now - lastTick;
-          if (elapsed >= SLIDE_DURATION_MS) {
-            applySlide(currentIndex + 1);
-          }
-        }
-
-        lastTick = now;
-        rafId = window.requestAnimationFrame(tick);
-      }
-
-      function destroy() {
-        if (rafId !== null) {
-          window.cancelAnimationFrame(rafId);
-          rafId = null;
-        }
-      }
-
-      if (!prefersReducedMotion) {
-        rafId = window.requestAnimationFrame(tick);
-      }
-
       showcaseControllers.set(id, {
         goTo: applySlide,
-        togglePause,
-        destroy,
+        destroy() {},
       });
     });
   }
@@ -572,15 +468,6 @@ export function initCore(root) {
       const ctrl = showcaseId ? showcaseControllers.get(showcaseId) : null;
       if (ctrl && !Number.isNaN(slideIndex)) {
         ctrl.goTo(slideIndex);
-      }
-      return;
-    }
-
-    if (action === 'toggle-showcase-pause') {
-      const showcaseId = trigger.dataset.showcaseId;
-      const ctrl = showcaseId ? showcaseControllers.get(showcaseId) : null;
-      if (ctrl) {
-        ctrl.togglePause();
       }
       return;
     }
