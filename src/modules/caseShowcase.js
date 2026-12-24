@@ -1,4 +1,5 @@
 import { escapeHtml } from '../core/utils.js';
+import { EXPERIMENTS } from '../config/experiments.js';
 
 function createBeforeAfterMarkup(beforeSrc, afterSrc, projectTitle) {
   return `
@@ -233,7 +234,7 @@ export function initCaseShowcase() {
   const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
 
   function bindPortraitTilt() {
-    if (prefersReducedMotion || !hasFinePointer) return;
+    if (prefersReducedMotion || !hasFinePointer || EXPERIMENTS.atroposDepth) return;
     document.querySelectorAll('[data-editorial-portrait]').forEach((card) => {
       if (card.dataset.tiltBound === 'true') return;
       card.dataset.tiltBound = 'true';

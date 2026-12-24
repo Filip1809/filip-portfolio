@@ -1787,6 +1787,106 @@
   }
 }
 
+/* =========================================================
+   Wow Lab (Batch 1) — styres via src/config/experiments.js
+   ========================================================= */
+
+/* 1. Ultra-diskret film grain overlay */
+.wow-film-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.028;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* 2. OGL WebGL Hero shader layer */
+.hero-webgl-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--bg-base);
+}
+
+.hero-webgl-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 3. SplitText & rough-notation helpers */
+.wow-split-word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.wow-notation-phrase {
+  display: inline;
+  white-space: normal;
+}
+
+/* 4. Atropos 3D depth styling */
+.wow-atropos {
+  width: 100%;
+}
+
+.wow-atropos-portrait {
+  max-width: 20rem;
+}
+
+@media (min-width: 640px) {
+  .wow-atropos-portrait {
+    max-width: 24rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .wow-atropos-portrait {
+    max-width: 28rem;
+  }
+}
+
+.wow-atropos-portrait-inner {
+  border-radius: calc(var(--radius-card) + 2px);
+  overflow: hidden;
+}
+
+.wow-portrait-inside-atropos {
+  max-width: none !important;
+  transition: border-color 220ms ease;
+}
+
+.wow-atropos-portrait .atropos-highlight {
+  border-radius: calc(var(--radius-card) + 2px);
+  background-image: radial-gradient(
+    circle at 50% 50%,
+    rgba(90, 141, 242, 0.22),
+    transparent 58%
+  );
+}
+
+.wow-atropos-stage {
+  border-radius: inherit;
+}
+
+.wow-atropos-stage .atropos-highlight {
+  background-image: radial-gradient(
+    circle at 50% 50%,
+    rgba(90, 141, 242, 0.14),
+    transparent 62%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wow-film-grain {
+    display: none;
+  }
+}
+
 /* Diskret scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

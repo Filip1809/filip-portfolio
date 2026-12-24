@@ -1409,14 +1409,15 @@ function renderAboutChapter() {
               class="editorial-portrait-card relative aspect-[4/5] w-full max-w-xs overflow-hidden sm:max-w-sm lg:max-w-md"
             >
               <!-- Subtil Cobalt Blue bagglød -->
-              <div class="editorial-portrait-glow" aria-hidden="true"></div>
+              <div data-atropos-offset="-4" class="editorial-portrait-glow" aria-hidden="true"></div>
               <!-- Diskrete arkitektoniske hjørne-kryds (+) -->
-              <span class="editorial-cross editorial-cross-tl" aria-hidden="true">+</span>
-              <span class="editorial-cross editorial-cross-tr" aria-hidden="true">+</span>
-              <span class="editorial-cross editorial-cross-bl" aria-hidden="true">+</span>
-              <span class="editorial-cross editorial-cross-br" aria-hidden="true">+</span>
+              <span data-atropos-offset="5" class="editorial-cross editorial-cross-tl" aria-hidden="true">+</span>
+              <span data-atropos-offset="5" class="editorial-cross editorial-cross-tr" aria-hidden="true">+</span>
+              <span data-atropos-offset="5" class="editorial-cross editorial-cross-bl" aria-hidden="true">+</span>
+              <span data-atropos-offset="5" class="editorial-cross editorial-cross-br" aria-hidden="true">+</span>
 
               <img
+                data-atropos-offset="0"
                 src="${escapeHtml(SITE_PROFILE.portrait)}"
                 alt="Portræt af ${escapeHtml(SITE_PROFILE.name)}"
                 loading="lazy"
@@ -1429,7 +1430,7 @@ function renderAboutChapter() {
 
               <!-- Mørk bundfade + rolig redaktionel signatur -->
               <div class="editorial-portrait-fade" aria-hidden="true"></div>
-              <div class="absolute inset-x-0 bottom-0 z-20 px-5 pb-4 pt-10">
+              <div data-atropos-offset="5" class="absolute inset-x-0 bottom-0 z-20 px-5 pb-4 pt-10">
                 <div class="text-sm font-bold tracking-[-0.01em] text-[var(--ink-primary)]">
                   ${escapeHtml(SITE_PROFILE.shortName)}
                 </div>
