@@ -1,12 +1,13 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
+import { ScrambleTextPlugin } from 'gsap/ScrambleTextPlugin';
 import { annotate } from 'rough-notation';
 import Atropos from 'atropos';
 import 'atropos/css';
 import { EXPERIMENTS } from '../config/experiments.js';
 
-gsap.registerPlugin(ScrollTrigger, SplitText);
+gsap.registerPlugin(ScrollTrigger, SplitText, ScrambleTextPlugin);
 
 const REDUCED_MOTION = () =>
   typeof window !== 'undefined' &&
@@ -348,4 +349,34 @@ export function initAtroposDepth() {
       instances.forEach((inst) => inst?.destroy?.());
     },
   };
+}
+
+/**
+ * 5. Fast numeric ScrambleText decode for step counters (`01 / 04` -> `04 / 04`).
+ * Falls back to instant text swap when `EXPERIMENTS.scrambleText` is false or
+ * `prefers-reduced-motion: reduce` is active.
+ */
+export function scrambleStepCounter(el, nextText) {
+  if (!el) return;
+  const target = String(nextText).trim();
+  const current = (el.dataset.scrambleTarget || el.textContent || '').trim();
+  if (current === target) return;
+  el.dataset.scrambleTarget = target;
+
+  if (!EXPERIMENTS.scrambleText || REDUCED_MOTION()) {
+    el.textContent = target;
+    return;
+  }
+
+  gsap.killTweensOf(el);
+  gsap.to(el, {
+    duration: 0.32,
+    scrambleText: {
+      text: target,
+      chars: '0123456789/',
+      speed: 0.6,
+    },
+    ease: 'none',
+    overwrite: true,
+  });
 }

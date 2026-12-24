@@ -86,12 +86,21 @@ export function initUiSound() {
     }
   }
 
+  function handleExternalTick(event) {
+    if (!enabled) return;
+    const pitch = Number(event.detail?.pitch) || 560;
+    const volume = Number(event.detail?.volume) || 0.026;
+    playTick(pitch, volume);
+  }
+
   syncToggleButtons();
   document.addEventListener('click', handleClick);
+  window.addEventListener('portfolio:ui-tick', handleExternalTick);
 
   return {
     destroy() {
       document.removeEventListener('click', handleClick);
+      window.removeEventListener('portfolio:ui-tick', handleExternalTick);
       if (audioCtx && typeof audioCtx.close === 'function') {
         audioCtx.close().catch(() => {});
       }

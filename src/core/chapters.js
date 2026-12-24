@@ -1513,6 +1513,7 @@ function renderContactChapter() {
     >
       <div class="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
         <div class="contact-card-shell p-6 sm:p-10 lg:p-12">
+          <div data-module-slot="contact-globe" aria-hidden="true"></div>
           <div class="grid gap-10 lg:grid-cols-12 lg:items-stretch lg:gap-12">
             <!-- Venstre: Direkte kontaktvej med e-mail øverst og tydelige sociale links under -->
             <div class="relative z-10 lg:col-span-5">

@@ -17,6 +17,8 @@ import {
   initRoughNotation,
   initAtroposDepth,
 } from './modules/wowEffects.js';
+import { initCobeGlobe } from './modules/cobeGlobe.js';
+import { initCommandPalette } from './modules/commandPalette.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -42,11 +44,13 @@ if (root) {
   initCaseShowcase();
   initUiSound();
 
-  // Wow Lab (Batch 1) — styres via src/config/experiments.js
+  // Wow Lab (Batch 1 & 2) — styres via src/config/experiments.js
   initFilmGrain();
   const heroRevealPromise = initSplitTextHero();
   initRoughNotation(heroRevealPromise);
   initAtroposDepth();
+  initCobeGlobe();
+  initCommandPalette();
 
   window.requestAnimationFrame(() => {
     ScrollTrigger.refresh();

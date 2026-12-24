@@ -137,6 +137,7 @@ export function renderHeader(state) {
               <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
             </svg>
           </button>
+          <span data-module-slot="command-palette-trigger" class="hidden lg:inline-flex"></span>
           <a
             href="#kontakt"
             data-action="scroll-to"

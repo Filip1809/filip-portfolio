@@ -98,6 +98,7 @@ export function initSmoothScroll() {
 
   window.addEventListener('portfolio:scroll-to-y', handleScrollToY);
   window.__portfolioLenisActive = true;
+  window.__portfolioLenis = lenis;
   syncOverlayLock();
 
   return {
@@ -106,6 +107,9 @@ export function initSmoothScroll() {
       document.removeEventListener('click', handleAnchorClick, true);
       window.removeEventListener('portfolio:scroll-to-y', handleScrollToY);
       window.__portfolioLenisActive = false;
+      if (window.__portfolioLenis === lenis) {
+        delete window.__portfolioLenis;
+      }
       modalObserver?.disconnect();
       bodyObserver.disconnect();
       gsap.ticker.remove(onTick);
