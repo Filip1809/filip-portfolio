@@ -214,24 +214,53 @@ export function initMarqueeStrips() {
     slot.className = 'w-full';
     slot.innerHTML = `
       <section
+        id="vaerktoejer"
         aria-label="Værktøjerne i min hverdag"
         class="border-t border-[var(--border-subtle)] bg-[var(--bg-base)] py-10 sm:py-14"
       >
         <div class="mx-auto max-w-6xl px-5 sm:px-8">
-          <div class="skills-card-shell">
-            <div class="px-5 pt-6 pb-4 sm:px-8 sm:pt-7 sm:pb-5">
-              <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">
-                Værktøjskasse
-              </p>
-              <h2 class="heading-agency mt-1.5 text-xl text-[var(--ink-primary)] sm:text-2xl">
-                Værktøjerne i min hverdag
-              </h2>
+          <div class="skills-card-shell" data-skills-card-shell>
+            <div class="flex flex-wrap items-start justify-between gap-3 px-5 pt-6 pb-4 sm:px-8 sm:pt-7 sm:pb-5">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--accent-soft)]">
+                  Værktøjskasse
+                </p>
+                <h2 class="heading-agency mt-1.5 text-xl text-[var(--ink-primary)] sm:text-2xl">
+                  Værktøjerne i min hverdag
+                </h2>
+              </div>
+
+              <div class="matter-controls" data-matter-controls data-active="false" hidden>
+                <button
+                  type="button"
+                  data-action="reset-matter"
+                  class="matter-reset-btn"
+                  aria-label="Slip værktøjerne igen"
+                  title="Slip igen"
+                  hidden
+                >
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                    <path d="M3 3v5h5" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  data-action="toggle-matter"
+                  class="matter-toggle-btn"
+                  aria-pressed="false"
+                >
+                  <span data-matter-toggle-label>Tyngdekraft</span>
+                </button>
+              </div>
             </div>
 
-            <div class="marquee-viewport skills-card-viewport border-t border-[var(--border-subtle)] py-5 sm:py-6">
-              <div class="marquee-track skills-marquee-track">
-                <div class="marquee-group skills-glide-group">${renderTechPills(false)}</div>
-                <div class="marquee-group skills-glide-group marquee-clone" aria-hidden="true">${renderTechPills(true)}</div>
+            <div class="skills-stage border-t border-[var(--border-subtle)]" data-skills-stage data-mode="marquee">
+              <div class="marquee-viewport skills-card-viewport py-5 sm:py-6">
+                <div class="marquee-track skills-marquee-track">
+                  <div class="marquee-group skills-glide-group">${renderTechPills(false)}</div>
+                  <div class="marquee-group skills-glide-group marquee-clone" aria-hidden="true">${renderTechPills(true)}</div>
+                </div>
               </div>
             </div>
           </div>

@@ -6,6 +6,10 @@ const DEFAULTS = {
   waveSpeed: 1.0,
   glowIntensity: 1.0,
   wakeStrength: 1.0,
+  heroBackend: 'ogl',
+  statementShader: Boolean(EXPERIMENTS.paperShaders),
+  paperSpeed: 0.45,
+  matterGravity: false,
   filmGrain: Boolean(EXPERIMENTS.filmGrain),
   cardSpotlight: Boolean(EXPERIMENTS.cardSpotlight),
   roughNotation: Boolean(EXPERIMENTS.roughNotation),
@@ -45,6 +49,24 @@ export function initStudioLab(heroWebglController = null) {
     hero.setWaveSpeed?.(params.waveSpeed);
     hero.setGlowIntensity?.(params.glowIntensity);
     hero.setWakeStrength?.(params.wakeStrength);
+  }
+
+  function applyPaperParams() {
+    const paper = window.__portfolioPaperShaders;
+    if (!paper) return;
+    paper.setHeroMode?.(params.heroBackend);
+    paper.setStatementEnabled?.(params.statementShader);
+    paper.setSpeed?.(params.paperSpeed);
+  }
+
+  function applyMatterParam() {
+    const matter = window.__portfolioMatterTools;
+    if (!matter) return;
+    if (params.matterGravity && !matter.isActive()) {
+      matter.activate();
+    } else if (!params.matterGravity && matter.isActive()) {
+      matter.deactivate();
+    }
   }
 
   function ensurePane() {
@@ -94,6 +116,51 @@ export function initStudioLab(heroWebglController = null) {
     });
     wakeInput.on('change', () => applyHeroParams());
 
+    if (EXPERIMENTS.paperShaders) {
+      const paperFolder = pane.addFolder({
+        title: 'Paper Shaders',
+        expanded: true,
+      });
+
+      paperFolder
+        .addBinding(params, 'heroBackend', {
+          label: 'Hero-baggrund',
+          options: {
+            'OGL Liquid Cobalt': 'ogl',
+            'Paper Dithering': 'dithering',
+            'Paper Mesh': 'mesh',
+          },
+        })
+        .on('change', () => applyPaperParams());
+
+      paperFolder
+        .addBinding(params, 'statementShader', {
+          label: '#statement shader',
+        })
+        .on('change', () => applyPaperParams());
+
+      paperFolder
+        .addBinding(params, 'paperSpeed', {
+          label: 'Hastighed',
+          min: 0.0,
+          max: 1.5,
+          step: 0.05,
+        })
+        .on('change', () => applyPaperParams());
+    }
+
+    if (EXPERIMENTS.matterPhysics && window.__portfolioMatterTools) {
+      const matterFolder = pane.addFolder({
+        title: 'Værktøjer (Fysik)',
+        expanded: false,
+      });
+      matterFolder
+        .addBinding(params, 'matterGravity', {
+          label: 'Tyngdekraft',
+        })
+        .on('change', () => applyMatterParam());
+    }
+
     const layersFolder = pane.addFolder({
       title: 'Visuelle lag',
       expanded: true,
@@ -119,6 +186,8 @@ export function initStudioLab(heroWebglController = null) {
       Object.assign(params, DEFAULTS);
       pane.refresh();
       applyHeroParams();
+      applyPaperParams();
+      applyMatterParam();
       syncVisualLayers();
       showGlobalToast('Studio Lab nulstillet');
     });

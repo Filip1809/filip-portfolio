@@ -255,11 +255,12 @@ export function initHeroWebgl() {
 
   let rafId = 0;
   let isVisible = true;
+  let isPaused = false;
   let shaderTime = 0;
   let lastFrameTime = performance.now();
 
   function renderFrame(now) {
-    if (contextLost || !isVisible) {
+    if (contextLost || !isVisible || isPaused) {
       rafId = 0;
       return;
     }
@@ -299,7 +300,7 @@ export function initHeroWebgl() {
   }
 
   function startLoop() {
-    if (rafId || contextLost || !isVisible) return;
+    if (rafId || contextLost || !isVisible || isPaused) return;
     lastFrameTime = performance.now();
     rafId = window.requestAnimationFrame(renderFrame);
   }
@@ -339,6 +340,16 @@ export function initHeroWebgl() {
     setWakeStrength(val) {
       liveParams.wakeStrength = Math.max(0.0, Math.min(3.0, Number(val) || 0.0));
       program.uniforms.uWakeStrength.value = liveParams.wakeStrength;
+    },
+    setPaused(paused) {
+      isPaused = Boolean(paused);
+      slot.style.visibility = isPaused ? 'hidden' : '';
+      slot.style.opacity = isPaused ? '0' : '';
+      if (isPaused) {
+        stopLoop();
+      } else {
+        startLoop();
+      }
     },
     getParams() {
       return { ...liveParams };
