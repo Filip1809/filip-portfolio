@@ -21,7 +21,6 @@
     "number-flow": "^0.6.2",
     "ogl": "^1.0.11",
     "photoswipe": "^5.4.4",
-    "rough-notation": "^0.5.1",
-    "tweakpane": "^4.0.5"
+    "rough-notation": "^0.5.1"
   }
 }

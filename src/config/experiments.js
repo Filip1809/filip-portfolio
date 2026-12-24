@@ -30,8 +30,6 @@ export const EXPERIMENTS = {
   numberFlow: true,
   /** Spring-physics PhotoSwipe v5 lightbox for screenshots inside case modals */
   photoSwipe: true,
-  /** Hidden Tweakpane v4 live inspector toggled from Ctrl+K command palette */
-  studioLab: true,
   /** Zero-package GSAP DrawSVGPlugin (modal architecture flow) & Flip (tab/step morphs) */
   gsapExtras: true,
   /** Whisper-subtle live GitHub push heartbeat in footer (30 min sessionStorage cache) */

@@ -23,7 +23,6 @@ import {
 import { initCobeGlobe } from './modules/cobeGlobe.js';
 import { initCommandPalette } from './modules/commandPalette.js';
 import { initCaseLightbox } from './modules/caseLightbox.js';
-import { initStudioLab } from './modules/studioLab.js';
 import { initGithubPulse } from './modules/githubPulse.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -60,7 +59,6 @@ if (root) {
   initCardSpotlight();
   initMagneticCta();
   initCaseLightbox();
-  initStudioLab(heroWebgl);
   initGsapExtras();
   initGithubPulse();
 
