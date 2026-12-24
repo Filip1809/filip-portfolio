@@ -1680,7 +1680,6 @@ function renderContactChapter() {
         <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-6 text-xs text-[var(--ink-muted)] sm:px-8">
           <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
             <span>&copy; 2026 ${escapeHtml(SITE_PROFILE.name)}</span>
-            <div data-module-slot="github-pulse"></div>
           </div>
           <a
             href="#top"

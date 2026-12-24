@@ -32,6 +32,4 @@ export const EXPERIMENTS = {
   photoSwipe: true,
   /** Zero-package GSAP DrawSVGPlugin (modal architecture flow) & Flip (tab/step morphs) */
   gsapExtras: true,
-  /** Whisper-subtle live GitHub push heartbeat in footer (30 min sessionStorage cache) */
-  githubPulse: true,
 };

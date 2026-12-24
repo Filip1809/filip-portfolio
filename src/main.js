@@ -23,7 +23,6 @@ import {
 import { initCobeGlobe } from './modules/cobeGlobe.js';
 import { initCommandPalette } from './modules/commandPalette.js';
 import { initCaseLightbox } from './modules/caseLightbox.js';
-import { initGithubPulse } from './modules/githubPulse.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -60,7 +59,6 @@ if (root) {
   initMagneticCta();
   initCaseLightbox();
   initGsapExtras();
-  initGithubPulse();
 
   window.requestAnimationFrame(() => {
     ScrollTrigger.refresh();
