@@ -509,9 +509,6 @@ function renderViewsProjectChapter(project, activeViewIndex, index) {
             <!-- Stram bundrække uden overflødig "Det viser demoen"-boks -->
             <div class="mt-6 flex flex-col gap-5 border-t border-[var(--border-subtle)] pt-5 lg:flex-row lg:items-center lg:justify-between">
               <div class="flex flex-col gap-3">
-                <p class="max-w-2xl text-sm leading-relaxed text-[var(--ink-secondary)]">
-                  Fungerende demo med slagtedatoer, forudbestilling af kødkasser og lokalt ejer-panel, hvor du kan teste at rette priser og melde varer udsolgt uden login.
-                </p>
                 <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
                   <div class="flex flex-wrap gap-1.5">
                     ${project.stack
