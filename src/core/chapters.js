@@ -393,13 +393,8 @@ function renderBeatsProjectChapter(project, activeBeatIndex, index) {
               ${renderBeatsStageContent(project, activeBeatIndex)}
             </div>
 
-            <!-- Kort ledetekst så klikbarheden er tydelig med det samme -->
-            <div class="mt-3.5 text-xs text-[var(--ink-muted)]">
-              <span>Klik på et trin for at skifte visning</span>
-            </div>
-
             <!-- Klikbare fortælletrin i stram 3-kolonne-række der flugter med billedet -->
-            <div class="mt-2.5 grid gap-3 lg:grid-cols-3">
+            <div class="mt-4 grid gap-3 lg:grid-cols-3">
               ${beatsMarkup}
             </div>
 
@@ -1472,10 +1467,7 @@ function renderAboutChapter() {
 
             <!-- Bento 2: Interaktiv Kort sagt / Lidt mere nørdet switcher -->
             <div class="about-bento-card mt-4 p-5" data-about-switcher>
-              <div class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3.5">
-                <span class="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">
-                  Vælg vinkel
-                </span>
+              <div class="mb-4 flex flex-wrap items-center justify-start gap-3 border-b border-[var(--border-subtle)] pb-3.5">
                 <div
                   role="tablist"
                   aria-label="Vælg beskrivelse i Om mig"

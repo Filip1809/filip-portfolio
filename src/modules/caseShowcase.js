@@ -60,11 +60,6 @@ function createBeforeAfterMarkup(beforeSrc, afterSrc, projectTitle) {
           </span>
         </div>
       </div>
-
-      <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/85 px-4 py-2.5 text-[11px] font-semibold text-[var(--ink-secondary)] sm:px-6">
-        <span>Træk skyderen eller brug piletasterne for at sammenligne</span>
-        <span class="text-[var(--ink-muted)]" data-ba-readout>50% før / 50% efter</span>
-      </div>
     </div>
   `;
 }
@@ -75,7 +70,6 @@ function attachSliderBehavior(slider) {
 
   const viewport = slider.querySelector('.ba-viewport');
   const handle = slider.querySelector('[data-ba-handle]');
-  const readout = slider.querySelector('[data-ba-readout]');
   if (!viewport || !handle) return;
 
   const nfPill = attachSliderPercentPill(slider);
@@ -90,9 +84,6 @@ function attachSliderBehavior(slider) {
     slider.dataset.hideBefore = String(percent < 18);
     slider.dataset.hideAfter = String(percent > 82);
     handle.setAttribute('aria-valuenow', String(percent));
-    if (readout) {
-      readout.textContent = `${percent}% før / ${100 - percent}% efter`;
-    }
     nfPill?.update(percent);
   }
 
