@@ -36,10 +36,4 @@ export const EXPERIMENTS = {
   gsapExtras: true,
   /** Whisper-subtle live GitHub push heartbeat in footer (30 min sessionStorage cache) */
   githubPulse: true,
-
-  // Batch 3B
-  /** On-demand 2D Matter.js gravity sandbox inside "Værktøjerne i min hverdag" */
-  matterPhysics: true,
-  /** Zero-dependency @paper-design/shaders ambient layer on #statement + Hero A/B switcher */
-  paperShaders: true,
 };

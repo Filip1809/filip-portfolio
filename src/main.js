@@ -25,8 +25,6 @@ import { initCommandPalette } from './modules/commandPalette.js';
 import { initCaseLightbox } from './modules/caseLightbox.js';
 import { initStudioLab } from './modules/studioLab.js';
 import { initGithubPulse } from './modules/githubPulse.js';
-import { initMatterTools } from './modules/matterTools.js';
-import { initPaperShaders } from './modules/paperShaders.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -62,8 +60,6 @@ if (root) {
   initCardSpotlight();
   initMagneticCta();
   initCaseLightbox();
-  initMatterTools();
-  initPaperShaders(heroWebgl);
   initStudioLab(heroWebgl);
   initGsapExtras();
   initGithubPulse();

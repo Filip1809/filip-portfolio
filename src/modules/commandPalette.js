@@ -126,15 +126,12 @@ const ICONS = {
   link: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11 4.93"/><path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 1 0 7.07 7.07L13 19.07"/></svg>',
   sound: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>',
   lab: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.2l-4.6 8.3A2 2 0 0 0 7.1 20h9.8a2 2 0 0 0 1.7-2.5L14 9.2V3"/><path d="M8.5 14h7"/></svg>',
-  gravity: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>',
 };
 
 function buildCommands() {
   const soundOn = getSoundEnabled();
   const studioLabApi = EXPERIMENTS.studioLab ? window.__portfolioStudioLab : null;
   const studioLabOpen = Boolean(studioLabApi?.isOpen?.());
-  const matterApi = EXPERIMENTS.matterPhysics ? window.__portfolioMatterTools : null;
-  const matterActive = Boolean(matterApi?.isActive?.());
 
   const commands = [
     // Navigation
@@ -263,30 +260,6 @@ function buildCommands() {
       },
     },
   ];
-
-  if (matterApi) {
-    commands.push({
-      id: 'act-toggle-matter',
-      group: 'Handlinger',
-      label: matterActive
-        ? 'Slå tyngdekraft fra (Værktøjer)'
-        : 'Slå tyngdekraft til (Værktøjer)',
-      hint: 'Interaktiv fysikboks med værktøjs-badges',
-      keywords: 'tyngdekraft matter fysik værktøjer sandkasse leg bounce',
-      icon: ICONS.gravity,
-      badge: matterActive ? 'Til' : 'Fra',
-      badgeActive: matterActive,
-      run: () => {
-        scrollToSection('vaerktoejer');
-        window.setTimeout(() => {
-          const nextState = matterApi.toggle();
-          showGlobalToast(
-            nextState ? 'Tyngdekraft slået til' : 'Tilbage til værktøjsbånd'
-          );
-        }, 260);
-      },
-    });
-  }
 
   if (studioLabApi) {
     commands.push({
