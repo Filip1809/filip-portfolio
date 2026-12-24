@@ -401,10 +401,6 @@ function renderBeatsProjectChapter(project, activeBeatIndex, index) {
             <!-- Samlet bundlinje med metadata og handlinger -->
             <div class="mt-6 flex flex-col gap-5 border-t border-[var(--border-subtle)] pt-5 lg:flex-row lg:items-center lg:justify-between">
               <div class="flex flex-col gap-3">
-                <div class="text-xs text-[var(--ink-muted)]">
-                  <span class="font-bold uppercase tracking-[0.08em]">Rolle:</span>
-                  <span class="ml-1.5 text-[var(--ink-secondary)]">${escapeHtml(project.role)}</span>
-                </div>
                 <div class="flex flex-wrap gap-1.5">
                   ${project.stack
                     .map(
@@ -519,10 +515,6 @@ function renderViewsProjectChapter(project, activeViewIndex, index) {
                   Fungerende demo med slagtedatoer, forudbestilling af kødkasser og lokalt ejer-panel, hvor du kan teste at rette priser og melde varer udsolgt uden login.
                 </p>
                 <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-                  <span class="text-xs text-[var(--ink-muted)]">
-                    <span class="font-bold uppercase tracking-[0.08em]">Rolle:</span>
-                    <span class="ml-1.5 text-[var(--ink-secondary)]">${escapeHtml(project.role)}</span>
-                  </span>
                   <div class="flex flex-wrap gap-1.5">
                     ${project.stack
                       .map(
