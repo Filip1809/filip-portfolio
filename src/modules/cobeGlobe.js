@@ -28,19 +28,6 @@ function canUseWebGL() {
   }
 }
 
-function getDanishClockText() {
-  try {
-    const time = new Intl.DateTimeFormat('da-DK', {
-      timeZone: 'Europe/Copenhagen',
-      hour: '2-digit',
-      minute: '2-digit',
-    }).format(new Date());
-    return `Danmark · ${time}`;
-  } catch {
-    return 'Danmark · CET';
-  }
-}
-
 function shortestAngleDiff(current, target) {
   const twoPi = Math.PI * 2;
   let diff = ((target - current + Math.PI) % twoPi + twoPi) % twoPi - Math.PI;
@@ -52,7 +39,6 @@ function shortestAngleDiff(current, target) {
  * - Matches Soft Charcoal + Cobalt Blue (#5A8DF2) palette
  * - Breathing marker pin on Denmark
  * - Smooth drag-to-spin; gently recenters toward Europe/Denmark ~2.5s after release
- * - Minimal live Danish clock pill (`Danmark · HH:MM`) that spins straight back to Denmark on click
  * - Pauses automatically via IntersectionObserver when scrolled out of view
  */
 export function initCobeGlobe() {
@@ -76,24 +62,6 @@ export function initCobeGlobe() {
   stage.appendChild(canvas);
 
   slot.appendChild(stage);
-
-  // Live Danish clock pill mounted inside the contact card shell (clickable to recenter on Denmark)
-  const cardShell = slot.closest('.contact-card-shell') || section;
-  const clockBtn = document.createElement('button');
-  clockBtn.type = 'button';
-  clockBtn.className = 'cobe-clock-pill';
-  clockBtn.setAttribute('aria-label', 'Dansk tid, klik for at dreje globussen tilbage til Danmark');
-  clockBtn.title = 'Klik for at fokusere på Danmark';
-  clockBtn.innerHTML = `<span class="cobe-clock-dot" aria-hidden="true"></span><span data-cobe-clock-text>${getDanishClockText()}</span>`;
-  cardShell.appendChild(clockBtn);
-
-  const clockTextEl = clockBtn.querySelector('[data-cobe-clock-text]');
-  const updateClock = () => {
-    if (clockTextEl) {
-      clockTextEl.textContent = getDanishClockText();
-    }
-  };
-  const clockInterval = window.setInterval(updateClock, 60_000);
 
   let globe = null;
   let rafId = null;
@@ -120,8 +88,6 @@ export function initCobeGlobe() {
     lastReleaseTime = 0;
     startLoop();
   }
-
-  clockBtn.addEventListener('click', triggerRecenter);
 
   function getTargetSize() {
     const rect = stage.getBoundingClientRect();
@@ -161,7 +127,6 @@ export function initCobeGlobe() {
       });
     } catch {
       stage.remove();
-      clockBtn.remove();
       globe = null;
     }
   }
@@ -345,8 +310,6 @@ export function initCobeGlobe() {
     recenter: triggerRecenter,
     destroy() {
       stopLoop();
-      window.clearInterval(clockInterval);
-      clockBtn.removeEventListener('click', triggerRecenter);
       visibilityObserver?.disconnect();
       resizeObserver?.disconnect();
       window.removeEventListener('resize', handleResize);
@@ -357,7 +320,6 @@ export function initCobeGlobe() {
       globe?.destroy();
       globe = null;
       stage.remove();
-      clockBtn.remove();
     },
   };
 }

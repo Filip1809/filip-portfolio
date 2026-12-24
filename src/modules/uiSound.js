@@ -1,7 +1,7 @@
 export function initUiSound() {
   if (typeof window === 'undefined') return null;
 
-  let enabled = false;
+  let enabled = true;
   let audioCtx = null;
 
   function ensureContext() {

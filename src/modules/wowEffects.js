@@ -200,7 +200,7 @@ export function initRoughNotation(heroRevealPromise = Promise.resolve(false)) {
     });
   });
 
-  // Statement underline: restrained Emerald (#34D399) to echo the studio's live status accent
+  // Statement underline: match Hero's Cobalt (#5A8DF2) underline on regneark
   const statementText = document.querySelector('#statement [data-scroll-reveal-text]');
   if (statementText) {
     const phraseTarget = wrapStatementPhrase(statementText, [
@@ -214,12 +214,12 @@ export function initRoughNotation(heroRevealPromise = Promise.resolve(false)) {
         phraseTarget,
         {
           type: 'underline',
-          color: '#34D399',
-          strokeWidth: 2,
-          padding: 2,
+          color: '#5A8DF2',
+          strokeWidth: 2.2,
+          padding: 3,
           iterations: 2,
           animate: !reduced,
-          animationDuration: 760,
+          animationDuration: 680,
         },
         reduced
       );
