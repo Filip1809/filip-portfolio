@@ -27,8 +27,10 @@ export function initMatterTools() {
   function syncControlsVisibility() {
     const controls = document.querySelector('[data-matter-controls]');
     if (!controls) return;
-    const enabled = Boolean(EXPERIMENTS.matterPhysics) && !prefersReducedMotion;
-    controls.hidden = !enabled;
+    const nextHidden = !(Boolean(EXPERIMENTS.matterPhysics) && !prefersReducedMotion);
+    if (controls.hidden !== nextHidden) {
+      controls.hidden = nextHidden;
+    }
   }
 
   if (!EXPERIMENTS.matterPhysics || prefersReducedMotion) {
@@ -68,11 +70,18 @@ export function initMatterTools() {
   function updateButtons() {
     const { controls, toggleBtn, toggleLabel, resetBtn } = getControls();
     if (!controls || !toggleBtn || !toggleLabel) return;
-    controls.hidden = false;
-    controls.dataset.active = String(active);
-    toggleBtn.setAttribute('aria-pressed', String(active));
-    toggleLabel.textContent = active ? 'Tilbage til bånd' : 'Tyngdekraft';
-    if (resetBtn) {
+    const nextActive = String(active);
+    const nextLabel = active ? 'Tilbage til bånd' : 'Tyngdekraft';
+
+    if (controls.hidden) controls.hidden = false;
+    if (controls.dataset.active !== nextActive) controls.dataset.active = nextActive;
+    if (toggleBtn.getAttribute('aria-pressed') !== nextActive) {
+      toggleBtn.setAttribute('aria-pressed', nextActive);
+    }
+    if (toggleLabel.textContent !== nextLabel) {
+      toggleLabel.textContent = nextLabel;
+    }
+    if (resetBtn && resetBtn.hidden !== !active) {
       resetBtn.hidden = !active;
     }
   }
@@ -382,15 +391,18 @@ export function initMatterTools() {
 
   document.addEventListener('click', handleClick);
 
-  // Sync button state whenever marqueeStrips finishes mounting
+  // Sync button state once when marqueeStrips finishes mounting (idempotent, no subtree loop)
   const appRoot = document.querySelector('#app');
   const mountObserver = appRoot
     ? new MutationObserver(() => {
-        syncControlsVisibility();
-        updateButtons();
+        if (document.querySelector('[data-matter-controls]')) {
+          syncControlsVisibility();
+          updateButtons();
+          mountObserver.disconnect();
+        }
       })
     : null;
-  if (mountObserver && appRoot) {
+  if (mountObserver && appRoot && !document.querySelector('[data-matter-controls]')) {
     mountObserver.observe(appRoot, { childList: true, subtree: true });
   }
 
