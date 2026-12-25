@@ -72,5 +72,5 @@ npm run preview
 - **Hjemmeside:** [filip1809.github.io/filip-portfolio](https://filip1809.github.io/filip-portfolio/)
 - **E-mail:** [Fdj@newlines.dk](mailto:Fdj@newlines.dk)
 - **GitHub:** [github.com/Filip1809](https://github.com/Filip1809)
-- **LinkedIn:** [linkedin.com/in/filip-johannesen](https://www.linkedin.com/in/filip-johannesen/)
+- **LinkedIn:** [linkedin.com/in/filip-damsgaard](https://www.linkedin.com/in/filip-damsgaard/)
 - **Instagram:** [@filipdamsgaard.dk](https://www.instagram.com/filipdamsgaard.dk/)

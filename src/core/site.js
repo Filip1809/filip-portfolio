@@ -31,8 +31,8 @@ export const SITE_PROFILE = {
     },
     {
       label: 'LinkedIn',
-      handle: 'linkedin.com/in/filip-johannesen',
-      url: 'https://www.linkedin.com/in/filip-johannesen/',
+      handle: 'linkedin.com/in/filip-damsgaard',
+      url: 'https://www.linkedin.com/in/filip-damsgaard/',
     },
     {
       label: 'Instagram',
