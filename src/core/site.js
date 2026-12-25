@@ -8,8 +8,8 @@ export const CONTACT_CONFIG = {
   // 2. Indsæt dit statiske formular-endpoint her før lancering:
   //    - Formspree: 'https://formspree.io/f/DIN-FORM-ID'
   //    - Web3Forms: 'https://api.web3forms.com/submit' (og udfyld web3FormsKey herunder)
-  formEndpoint: '',
-  web3FormsKey: '',
+  formEndpoint: 'https://api.web3forms.com/submit',
+  web3FormsKey: 'bb3d1571-2728-4c11-81df-daa1cca1257c',
 };
 
 export const SITE_PROFILE = {
@@ -31,13 +31,13 @@ export const SITE_PROFILE = {
     },
     {
       label: 'LinkedIn',
-      handle: 'linkedin.com/in/filip-damsgaard',
-      url: 'https://linkedin.com/in/filip-damsgaard',
+      handle: 'linkedin.com/in/filip-johannesen',
+      url: 'https://www.linkedin.com/in/filip-johannesen/',
     },
     {
       label: 'Instagram',
-      handle: 'instagram.com/filipdamsgaard',
-      url: 'https://instagram.com/filipdamsgaard',
+      handle: 'instagram.com/filipdamsgaard.dk',
+      url: 'https://www.instagram.com/filipdamsgaard.dk/',
     },
   ],
 };

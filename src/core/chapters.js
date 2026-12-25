@@ -63,7 +63,7 @@ function renderMediaContent(media, showcaseId) {
           <div class="mobile-subtab-rail" role="group" aria-label="Skift mellem skærmbilleder">
             ${slideTabs}
           </div>
-          <span data-showcase-counter class="shrink-0 text-[11px] font-medium tabular-nums text-[var(--ink-muted)]">01 / ${String(slides.length).padStart(2, '0')}</span>
+          <span data-showcase-counter class="hidden shrink-0 text-[11px] font-medium tabular-nums text-[var(--ink-muted)] md:inline">01 / ${String(slides.length).padStart(2, '0')}</span>
         </div>
       </div>
     `;
@@ -243,7 +243,7 @@ export function renderViewsStageContent(project, activeViewIndex) {
         <div class="mobile-subtab-rail" role="group" aria-label="Skift mellem visninger på ${escapeHtml(project.title)}">
           ${singleRowTabs}
         </div>
-        <span class="shrink-0 text-[11px] font-medium tabular-nums text-[var(--ink-muted)]">
+        <span class="hidden shrink-0 text-[11px] font-medium tabular-nums text-[var(--ink-muted)] md:inline">
           ${String(clampedIndex + 1).padStart(2, '0')} / ${String(flatSlides.length).padStart(2, '0')}
         </span>
       </div>

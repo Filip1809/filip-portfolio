@@ -288,11 +288,11 @@ export function initCore(root) {
       'text-[var(--ink-primary)]',
       'border-red-500/60',
       'bg-red-500/10',
-      'text-red-200'
+      'text-red-700'
     );
 
     if (type === 'error') {
-      feedbackEl.classList.add('border-red-500/60', 'bg-red-500/10', 'text-red-200');
+      feedbackEl.classList.add('border-red-500/60', 'bg-red-500/10', 'text-red-700');
     } else {
       feedbackEl.classList.add(
         'border-[var(--accent)]',
@@ -345,6 +345,8 @@ export function initCore(root) {
 
     if (CONTACT_CONFIG.web3FormsKey) {
       payload.access_key = CONTACT_CONFIG.web3FormsKey;
+      payload.subject = 'Ny henvendelse fra filipdamsgaard.dk';
+      payload.from_name = name;
     }
 
     try {
@@ -359,7 +361,8 @@ export function initCore(root) {
         body: JSON.stringify(payload),
       });
 
-      if (!response.ok) {
+      const result = await response.json().catch(() => null);
+      if (!response.ok || (result && result.success === false)) {
         throw new Error('Request failed');
       }
 

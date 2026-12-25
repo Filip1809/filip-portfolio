@@ -163,9 +163,13 @@
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
+  flex: 1 1 auto;
   max-width: 100%;
   min-width: 0;
+  padding-right: 1.5rem;
   padding-bottom: 1px;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 28px), transparent 100%);
 }
 
 .mobile-subtab-rail::-webkit-scrollbar {
@@ -176,6 +180,9 @@
   .mobile-subtab-rail {
     flex-wrap: wrap;
     overflow-x: visible;
+    padding-right: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }
 
