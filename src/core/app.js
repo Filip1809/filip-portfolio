@@ -21,6 +21,7 @@ export function initCore(root) {
 
   let lockedScrollY = null;
   let copyResetTimer = null;
+  let modalCloseTimer = null;
   const showcaseControllers = new Map();
 
   function clearShowcaseTimers(scope = root) {
@@ -150,8 +151,33 @@ export function initCore(root) {
 
   function renderModal(restoreScroll = true) {
     if (!modalRoot) return;
+    if (modalCloseTimer) {
+      window.clearTimeout(modalCloseTimer);
+      modalCloseTimer = null;
+    }
+
     const processProject = projects.find((item) => item.id === state.activeProcessProjectId);
-    modalRoot.innerHTML = renderProcessModal(processProject);
+    if (processProject) {
+      modalRoot.innerHTML = renderProcessModal(processProject);
+      syncScrollLock(restoreScroll);
+      return;
+    }
+
+    const existingModal = modalRoot.querySelector('#process-modal');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (existingModal && !prefersReducedMotion) {
+      existingModal.dataset.closing = 'true';
+      modalCloseTimer = window.setTimeout(() => {
+        modalCloseTimer = null;
+        if (!state.activeProcessProjectId) {
+          modalRoot.innerHTML = '';
+          syncScrollLock(restoreScroll);
+        }
+      }, 190);
+      return;
+    }
+
+    modalRoot.innerHTML = '';
     syncScrollLock(restoreScroll);
   }
 
@@ -189,12 +215,19 @@ export function initCore(root) {
     if (mobileDesc) {
       const activeBeat = project.beats[nextIndex];
       mobileDesc.textContent = activeBeat?.teaser || activeBeat?.text || '';
+      mobileDesc.classList.remove('stage-swap-enter');
+      void mobileDesc.offsetWidth;
+      mobileDesc.classList.add('stage-swap-enter');
     }
 
     const stage = root.querySelector(`[data-project-stage="${projectId}"]`);
     if (stage) {
       clearShowcaseTimers(stage);
       stage.innerHTML = renderBeatsStageContent(project, nextIndex);
+      const firstChild = stage.firstElementChild;
+      if (firstChild) {
+        firstChild.classList.add('stage-swap-enter');
+      }
       setupShowcases(stage);
     }
   }

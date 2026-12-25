@@ -200,7 +200,11 @@
   padding: 0.45rem 0.75rem;
   font-size: 0.75rem;
   font-weight: 500;
-  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease, transform 140ms ease;
+}
+
+.manual-slide-btn:active {
+  transform: scale(0.97);
 }
 
 @media (min-width: 768px) {
@@ -223,7 +227,11 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease, transform 140ms ease;
+}
+
+.mobile-beat-tab:active {
+  transform: scale(0.97);
 }
 
 .mobile-beat-tab[data-active="true"] {
@@ -246,7 +254,7 @@
   font-weight: 600;
 }
 
-/* Skarpt billedskift uden ghosting/dobbelt-eksponering */
+/* Skarpt billedskift med blød indgang uden ghosting */
 .showcase-slide {
   display: none;
   position: absolute;
@@ -255,6 +263,43 @@
 
 .showcase-slide[data-active="true"] {
   display: block;
+  animation: stageSwapIn 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stage-swap-enter {
+  animation: stageSwapIn 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes stageSwapIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Diskret forstør-indikator på klikbare case-billeder */
+.stage-zoom-hint {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-subtle);
+  background-color: rgba(255, 255, 255, 0.94);
+  padding: 0.3rem 0.6rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  box-shadow: 0 2px 10px rgba(21, 22, 24, 0.1);
+  pointer-events: none;
+  transition: border-color 160ms ease, color 160ms ease;
 }
 
 /* Projekt-hop-bjælke over #arbejde */
@@ -595,14 +640,23 @@
 /* Solid #FFFFFF case-study modal ("Læs processen") */
 .process-modal-backdrop {
   background-color: rgba(21, 22, 24, 0.45);
-  animation: modalFadeIn 180ms ease;
+  animation: modalFadeIn 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .process-modal-panel {
   background-color: #ffffff;
   border-radius: calc(var(--radius-card) + 4px) calc(var(--radius-card) + 4px) 0 0;
   box-shadow: 0 24px 64px rgba(21, 22, 24, 0.2);
-  animation: modalPanelIn 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: modalPanelIn 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.process-modal-backdrop[data-closing="true"] {
+  pointer-events: none;
+  animation: modalFadeOut 190ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.process-modal-backdrop[data-closing="true"] .process-modal-panel {
+  animation: modalPanelOut 190ms cubic-bezier(0.4, 0, 1, 1) forwards;
 }
 
 @media (min-width: 640px) {
@@ -638,15 +692,72 @@
   to { opacity: 1; }
 }
 
+@keyframes modalFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
 @keyframes modalPanelIn {
   from {
     opacity: 0;
-    transform: translateY(12px) scale(0.99);
+    transform: translateY(18px) scale(0.985);
   }
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
+}
+
+@keyframes modalPanelOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+}
+
+/* Live CMS foto-vælger og vare-status */
+.cms-photo-btn {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 2px solid var(--border-subtle);
+  aspect-ratio: 16 / 10;
+  transition: border-color 160ms ease, transform 140ms ease;
+}
+
+.cms-photo-btn:hover {
+  border-color: var(--border-strong);
+}
+
+.cms-photo-btn[data-active="true"] {
+  border-color: var(--accent);
+}
+
+.cms-photo-btn:active {
+  transform: scale(0.97);
+}
+
+.cms-item-sold-btn {
+  min-height: 32px;
+  border-radius: 6px;
+  border: 1px solid rgba(22, 101, 52, 0.35);
+  background-color: rgba(22, 101, 52, 0.08);
+  color: #166534;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.cms-item-sold-btn[aria-pressed="true"] {
+  border-color: var(--border-strong);
+  background-color: var(--bg-band);
+  color: var(--ink-muted);
 }
 
 /* Global bottom-center toast */
@@ -718,7 +829,9 @@
     transition: none;
   }
   .process-modal-backdrop,
-  .process-modal-panel {
+  .process-modal-panel,
+  .showcase-slide[data-active="true"],
+  .stage-swap-enter {
     animation: none;
     transition: none;
     transform: none !important;

@@ -8,6 +8,17 @@ import {
   ABOUT_PERSPECTIVES,
 } from '../data/content.js';
 
+function renderZoomHintBadge() {
+  return `
+    <span class="stage-zoom-hint" aria-hidden="true">
+      <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 2h4v4M6 14H2v-4M14 2l-4.5 4.5M2 14l4.5-4.5" />
+      </svg>
+      <span>Forstør</span>
+    </span>
+  `;
+}
+
 function renderMediaContent(media, showcaseId) {
   if (!media) return '';
 
@@ -21,6 +32,7 @@ function renderMediaContent(media, showcaseId) {
           alt="${escapeHtml(slide.alt || '')}"
           width="1600"
           height="1000"
+          data-stage-zoomable="true"
           data-slide-index="${index}"
           data-active="${index === 0}"
           loading="${index === 0 ? 'eager' : 'lazy'}"
@@ -59,6 +71,7 @@ function renderMediaContent(media, showcaseId) {
       >
         <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-band)]">
           ${slidesMarkup}
+          ${renderZoomHintBadge()}
         </div>
 
         <div class="flex items-center justify-between gap-3 bg-[var(--bg-surface)] px-3.5 py-2.5 sm:px-5 sm:py-3">
@@ -80,10 +93,12 @@ function renderMediaContent(media, showcaseId) {
         alt="${escapeHtml(media.alt || '')}"
         width="1600"
         height="1000"
+        data-stage-zoomable="true"
         loading="lazy"
         decoding="async"
         class="h-full w-full object-cover object-top"
       />
+      ${renderZoomHintBadge()}
     </div>
   `;
 }
@@ -224,6 +239,9 @@ export function renderViewsStageContent(project, activeViewIndex) {
         data-action="select-project-view"
         data-project-id="${escapeHtml(project.id)}"
         data-view-index="${index}"
+        data-slide-src="${escapeHtml(slide.src)}"
+        data-slide-alt="${escapeHtml(slide.alt || slide.label || project.title)}"
+        data-slide-label="${escapeHtml(slide.label || `Visning ${index + 1}`)}"
         data-active="${index === clampedIndex}"
         aria-pressed="${index === clampedIndex}"
         class="manual-slide-btn"
@@ -235,17 +253,19 @@ export function renderViewsStageContent(project, activeViewIndex) {
     .join('');
 
   return `
-    <div class="select-none">
+    <div class="select-none" data-views-stage="true" data-current-view="${clampedIndex}">
       <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-band)]">
         <img
           src="${escapeHtml(activeSlide.src)}"
           alt="${escapeHtml(activeSlide.alt || project.title)}"
           width="1440"
           height="900"
+          data-stage-zoomable="true"
           loading="lazy"
           decoding="async"
-          class="h-full w-full object-cover object-top"
+          class="stage-swap-enter h-full w-full object-cover object-top"
         />
+        ${renderZoomHintBadge()}
       </div>
 
       <div class="flex items-center justify-between gap-3 bg-[var(--bg-surface)] px-3.5 py-2.5 sm:px-5 sm:py-3">
@@ -633,31 +653,44 @@ function renderProcessChapter() {
 
           <div class="grid divide-y divide-[var(--border-subtle)] md:grid-cols-2 md:divide-x md:divide-y-0">
             <!-- Venstre: Redigering -->
-            <div class="p-5 sm:p-7">
-              <div class="text-xs font-semibold text-[var(--accent)]">
-                Prøv selv: Ret teksten eller slå status fra
+            <div class="flex flex-col gap-4 p-5 sm:p-7">
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-xs font-semibold text-[var(--accent)]">
+                  Prøv selv: Ret din forside her
+                </div>
+                <button
+                  type="button"
+                  data-action="reset-cms-demo"
+                  class="text-[11px] font-semibold text-[var(--ink-muted)] underline decoration-[var(--border-strong)] underline-offset-2 transition-colors hover:text-[var(--ink-primary)]"
+                >
+                  Nulstil
+                </button>
               </div>
 
-              <label for="wb-cms-input" class="mt-4 block text-xs font-semibold text-[var(--ink-secondary)]">
-                Dagens besked på forsiden
-              </label>
-              <input
-                id="wb-cms-input"
-                type="text"
-                maxlength="40"
-                value="Stalddørssalg lørdag kl. 10-14"
-                data-cms-headline-input
-                class="ws-input mt-1.5"
-              />
+              <!-- 1. Forsidebesked -->
+              <div>
+                <label for="wb-cms-input" class="block text-xs font-semibold text-[var(--ink-secondary)]">
+                  Dagens besked på forsiden
+                </label>
+                <input
+                  id="wb-cms-input"
+                  type="text"
+                  maxlength="46"
+                  value="Stalddørssalg lørdag kl. 10-14"
+                  data-cms-headline-input
+                  class="ws-input mt-1.5"
+                />
+              </div>
 
+              <!-- 2. Butiksstatus -->
               <button
                 type="button"
                 data-action="toggle-demo-status"
                 aria-pressed="false"
-                class="demo-status-switch mt-4 flex min-h-[46px] w-full items-center justify-between gap-3 rounded-[7px] border border-[var(--border-strong)] bg-[var(--bg-base)] px-3.5 py-2 text-left transition-colors hover:border-[#166534]"
+                class="demo-status-switch flex min-h-[44px] w-full items-center justify-between gap-3 rounded-[7px] border border-[var(--border-strong)] bg-[var(--bg-base)] px-3.5 py-2 text-left transition-colors hover:border-[#166534]"
               >
                 <span class="min-w-0">
-                  <span class="block text-[11px] text-[var(--ink-muted)]">Status</span>
+                  <span class="block text-[11px] text-[var(--ink-muted)]">Gårdbutik-status</span>
                   <span class="mt-0.5 flex items-center gap-1.5 text-xs font-bold text-[var(--ink-primary)]">
                     <span data-demo-status-dot class="inline-block h-2 w-2 rounded-full bg-[#166534]"></span>
                     <span data-demo-status-text>Åben</span>
@@ -667,6 +700,114 @@ function renderProcessChapter() {
                   <span class="demo-switch-thumb"></span>
                 </span>
               </button>
+
+              <!-- 3. Priser & lager på 2 varer -->
+              <div class="border-t border-[var(--border-subtle)] pt-3.5">
+                <div class="text-xs font-semibold text-[var(--ink-secondary)]">
+                  Priser og lagerstatus
+                </div>
+                <div class="mt-2 space-y-2">
+                  <div class="flex items-center justify-between gap-2 rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-base)] px-3 py-2">
+                    <label for="cms-price-0" class="min-w-0 flex-1 truncate text-xs font-semibold text-[var(--ink-primary)]">
+                      Kødkasse 10 kg
+                    </label>
+                    <div class="flex shrink-0 items-center gap-1.5">
+                      <input
+                        id="cms-price-0"
+                        type="number"
+                        min="0"
+                        max="99999"
+                        step="5"
+                        value="1250"
+                        data-cms-price-input="0"
+                        aria-label="Pris på Kødkasse 10 kg i kr."
+                        class="w-[74px] rounded-[6px] border border-[var(--border-strong)] bg-[#FFFFFF] px-2 py-1 text-right text-xs font-semibold tabular-nums text-[var(--ink-primary)]"
+                      />
+                      <span class="text-[11px] text-[var(--ink-muted)]">kr.</span>
+                      <button
+                        type="button"
+                        data-action="toggle-cms-item"
+                        data-item-index="0"
+                        aria-pressed="false"
+                        class="cms-item-sold-btn"
+                      >
+                        På lager
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between gap-2 rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-base)] px-3 py-2">
+                    <label for="cms-price-1" class="min-w-0 flex-1 truncate text-xs font-semibold text-[var(--ink-primary)]">
+                      Hakket oksekød 500 g
+                    </label>
+                    <div class="flex shrink-0 items-center gap-1.5">
+                      <input
+                        id="cms-price-1"
+                        type="number"
+                        min="0"
+                        max="99999"
+                        step="5"
+                        value="95"
+                        data-cms-price-input="1"
+                        aria-label="Pris på Hakket oksekød 500 g i kr."
+                        class="w-[74px] rounded-[6px] border border-[var(--border-strong)] bg-[#FFFFFF] px-2 py-1 text-right text-xs font-semibold tabular-nums text-[var(--ink-primary)]"
+                      />
+                      <span class="text-[11px] text-[var(--ink-muted)]">kr.</span>
+                      <button
+                        type="button"
+                        data-action="toggle-cms-item"
+                        data-item-index="1"
+                        aria-pressed="false"
+                        class="cms-item-sold-btn"
+                      >
+                        På lager
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4. Skift forsidebillede -->
+              <div class="border-t border-[var(--border-subtle)] pt-3.5">
+                <div class="text-xs font-semibold text-[var(--ink-secondary)]">
+                  Skift forsidebillede
+                </div>
+                <div class="mt-2 grid grid-cols-3 gap-2" role="group" aria-label="Vælg forsidebillede i demo">
+                  <button
+                    type="button"
+                    data-action="select-cms-photo"
+                    data-photo-src="./media/skovbryn-hero.webp"
+                    data-photo-alt="Gårdbutik forside med kvæg på marken"
+                    data-active="true"
+                    aria-pressed="true"
+                    class="cms-photo-btn"
+                  >
+                    <img src="./media/skovbryn-hero.webp" alt="Kvæg på marken" width="1440" height="900" loading="lazy" decoding="async" class="h-full w-full object-cover object-top" />
+                  </button>
+                  <button
+                    type="button"
+                    data-action="select-cms-photo"
+                    data-photo-src="./media/skovbryn-kasser.webp"
+                    data-photo-alt="Udvalg af kødkasser i gårdbutikken"
+                    data-active="false"
+                    aria-pressed="false"
+                    class="cms-photo-btn"
+                  >
+                    <img src="./media/skovbryn-kasser.webp" alt="Kødkasser" width="1440" height="900" loading="lazy" decoding="async" class="h-full w-full object-cover object-top" />
+                  </button>
+                  <button
+                    type="button"
+                    data-action="select-cms-photo"
+                    data-photo-src="./media/damsgaard-hero.webp"
+                    data-photo-alt="Galloway-kvæg på engen"
+                    data-active="false"
+                    aria-pressed="false"
+                    class="cms-photo-btn"
+                  >
+                    <img src="./media/damsgaard-hero.webp" alt="Kvæg på engen" width="1920" height="1200" loading="lazy" decoding="async" class="h-full w-full object-cover object-top" />
+                  </button>
+                </div>
+              </div>
             </div>
 
             <!-- Højre: Mini-butiksforside der opdaterer live -->
@@ -684,7 +825,21 @@ function renderProcessChapter() {
                   </div>
                 </div>
 
-                <!-- Varmt papir-hero/opslagsbånd -->
+                <!-- Live forsidebillede -->
+                <div class="relative aspect-[16/7] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-band)]">
+                  <img
+                    data-cms-live-photo
+                    src="./media/skovbryn-hero.webp"
+                    alt="Gårdbutik forside med kvæg på marken"
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    class="h-full w-full object-cover object-top transition-opacity duration-200"
+                  />
+                </div>
+
+                <!-- Varmt papir-opslagsbånd + live varekort -->
                 <div class="p-4 sm:p-5">
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <span class="text-[11px] font-medium text-[var(--ink-muted)]">
@@ -702,24 +857,42 @@ function renderProcessChapter() {
 
                   <p
                     data-cms-live-headline
-                    class="mt-2.5 text-lg font-bold leading-snug tracking-[-0.02em] text-[var(--ink-primary)] sm:text-xl"
+                    class="mt-2 text-lg font-bold leading-snug tracking-[-0.02em] text-[var(--ink-primary)] sm:text-xl"
                   >
                     Stalddørssalg lørdag kl. 10-14
                   </p>
 
-                  <p class="mt-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
-                    Afhentning direkte ved stalden. Ingen forudbetaling på hjemmesiden.
-                  </p>
+                  <!-- Live vareliste -->
+                  <div class="mt-3.5 divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)] bg-[#FFFFFF] px-3">
+                    <div data-cms-live-item="0" class="flex items-center justify-between gap-2 py-2.5 text-xs">
+                      <span data-cms-live-item-name="0" class="font-semibold text-[var(--ink-primary)]">Kødkasse 10 kg</span>
+                      <div class="flex items-center gap-2">
+                        <span data-cms-live-price="0" class="font-bold tabular-nums text-[var(--ink-primary)]">1.250 kr.</span>
+                        <span data-cms-live-stock="0" class="rounded-full bg-[#166534]/10 px-2 py-0.5 text-[10px] font-semibold text-[#166534]">På lager</span>
+                      </div>
+                    </div>
+                    <div data-cms-live-item="1" class="flex items-center justify-between gap-2 py-2.5 text-xs">
+                      <span data-cms-live-item-name="1" class="font-semibold text-[var(--ink-primary)]">Hakket oksekød 500 g</span>
+                      <div class="flex items-center gap-2">
+                        <span data-cms-live-price="1" class="font-bold tabular-nums text-[var(--ink-primary)]">95 kr.</span>
+                        <span data-cms-live-stock="1" class="rounded-full bg-[#166534]/10 px-2 py-0.5 text-[10px] font-semibold text-[#166534]">På lager</span>
+                      </div>
+                    </div>
+                  </div>
 
-                  <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3 text-[11px] text-[var(--ink-muted)]">
-                    <span>Sæsonvarer og krogmodnet oksekød</span>
-                    <span class="font-medium text-[var(--accent)]">Se udvalg &rarr;</span>
+                  <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--ink-muted)]">
+                    <span>Afhentning direkte ved stalden</span>
+                    <a
+                      href="https://filip1809.github.io/skovbryn-gaardbutik/"
+                      target="_blank"
+                      rel="noreferrer"
+                      class="font-semibold text-[var(--accent)] underline decoration-[var(--border-strong)] underline-offset-2 hover:decoration-[var(--accent)]"
+                    >
+                      Prøv hele Skovbryn-panelet &nearr;
+                    </a>
                   </div>
                 </div>
               </div>
-              <p class="mt-2.5 text-[11px] text-[var(--ink-muted)]">
-                Skriv i feltet eller skift status til venstre. Ændringerne vises på forsiden med det samme.
-              </p>
             </div>
           </div>
         </div>
