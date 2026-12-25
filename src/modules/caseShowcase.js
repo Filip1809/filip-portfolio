@@ -1,10 +1,4 @@
-import gsap from 'gsap';
-import { Flip } from 'gsap/Flip';
 import { escapeHtml } from '../core/utils.js';
-import { EXPERIMENTS } from '../config/experiments.js';
-import { attachSliderPercentPill } from './numberFlowWidgets.js';
-
-gsap.registerPlugin(Flip);
 
 function createBeforeAfterMarkup(beforeSrc, afterSrc, projectTitle) {
   return `
@@ -72,8 +66,6 @@ function attachSliderBehavior(slider) {
   const handle = slider.querySelector('[data-ba-handle]');
   if (!viewport || !handle) return;
 
-  const nfPill = attachSliderPercentPill(slider);
-
   let dragging = false;
   let percent = 50;
 
@@ -84,7 +76,6 @@ function attachSliderBehavior(slider) {
     slider.dataset.hideBefore = String(percent < 18);
     slider.dataset.hideAfter = String(percent > 82);
     handle.setAttribute('aria-valuenow', String(percent));
-    nfPill?.update(percent);
   }
 
   function updateFromClientX(clientX) {
@@ -95,10 +86,8 @@ function attachSliderBehavior(slider) {
   }
 
   viewport.addEventListener('pointerdown', (event) => {
-    // Kun primær knap / touch
     if (event.pointerType === 'mouse' && event.button !== 0) return;
     dragging = true;
-    nfPill?.setActive(true);
     try {
       viewport.setPointerCapture(event.pointerId);
     } catch {
@@ -116,7 +105,6 @@ function attachSliderBehavior(slider) {
   const stopDrag = (event) => {
     if (!dragging) return;
     dragging = false;
-    nfPill?.setActive(false);
     try {
       if (viewport.hasPointerCapture?.(event.pointerId)) {
         viewport.releasePointerCapture(event.pointerId);
@@ -133,25 +121,17 @@ function attachSliderBehavior(slider) {
     const step = event.shiftKey ? 10 : 5;
     if (event.key === 'ArrowLeft') {
       event.preventDefault();
-      nfPill?.setActive(true);
       setPercent(percent - step);
     } else if (event.key === 'ArrowRight') {
       event.preventDefault();
-      nfPill?.setActive(true);
       setPercent(percent + step);
     } else if (event.key === 'Home') {
       event.preventDefault();
-      nfPill?.setActive(true);
       setPercent(0);
     } else if (event.key === 'End') {
       event.preventDefault();
-      nfPill?.setActive(true);
       setPercent(100);
     }
-  });
-
-  handle.addEventListener('blur', () => {
-    if (!dragging) nfPill?.setActive(false);
   });
 }
 
@@ -188,79 +168,24 @@ export function initCaseShowcase() {
     observer.observe(workStack, { childList: true, subtree: true });
   }
 
-  // Aktiv markering i projekt-hop-bjælken og #om-mig vinkel-switcher (med GSAP Flip pill & height morph)
-  function ensureAboutFlipIndicator(switcher) {
-    const tablist = switcher?.querySelector('[role="tablist"]');
-    if (!tablist || !EXPERIMENTS.gsapExtras) return null;
-    let indicator = tablist.querySelector('[data-about-flip-pill]');
-    if (!indicator) {
-      indicator = document.createElement('span');
-      indicator.className = 'about-flip-pill';
-      indicator.dataset.aboutFlipPill = 'true';
-      indicator.setAttribute('aria-hidden', 'true');
-      const activeTab = tablist.querySelector('[data-active="true"]') || tablist.firstElementChild;
-      if (activeTab) {
-        activeTab.appendChild(indicator);
-      }
-    }
-    return indicator;
-  }
-
-  const initialAboutSwitcher = document.querySelector('[data-about-switcher]');
-  if (initialAboutSwitcher) {
-    ensureAboutFlipIndicator(initialAboutSwitcher);
-  }
-
+  // Rolig underline-tab switcher i #om-mig
   function selectAboutTab(tabId) {
     const switcher = document.querySelector('[data-about-switcher]');
     if (!switcher) return;
-
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const useFlip = EXPERIMENTS.gsapExtras && !prefersReduced;
-    const indicator = ensureAboutFlipIndicator(switcher);
-    const flipState = useFlip && indicator ? Flip.getState(indicator) : null;
-    const heightBefore = useFlip ? switcher.offsetHeight : 0;
 
     switcher.querySelectorAll('[data-action="select-about-tab"]').forEach((btn) => {
       const isActive = btn.dataset.aboutTab === tabId;
       btn.dataset.active = String(isActive);
       btn.setAttribute('aria-selected', String(isActive));
       btn.setAttribute('tabindex', isActive ? '0' : '-1');
-      if (isActive && indicator && indicator.parentNode !== btn) {
-        btn.appendChild(indicator);
-      }
     });
     switcher.querySelectorAll('[data-about-panel]').forEach((panel) => {
       const isActive = panel.dataset.aboutPanel === tabId;
       panel.classList.toggle('hidden', !isActive);
     });
-
-    if (flipState) {
-      Flip.from(flipState, {
-        duration: 0.34,
-        ease: 'power3.out',
-        absolute: false,
-      });
-    }
-
-    if (useFlip && heightBefore > 0) {
-      const heightAfter = switcher.offsetHeight;
-      if (Math.abs(heightAfter - heightBefore) > 2) {
-        gsap.fromTo(
-          switcher,
-          { height: heightBefore },
-          {
-            height: heightAfter,
-            duration: 0.32,
-            ease: 'power2.out',
-            clearProps: 'height',
-          }
-        );
-      }
-    }
   }
 
-  function handleJumpClick(event) {
+  function handleClick(event) {
     const aboutTabBtn = event.target.closest('[data-action="select-about-tab"]');
     if (aboutTabBtn && aboutTabBtn.dataset.aboutTab) {
       selectAboutTab(aboutTabBtn.dataset.aboutTab);
@@ -294,43 +219,13 @@ export function initCaseShowcase() {
     }
   }
 
-  // Rolig cursor-reaktiv spotlight/tilt på #om-mig redaktionelt portræt (kun desktop + ikke reduced motion)
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
-
-  function bindPortraitTilt() {
-    if (prefersReducedMotion || !hasFinePointer || EXPERIMENTS.atroposDepth) return;
-    document.querySelectorAll('[data-editorial-portrait]').forEach((card) => {
-      if (card.dataset.tiltBound === 'true') return;
-      card.dataset.tiltBound = 'true';
-
-      card.addEventListener('pointermove', (event) => {
-        const rect = card.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        const px = (event.clientX - rect.left) / rect.width;
-        const py = (event.clientY - rect.top) / rect.height;
-        card.style.setProperty('--spot-x', `${(px * 100).toFixed(1)}%`);
-        card.style.setProperty('--spot-y', `${(py * 100).toFixed(1)}%`);
-        const rotY = (px - 0.5) * 4.5;
-        const rotX = (0.5 - py) * 4.5;
-        card.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
-      });
-
-      card.addEventListener('pointerleave', () => {
-        card.style.transform = '';
-      });
-    });
-  }
-
-  bindPortraitTilt();
-
-  document.addEventListener('click', handleJumpClick);
+  document.addEventListener('click', handleClick);
   document.addEventListener('keydown', handleAboutTabKeydown);
 
   return {
     destroy() {
       observer?.disconnect();
-      document.removeEventListener('click', handleJumpClick);
+      document.removeEventListener('click', handleClick);
       document.removeEventListener('keydown', handleAboutTabKeydown);
     },
   };

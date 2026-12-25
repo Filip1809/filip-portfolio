@@ -1,59 +1,82 @@
 # Arkitektur: Filips portefølje
 
 ## Vision
-En personlig dansk porteføljehjemmeside for Filip Damsgaard Johannesen, bygget som et selvsikkert, mørkt digitalt studie med redaktionel scroll-fortælling. Selve porteføljen står som et flagskibsprojekt i sig selv med skarpt håndværk, stærke overskrifter, jordnær dansk tone, god luft og levende scroll-animationer.
+En personlig dansk porteføljehjemmeside for Filip Damsgaard Johannesen i en rolig, dagslysbaseret **Editorial Nordic Light ("Architectural Paper & Ink")**-retning, skabt til små danske virksomheder. Siden prioriterer klarhed, ærligt håndværk, stærke kundecases og hurtig indlæsning frem for effekter.
 
-## Visuel retning
-- **Farver:** Soft Charcoal (`#141518` base, `#1B1D22` løftede flader, `#090B10` fuldskærms-mobiloverlay), skarpt hvid tekst (`#F3F4F6`), lys grå sekundærtekst (`#B4BCCD`), afdæmpet metadata (`#788091`) og cobalt blue (`#5A8DF2` / `#7AA7E0`) som bevidst accent.
-- **Typografi:** `Plus Jakarta Sans` overalt med kraftige, tæt satte agency-overskrifter og ren, rolig brødtekst.
-- **Struktur:** Kontinuerlig 7-sektions opbygning med fast topnavigation på desktop, fuldskærms-overlay som mobilmenu (`#090B10`) og proces-modaler på begge cases:
-  1. **Åbning:** Selvsikker typografi, CTA til projekterne, afdæmpet 1px-faktapanel (`FOKUS`, `PRIS`, `DRIFT`, `STATUS`) på højre side og direkte genveje til hovedcasene.
-  2. **Hovedcase (Damsgaard Galloway):** Stort `16:10` fuldbredde-preview med 60 fps WebP-skærmserier og hover-pause, 3 klikbare fortælletrin (`01 Udgangspunktet`, `02 Redesignet`, `03 Det danske CMS`) direkte under billedet, hverdagseffekt-stribe, live-link og `Læs processen`-modal. Klargjort til Før/Efter-modul i Fase 3.
-  3. **Case 2 (Skovbryn Gårdbutik):** Stort `16:10` fuldbredde-preview med skifteknapper (`01 Gårdbutik`, `02 Admin-panel`), hverdagseffekt-stribe, 2-kolonne-oversigt, live-demo-link og `Læs processen`-modal.
-  4. **Ydelser:** Tre konkrete ydelseskort (`Ny hjemmeside fra bunden`, `Skræddersyet dansk admin-panel`, `Praktiske webværktøjer`) efterfulgt af fuldbredde-blokken `PRIS OG RAMMER`.
-  5. **Arbejdsgang:** Fire konkrete arbejdstrin (`Sådan arbejder jeg`) samt fuldbredde-blokken `Det laver jeg ikke`.
-  6. **Om mig:** 2-kolonne-sektion med fast `4:5` portrætbillede til venstre og personlig baggrund + fakta-liste til højre.
-  7. **Kontakt:** Klikbar e-mail (`mailto:`) med `Kopiér`-knap øverst, nedtonede sociale links under og en 3-felters kontaktformular klargjort til Formspree eller Web3Forms.
+*(Den tidligere mørke Soft Charcoal + Wow Lab-udgave er arkiveret på branchen `archive/dark-wow-lab`.)*
+
+## Visuel retning (Editorial Nordic Light)
+- **Farvepalette ("Architectural Paper & Ink"):**
+  - Papirbund (ground): `#F7F6F2` (varm alabast)
+  - Løftede flader: `#FFFFFF` og `#EFECE6`
+  - Skarpe `1px`-linjer (hairlines): `#E2DFD7` (subtil) og `#C9C4B8` (markant)
+  - Primær blæk (tekst): `#151618`
+  - Sekundær / afdæmpet tekst: `#4E535D` / `#737882`
+  - Eneste accentfarve: Deep Nordic Cobalt `#19345E` (hover `#122647`)
+- **Typografi:** `Plus Jakarta Sans` udelukkende i sentence case. Ingen pyntet monospace, bog-serifer eller kursive accentord.
+- **Struktur:**
+  - Åbne redaktionelle kolonner og skarpe `1px`-skillelinjer frem for mørke kort-i-kort-bokse.
+  - Fuldbredde sticky header (ingen flydende pill, der kolliderer med kundeskærmbilleder).
+  - Asymmetrisk, arbejdsfokuseret Hero med `Damsgaard Galloway` (Før/Efter-slider) placeret direkte over `#ydelser`.
+  - Relative billedstier (`./media/...`) og `base: './'` i Vite-konfigurationen, så siden kører rent på både lokal preview og GitHub Pages.
+
+## Eksplicitte forbud (Hard Bans)
+Følgende effekter og mønstre er permanent fjernet og må ikke snige sig tilbage:
+- Ingen mørke hero-gløder eller WebGL-røg (`ogl`).
+- Ingen kursive serif-accentord eller glødende eyebrow-prikker.
+- Ingen kørende marquees (hverken øverste hero-billedbånd eller tech-stack-ticker).
+- Ingen 3D-portrætvipning (`atropos`), koordinat-HUD (`56° N · DK`) eller sigtekorn.
+- Ingen `COBE`-globus i `#kontakt`.
+- Ingen `Ctrl+K`-kommandopalet eller flydende værktøjspill nederst til højre.
+- Ingen UI-kliklyde.
+- Ingen regnbuefarvede service-ikoner eller `rough-notation`-streger.
+- Ingen `<number-flow>`-tællere.
+- Ingen auto-skiftende case-study-timere.
+- Ingen overgjort proces-legetøj: **kun** den live danske CMS split-screen demo (`03 Eget panel`) bevares som eneste interaktive proces-bevis.
+
+## Bevarede interaktive beviser
+1. **Damsgaard Galloway Før/Efter-slider** (`src/modules/caseShowcase.js`)
+2. **PhotoSwipe-lightbox** i `"Læs processen"`-modaler (`src/modules/caseLightbox.js`)
+3. **Lenis smooth desktop-scroll** (`src/modules/smoothScroll.js`)
+4. **Live dansk CMS split-screen demo** (`03 Eget panel` i `src/modules/stickyProcess.js`)
 
 ## Teknisk stack
-- **Build tool & dev-server:** Vite (styret via terminal/CLI)
+- **Build tool & dev-server:** Vite (`base: './'`)
 - **Styling:** Tailwind CSS v4 + globale tema-variabler i `src/style.css`
 - **Logik:** Vanilla JavaScript (ES-moduler, intet tungt JS-framework)
-- **Bevægelse (Fase 3):** Målrettede npm-pakker som `gsap` (ScrollTrigger) og `lenis` til glidende scroll-fortælling
-- **Data:** Adskilt i `src/data/projects.json` og `src/core/site.js` frem for hardkodet indhold
+- **Aktive npm-pakker:** `lenis`, `gsap` og `photoswipe`
+- **Data:** Adskilt i `src/data/projects.json`, `src/data/content.js` og `src/core/site.js`
 - **Hosting & versionsstyring:** Git + GitHub (deploy til GitHub Pages via `npm run build`)
 
 ## Mappestruktur
 - `index.html` - Indgangspunkt og font-indlæsning (`Plus Jakarta Sans`)
-- `src/main.js` - Binder kerne og aktive moduler sammen
-- `src/style.css` - Tailwind-import, Soft Charcoal tema-variabler, showcase-overgange og knap-/kortstates
+- `src/main.js` - Binder kerne og de 5 bevarede moduler sammen
+- `src/style.css` - Tailwind-import, tema-variabler og rene komponentstyles
 - `src/core/` - Sidens klippefaste skelet:
-  - `app.js` - Tilstand, 60 fps showcase-styring, hover-pause, scroll-lås, kopiér-e-mail og kontaktformular
-  - `chapters.js` - Alle 7 sektioner og fuldbredde case-previews
-  - `header.js` - Desktop-topbar og fuldskærms-mobilmenu i `#090B10`
-  - `modal.js` - Mørk proces-modal (`Læs processen`)
+  - `app.js` - Tilstand, showcase-styring, scroll-lås, kopiér-e-mail og kontaktformular
+  - `chapters.js` - Alle sidens sektioner og fuldbredde case-previews
+  - `header.js` - Desktop-header og mobilmenu-overlay
+  - `modal.js` - Proces-modal (`Læs processen`)
   - `site.js` - Central profil-, kontakt- og formular-konfiguration (`CONTACT_CONFIG`)
   - `utils.js` - HTML-escaping og hjælpefunktioner
-- `src/modules/` - Isolerede moduler til Fase 3 (scroll-fortælling med GSAP/Lenis, Før/Efter-modul til Damsgaard Galloway m.m.)
-- `src/data/projects.json` - Strukturerede data, fortælletrin, proces-gennemgange og medie-serier til projekterne
-- `public/media/` - Optimerede WebP-billeder (live `1440×900` screenshots og `4:5` portræt)
+- `src/modules/` - De 5 bevarede, isolerede moduler:
+  - `smoothScroll.js` - Lenis smooth desktop-scroll
+  - `heroEntrance.js` - Diskret indgangsanimation på Hero
+  - `stickyProcess.js` - Arbejdsgang-interaktion og live dansk CMS split-screen demo
+  - `caseShowcase.js` - Før/Efter-slider og projekt-/Om mig-faner
+  - `caseLightbox.js` - PhotoSwipe-lightbox inde i `"Læs processen"`-modaler
+- `src/data/projects.json` - Strukturerede data, fortælletrin og proces-gennemgange
+- `public/media/` - Optimerede WebP-billeder (refererede relativt som `./media/...`)
 
-## Reglen om isolering (vigtigst for stabilitet)
-- `src/core/` skal altid stå skarpt, hurtigt og fuldt læsbart helt alene uden moduler.
-- Hver avanceret animation eller interaktiv funktion bygges som sit eget selvstændige modul i `src/modules/` og kobles på via `data-module-slot`, `data-scroll-chapter` og `data-reveal`-markører i DOM'en.
-- Et modul i `src/modules/` skal kunne slås fra i `src/main.js` eller slettes helt, uden at kernen går i stykker.
+## Reglen om isolering
+- `src/core/` skal altid fungere stabilt, hurtigt og fuldt læsbart uden moduler.
+- Moduler i `src/modules/` skal kunne slås fra i `src/main.js`, uden at kernen går i stykker.
 
-## Ansvarsfordeling i kodebasen
-- **Beslutningslag (Filip + Gemini):** Styrer sektionsrækkefølge, UX-adfærd, hvilke projekter/skærme der fremhæves, og datastrukturen i `src/data/projects.json`.
-- **Udførelseslag (Antigravity):** Sikrer at `src/core/` altid kører stabilt alene, bygger Fase 3-eksperimenter som isolerede moduler i `src/modules/` (koblet på i `src/main.js`), og bruger `src/data/projects.json` som samlet datakilde, så nye projekter og demos kan tilføjes uden at ændre modul-kode.
-- **Branch-model:** Hvert trin i Fase 3 udvikles på sin egen branch ud fra `fase-3-motion` og merges først tilbage, når Filip har godkendt det live i browseren.
-
-## Hovedcases (indhold i `projects.json`)
-1. **Damsgaard Galloway** (Hovedcase / Kundeløsning) - Komplet redesign af hjemmeside til dansk kvægavlsbrug med specialbygget dansk CMS i Firebase og billedhåndtering i Cloudinary. Indeholder `beforeImage` og `afterImage` klar til Før/Efter-sammenligning i Fase 3.
+## Hovedcases (`src/data/projects.json`)
+1. **Damsgaard Galloway** (Hovedcase / Kundeløsning) - Komplet redesign af hjemmeside til dansk kvægavlsbrug med specialbygget dansk CMS i Firebase og billedhåndtering i Cloudinary. Vises med interaktiv Før/Efter-slider direkte over `#ydelser`.
 2. **Skovbryn Gårdbutik** (Case / Demo) - Realistisk portefølje-demo af en dansk gårdbutik med stalddørssalg, sæsonvarer og indbygget lokalt ejer-panel.
-*(Strukturen i `projects.json` er bygget, så nye kundecases og værktøjer let kan tilføjes senere.)*
 
-## Byggerækkefølge
-- **Fase 1 (Opsætning):** Vite + Tailwind + `.gitignore` + Git-repo og første rene commit. *(Færdig)*
-- **Fase 2 (Skelet, indhold & UX):** 7-sektions redaktionel opbygning i Soft Charcoal + bold agency-typografi, `projects.json`, 60 fps live WebP-showcases med hover-pause, proces-modaler, fuldskærms-mobilmenu, kontaktformular og kodeoprydning. *(Færdig)*
-- **Fase 3 (Scroll-fortælling & signatur-moduler):** Installer `lenis` + `gsap` (ScrollTrigger) og byg scroll-animationer samt et interaktivt Før/Efter-modul til Damsgaard Galloway i `src/modules/` på egne Git-branches.
+## Retnings-roadmap (`feat/editorial-light`)
+- **Pass 1 (Dokumentation + oprydning):** Opdatér `ARCHITECTURE.md` og `RULES.md`, afinstallér 5 udgåede pakker (`ogl`, `atropos`, `cobe`, `number-flow`, `rough-notation`), slet `experiments.js` + 9 udgåede moduler, ryd dead CSS og referencer op.
+- **Pass 2 (Lys palette + layout):** Skift til Editorial Nordic Light-farver, fuldbredde sticky header og asymmetrisk Hero med `Damsgaard Galloway` direkte over `#ydelser`.
+- **Pass 3 (Redaktionel finpudsning):** De-boxing med åbne kolonner, `1px`-linjer, sentence-case typografi og afsluttende kvalitetstjek på mobil/tablet/desktop.
