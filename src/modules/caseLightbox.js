@@ -144,8 +144,11 @@ export function initCaseLightbox() {
     lightbox = new PhotoSwipeLightbox({
       pswpModule: () => import('photoswipe'),
       mainClass: 'pswp-studio-theme',
-      bgOpacity: 0.94,
+      bgOpacity: 0.96,
       spacing: 0.08,
+      initialZoomLevel: 'fit',
+      secondaryZoomLevel: 1.5,
+      maxZoomLevel: 2.5,
       paddingFn: () => ({ top: 48, bottom: 48, left: 16, right: 16 }),
       wheelToZoom: true,
       pinchToClose: true,
@@ -207,6 +210,20 @@ export function initCaseLightbox() {
   }
 
   function handleClick(event) {
+    const zoomBtn = event.target.closest('button[data-action="zoom-stage"]');
+    if (zoomBtn) {
+      const container = zoomBtn.closest('[data-showcase], [data-views-stage="true"], [data-project-stage]');
+      const activeImg =
+        container?.querySelector('img[data-stage-zoomable="true"][data-active="true"]') ||
+        container?.querySelector('img[data-stage-zoomable="true"]');
+      if (activeImg) {
+        event.preventDefault();
+        event.stopPropagation();
+        triggerFromImage(activeImg);
+      }
+      return;
+    }
+
     const img = event.target.closest('#process-modal figure img, img[data-stage-zoomable="true"]');
     if (!img) return;
     event.preventDefault();

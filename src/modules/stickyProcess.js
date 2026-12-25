@@ -7,8 +7,8 @@
 const DEFAULT_HEADLINE = 'Stalddørssalg lørdag kl. 10-14';
 const DEFAULT_PRICES = ['1250', '95'];
 const DEFAULT_PHOTO = {
-  src: './media/skovbryn-hero.webp',
-  alt: 'Gårdbutik forside med kvæg på marken',
+  src: './media/cms-farm-1.jpg',
+  alt: 'Galloway-kvæg på grøn vestjysk eng i morgensol',
 };
 
 function formatDkk(raw) {
@@ -64,22 +64,22 @@ export function initStickyProcess() {
     }
   }
 
-  function applyStoreStatus(isClosed) {
+  function applyStoreStatus(isOpen) {
     const statusBtn = document.querySelector('[data-action="toggle-demo-status"]');
-    if (statusBtn) statusBtn.setAttribute('aria-pressed', String(isClosed));
+    if (statusBtn) statusBtn.setAttribute('aria-pressed', String(isOpen));
 
     const dotEl = statusBtn?.querySelector('[data-demo-status-dot]');
     const textEl = statusBtn?.querySelector('[data-demo-status-text]');
     const liveBadge = document.querySelector('[data-cms-live-badge]');
     const liveBadgeText = document.querySelector('[data-cms-live-badge-text]');
 
-    if (textEl) textEl.textContent = isClosed ? 'Lukket' : 'Åben';
+    if (textEl) textEl.textContent = isOpen ? 'Åben' : 'Lukket';
     if (dotEl) {
-      dotEl.classList.toggle('bg-[#166534]', !isClosed);
-      dotEl.classList.toggle('bg-[var(--ink-muted)]', isClosed);
+      dotEl.classList.toggle('bg-[#166534]', isOpen);
+      dotEl.classList.toggle('bg-[var(--ink-muted)]', !isOpen);
     }
-    if (liveBadge) liveBadge.dataset.soldOut = String(isClosed);
-    if (liveBadgeText) liveBadgeText.textContent = isClosed ? 'Lukket i dag' : 'Åben i dag';
+    if (liveBadge) liveBadge.dataset.soldOut = String(!isOpen);
+    if (liveBadgeText) liveBadgeText.textContent = isOpen ? 'Åben i dag' : 'Lukket i dag';
   }
 
   function applyPhoto(src, alt) {
@@ -103,8 +103,8 @@ export function initStickyProcess() {
     // 1a. Live dansk CMS demo: gårdbutik-status (Åben / Lukket)
     const statusBtn = event.target.closest('[data-action="toggle-demo-status"]');
     if (statusBtn) {
-      const isClosed = statusBtn.getAttribute('aria-pressed') === 'true';
-      applyStoreStatus(!isClosed);
+      const isOpen = statusBtn.getAttribute('aria-pressed') === 'true';
+      applyStoreStatus(!isOpen);
       flashCmsSaved();
       return;
     }
@@ -135,7 +135,7 @@ export function initStickyProcess() {
       if (headlineInput) headlineInput.value = DEFAULT_HEADLINE;
       if (liveHeadline) liveHeadline.textContent = DEFAULT_HEADLINE;
 
-      applyStoreStatus(false);
+      applyStoreStatus(true);
       DEFAULT_PRICES.forEach((price, idx) => {
         const input = document.querySelector(`[data-cms-price-input="${idx}"]`);
         const livePrice = document.querySelector(`[data-cms-live-price="${idx}"]`);

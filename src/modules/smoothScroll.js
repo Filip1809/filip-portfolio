@@ -69,6 +69,15 @@ export function initSmoothScroll() {
     if (!trigger) return;
 
     const targetId = trigger.dataset.target;
+    if (targetId === 'top') {
+      const mobileOverlay = document.querySelector('#mobile-overlay');
+      if (mobileOverlay && mobileOverlay.dataset.open === 'true') return;
+      event.preventDefault();
+      event.stopPropagation();
+      lenis.scrollTo(0);
+      return;
+    }
+
     const targetEl = targetId ? document.getElementById(targetId) : null;
     if (!targetEl) return;
 

@@ -87,17 +87,15 @@
   line-height: 1.09;
 }
 
-/* Fuldbredde sticky topbar */
+/* Fuldbredde sticky topbar (solid så tekst aldrig bløder igennem) */
 .site-header {
-  background-color: rgba(247, 246, 242, 0.94);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  transition: border-color 180ms ease, background-color 180ms ease;
+  background-color: var(--bg-base);
+  transition: border-color 180ms ease;
 }
 
 [data-site-header][data-scrolled="true"] {
   border-bottom-color: var(--border-strong);
-  background-color: rgba(247, 246, 242, 0.98);
+  background-color: var(--bg-base);
 }
 
 .ui-control-radius {
@@ -281,25 +279,32 @@
   }
 }
 
-/* Diskret forstør-indikator på klikbare case-billeder */
+/* Klikbar forstør-knap på case-billeder (øverst til højre så intet i bunden dækkes) */
 .stage-zoom-hint {
   position: absolute;
+  top: 12px;
   right: 12px;
-  bottom: 12px;
-  z-index: 3;
+  z-index: 4;
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  min-height: 32px;
+  cursor: pointer;
   border-radius: var(--radius-control);
-  border: 1px solid var(--border-subtle);
-  background-color: rgba(255, 255, 255, 0.94);
-  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--border-strong);
+  background-color: rgba(255, 255, 255, 0.96);
+  padding: 0.3rem 0.65rem;
   font-size: 0.6875rem;
   font-weight: 600;
   color: var(--ink-primary);
-  box-shadow: 0 2px 10px rgba(21, 22, 24, 0.1);
-  pointer-events: none;
-  transition: border-color 160ms ease, color 160ms ease;
+  box-shadow: 0 2px 10px rgba(21, 22, 24, 0.12);
+  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+}
+
+.stage-zoom-hint:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background-color: #ffffff;
 }
 
 /* Projekt-hop-bjælke over #arbejde */
@@ -565,11 +570,11 @@
   transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.demo-status-switch[aria-pressed="true"] .demo-switch-track {
+.demo-status-switch[aria-pressed="false"] .demo-switch-track {
   background-color: var(--border-strong);
 }
 
-.demo-status-switch[aria-pressed="true"] .demo-switch-thumb {
+.demo-status-switch[aria-pressed="false"] .demo-switch-thumb {
   transform: translateX(0);
 }
 
@@ -699,23 +704,19 @@
 
 @keyframes modalPanelIn {
   from {
-    opacity: 0;
-    transform: translateY(18px) scale(0.985);
+    transform: translateY(20px);
   }
   to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
 @keyframes modalPanelOut {
   from {
-    opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
   to {
-    opacity: 0;
-    transform: translateY(14px) scale(0.985);
+    transform: translateY(16px);
   }
 }
 
