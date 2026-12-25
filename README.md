@@ -1,6 +1,6 @@
 # Filip Damsgaard — Portefølje
 
-Personlig porteføljehjemmeside for **Filip Damsgaard Johannesen** — hurtige hjemmesider og enkle danske admin-paneler til små virksomheder, håndværkere og gårdbutikker.
+Personlig porteføljehjemmeside for **Filip Damsgaard Johannesen** gennemførte og enkle danske admin-paneler til små virksomheder, håndværkere og gårdbutikker.
 
 🔗 **Live hjemmeside:** [filipdamsgaard.dk](https://filipdamsgaard.dk/)
 
