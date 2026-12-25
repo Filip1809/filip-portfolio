@@ -1,6 +1,6 @@
 # Filip Damsgaard — Portefølje
 
-Personlig porteføljehjemmeside for **Filip Damsgaard Johannesen** gennemførte og enkle danske admin-paneler til små virksomheder, håndværkere og gårdbutikker.
+Personlig porteføljehjemmeside for **Filip Damsgaard Johannesen** - gennemførte og enkle danske admin-paneler til små virksomheder, håndværkere og gårdbutikker.
 
 🔗 **Live hjemmeside:** [filip1809.github.io/filip-portfolio](https://filip1809.github.io/filip-portfolio/)
 
@@ -10,7 +10,7 @@ Personlig porteføljehjemmeside for **Filip Damsgaard Johannesen** gennemførte 
 
 ## Om projektet
 
-Siden er bygget i en rolig, dagslysbaseret **Editorial Nordic Light**-retning med fokus på klarhed, hurtig indlæsning og konkret produktvisning frem for støj.
+Siden er bygget i et dagslysbaseret **Editorial Nordic Light**-retning med fokus på klarhed, hurtig indlæsning og konkret produktvisning frem for støj.
 
 ### Udvalgte funktioner
 - **Før/Efter-slider** på hovedcasen (*Damsgaard Galloway*) direkte i showcase-sektionen
