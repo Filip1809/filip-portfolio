@@ -5,8 +5,8 @@ function createBeforeAfterMarkup(beforeSrc, afterSrc, projectTitle) {
     <div
       class="ba-slider"
       data-ba-slider
-      data-percent="50"
-      style="--ba-pos: 50%;"
+      data-percent="35"
+      style="--ba-pos: 35%;"
     >
       <div class="ba-viewport">
         <!-- Efter (bundlag, fuld bredde) -->
@@ -48,7 +48,7 @@ function createBeforeAfterMarkup(beforeSrc, afterSrc, projectTitle) {
           aria-label="Sammenlign før og efter på ${escapeHtml(projectTitle)}"
           aria-valuemin="0"
           aria-valuemax="100"
-          aria-valuenow="50"
+          aria-valuenow="35"
           data-ba-handle
         >
           <span class="ba-divider-line" aria-hidden="true"></span>
@@ -72,7 +72,7 @@ function attachSliderBehavior(slider) {
   if (!viewport || !handle) return;
 
   let dragging = false;
-  let percent = 50;
+  let percent = 35;
 
   function setPercent(next) {
     percent = Math.max(0, Math.min(100, Math.round(next)));

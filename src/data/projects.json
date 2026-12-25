@@ -201,7 +201,7 @@
     "status": "Klar til fremvisning",
     "title": "Skovbryn Gårdbutik",
     "role": "Koncept, design og testbart ejer-panel",
-    "headline": "Et demonstrationsprojekt, der viser et moderne bud på en gårdbutiks hjemmeside: kunder reserverer kødkasser online og betaler ved stalden, mens ejeren selv styrer priser og udsolgte varer.",
+    "headline": "Et moderne bud på en gårdbutiks hjemmeside med forudbestilling af kødkasser og eget ejer-panel.",
     "summary": "En fungerende live-demo af en fiktiv gårdbutik med slagtedatoer, forudbestilling af kødkasser og et indbygget dansk ejer-panel, hvor enhver besøgende frit kan teste at rette priser, melde varer udsolgt og behandle reservationer.",
     "image": "./media/skovbryn-hero.webp",
     "stack": ["HTML", "CSS", "JavaScript", "LocalStorage", "Admin-panel"],

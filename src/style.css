@@ -258,16 +258,12 @@
 }
 
 /* Projekt-hop-bjælke over #arbejde */
-.work-jump-pill {
-  border-color: var(--border-subtle);
-  background-color: var(--bg-surface);
+.work-jump-link {
   color: var(--ink-secondary);
+  transition: color 150ms ease;
 }
 
-.work-jump-pill:hover,
-.work-jump-pill[data-active="true"] {
-  border-color: var(--accent);
-  background-color: var(--accent-tint);
+.work-jump-link:hover {
   color: var(--accent);
 }
 
@@ -421,7 +417,7 @@
 
 .ba-label {
   position: absolute;
-  top: 12px;
+  bottom: 12px;
   z-index: 3;
   border-radius: var(--radius-control);
   border: 1px solid var(--border-subtle);

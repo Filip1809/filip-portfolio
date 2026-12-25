@@ -1,8 +1,6 @@
 export const SERVICES_ITEMS = [
   {
     num: '01',
-    accent: 'cobalt',
-    icon: 'browser',
     tag: 'Til lokale virksomheder',
     title: 'Hjemmesider bygget fra bunden',
     short: 'Hurtige, gennemførte hjemmesider uden tunge færdigtemaer, så kunderne straks finder priser og kontakt.',
@@ -14,8 +12,6 @@ export const SERVICES_ITEMS = [
   },
   {
     num: '02',
-    accent: 'emerald',
-    icon: 'sliders',
     tag: 'Slut med tunge systemer',
     title: 'Eget dansk admin-panel',
     short: 'Ret priser, åbningstider, tekst og billeder selv på under et minut. Kun de knapper, du bruger.',
@@ -27,8 +23,6 @@ export const SERVICES_ITEMS = [
   },
   {
     num: '03',
-    accent: 'amber',
-    icon: 'wrench',
     tag: 'Til konkrete opgaver',
     title: 'Praktiske værktøjer til hverdagen',
     short: 'Prisberegnere, forudbestilling og tjeklister, der sparer tid i driften.',
@@ -40,8 +34,6 @@ export const SERVICES_ITEMS = [
   },
   {
     num: '04',
-    accent: 'coral',
-    icon: 'shield',
     tag: 'Klare linjer fra start',
     title: 'Det laver jeg ikke',
     short: 'Ingen tunge standardtemaer og ingen månedlige abonnementer. Du ejer domæne og hjemmeside fra dag ét.',
@@ -58,7 +50,6 @@ export const WORKBENCH_STEPS = [
     num: '01',
     id: 'struktur',
     tabLabel: 'Struktur',
-    accent: 'cobalt',
     timeframe: 'Dag 1-2',
     title: 'Vi skærer opgaven ind til benet',
     shortText: 'Vi afklarer, hvilke sider dine kunder har brug for. Du får en fast pris på skrift, før jeg starter.',
@@ -73,7 +64,6 @@ export const WORKBENCH_STEPS = [
     num: '02',
     id: 'prototype',
     tabLabel: 'Prototype',
-    accent: 'amber',
     timeframe: 'Dag 3-5',
     title: 'Klikbart udkast på testlink',
     shortText: 'Du får et privat testlink, du kan prøve på mobil og computer, så vi kan rette til undervejs.',
@@ -88,7 +78,6 @@ export const WORKBENCH_STEPS = [
     num: '03',
     id: 'panel',
     tabLabel: 'Eget panel',
-    accent: 'emerald',
     timeframe: 'Uge 2',
     title: 'Dit eget enkle danske admin-panel',
     shortText: 'Jeg bygger dit danske admin-panel med de få felter, du bruger i hverdagen. Prøv demoen lige herunder.',
@@ -103,7 +92,6 @@ export const WORKBENCH_STEPS = [
     num: '04',
     id: 'ejerskab',
     tabLabel: 'Ejerskab',
-    accent: 'coral',
     timeframe: 'Klar til drift',
     title: 'I drift uden binding eller låsning',
     shortText: 'Siden går live på dit eget domæne. Du ejer det hele selv og betaler 0 kr. i fast binding.',
@@ -157,17 +145,14 @@ export const FAQ_ITEMS = [
 
 export const ABOUT_TRACK = [
   {
-    accent: 'emerald',
     title: 'Landbrug og praksis',
     text: 'Vant til at ting bare skal virke i en travl hverdag uden dikkedarer.',
   },
   {
-    accent: 'amber',
     title: 'Detail og kundekontakt',
     text: 'Erfaring fra butiksgulvet med, hvad rigtige kunder faktisk spørger efter.',
   },
   {
-    accent: 'cobalt',
     title: 'Web bygget fra bunden',
     text: 'Hurtige hjemmesider og enkle danske admin-paneler uden tunge systemer.',
   },

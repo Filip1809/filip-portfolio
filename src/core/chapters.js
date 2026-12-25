@@ -634,8 +634,8 @@ function renderProcessChapter() {
           <div class="grid divide-y divide-[var(--border-subtle)] md:grid-cols-2 md:divide-x md:divide-y-0">
             <!-- Venstre: Redigering -->
             <div class="p-5 sm:p-7">
-              <div class="text-xs font-semibold text-[var(--ink-muted)]">
-                Dit admin-panel
+              <div class="text-xs font-semibold text-[var(--accent)]">
+                Prøv selv: Ret teksten eller slå status fra
               </div>
 
               <label for="wb-cms-input" class="mt-4 block text-xs font-semibold text-[var(--ink-secondary)]">
@@ -952,7 +952,7 @@ function renderContactChapter() {
               Skal vi se på din hjemmeside?
             </h2>
             <p class="mt-4 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-[15px]">
-              Skriv helt uformelt, hvad du går og overvejer eller bøvler med. Det behøver hverken være en færdig plan eller et langt oplæg. Jeg hjælper virksomheder i hele Danmark og vender hurtigt tilbage med et ærligt svar.
+              Skriv helt uformelt, hvad du går og overvejer eller bøvler med. Det behøver hverken være en færdig plan eller et langt oplæg. Foretrækker du en hurtig snak, så læg bare dit telefonnummer i formularen, så ringer jeg dig op.
             </p>
 
             <dl class="mt-7 divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
@@ -1000,7 +1000,7 @@ function renderContactChapter() {
             >
               <div class="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-4">
                 <span class="text-xs font-semibold text-[var(--ink-primary)]">Send en hurtig besked</span>
-                <span class="text-xs text-[var(--ink-muted)]">Svar inden for 24 timer</span>
+                <span class="text-xs text-[var(--ink-muted)]">Typisk svar samme dag</span>
               </div>
 
               <div class="flex flex-col gap-4">
@@ -1122,17 +1122,17 @@ export function renderChapters(state, projects) {
 
   const projectJumpBar = featuredProjects
     .map(
-      (project, index) => `
+      (project) => `
       <a
         href="#${escapeHtml(project.id)}"
         data-action="scroll-to"
         data-target="${escapeHtml(project.id)}"
         data-work-jump="${escapeHtml(project.id)}"
-        data-active="${index === 0}"
-        class="work-jump-pill inline-flex min-h-[38px] items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors"
+        class="work-jump-link inline-flex min-h-[36px] items-center gap-1.5 border-b border-[var(--border-strong)] pb-0.5 text-xs font-semibold hover:border-[var(--accent)]"
       >
         <span class="text-[11px] font-semibold tabular-nums text-[var(--accent)]">${escapeHtml(project.number)}</span>
         <span>${escapeHtml(project.title)}</span>
+        <span aria-hidden="true" class="text-[var(--ink-muted)]">&darr;</span>
       </a>
     `
     )
@@ -1151,7 +1151,7 @@ export function renderChapters(state, projects) {
               En kundeside og en live-demo.
             </h2>
           </div>
-          <nav aria-label="Hop mellem projekter" class="flex flex-wrap gap-2">
+          <nav aria-label="Hop mellem projekter" class="flex flex-wrap gap-x-5 gap-y-2">
             ${projectJumpBar}
           </nav>
         </div>
