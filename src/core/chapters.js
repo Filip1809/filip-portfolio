@@ -115,20 +115,23 @@ function renderOpeningChapter() {
       data-scroll-chapter="opening"
       class="bg-[var(--bg-base)]"
     >
-      <div class="mx-auto max-w-6xl px-5 pt-7 pb-5 sm:px-8 sm:pt-9 sm:pb-6 lg:pt-9 lg:pb-7">
-        <div class="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
-          <!-- Venstre: Stram, venstrestillet Hero -->
-          <div class="lg:col-span-8">
+      <div class="mx-auto max-w-6xl px-5 pt-7 pb-8 sm:px-8 sm:pt-10 sm:pb-10 lg:pt-11 lg:pb-12">
+        <div class="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+          <!-- Venstre: Stram, venstrestillet Hero med redaktionel italic serif -->
+          <div class="lg:col-span-7">
+            <p data-hero-enter class="text-xs font-semibold text-[var(--accent)]">
+              Hjemmesider til små virksomheder
+            </p>
             <h1
               data-hero-enter
-              class="hero-sentence-headline max-w-3xl text-[clamp(2rem,4.1vw,3.35rem)] font-bold tracking-[-0.03em] text-[var(--ink-primary)]"
+              class="hero-sentence-headline mt-3 max-w-2xl text-[clamp(2.15rem,4.3vw,3.55rem)] font-bold tracking-[-0.03em] text-[var(--ink-primary)]"
             >
-              Gennemførte hjemmesider du selv kan opdatere.
+              Gennemførte hjemmesider du <span class="editorial-serif">selv kan opdatere.</span>
             </h1>
 
             <p
               data-hero-enter
-              class="mt-4 max-w-2xl text-[15px] leading-relaxed text-[var(--ink-secondary)] sm:text-[17px]"
+              class="mt-4 max-w-xl text-[15px] leading-relaxed text-[var(--ink-secondary)] sm:text-[17px]"
             >
               Jeg bygger hurtige, troværdige hjemmesider til små virksomheder, tilpasset din forretning frem for en tung færdigskabelon. Du får dit eget danske admin-panel, så du selv kan rette priser, billeder og tekst uden faste bureau-abonnementer.
             </p>
@@ -149,35 +152,42 @@ function renderOpeningChapter() {
                 href="#kontakt"
                 data-action="scroll-to"
                 data-target="kontakt"
-                class="text-[14px] font-medium text-[var(--ink-primary)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
+                class="text-[14px] font-semibold text-[var(--accent)] underline decoration-[var(--accent)]/40 underline-offset-4 transition-colors hover:text-[var(--ink-primary)] hover:decoration-[var(--ink-primary)]"
               >
                 Skriv en besked
               </a>
             </div>
+
+            <!-- Stram tillidsstribe under CTA'er -->
+            <ul
+              data-hero-enter
+              class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-[var(--border-subtle)] pt-4 text-xs font-medium text-[var(--ink-secondary)]"
+            >
+              <li class="inline-flex items-center gap-1.5"><span class="text-[var(--accent)]" aria-hidden="true">&#10003;</span> Fast pris på skrift</li>
+              <li class="inline-flex items-center gap-1.5"><span class="text-[var(--accent)]" aria-hidden="true">&#10003;</span> 0 kr. i abonnement</li>
+              <li class="inline-flex items-center gap-1.5"><span class="text-[var(--accent)]" aria-hidden="true">&#10003;</span> Typisk svar samme dag</li>
+              <li class="inline-flex items-center gap-1.5"><span class="text-[var(--accent)]" aria-hidden="true">&#10003;</span> Hele Danmark</li>
+            </ul>
           </div>
 
-          <!-- Højre: Rolig 4-rækkes faktakolonne flugtet med toppen -->
-          <dl
-            data-hero-enter
-            class="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)] lg:col-span-4 lg:mt-1"
-          >
-            <div class="flex items-baseline justify-between gap-4 py-2.5 text-sm">
-              <dt class="text-[var(--ink-muted)]">Fokus</dt>
-              <dd class="text-right font-medium text-[var(--ink-primary)]">Små virksomheder</dd>
-            </div>
-            <div class="flex items-baseline justify-between gap-4 py-2.5 text-sm">
-              <dt class="text-[var(--ink-muted)]">Leverance</dt>
-              <dd class="text-right font-medium text-[var(--ink-primary)]">Hjemmeside og eget panel</dd>
-            </div>
-            <div class="flex items-baseline justify-between gap-4 py-2.5 text-sm">
-              <dt class="text-[var(--ink-muted)]">Område</dt>
-              <dd class="text-right font-medium text-[var(--ink-primary)]">Hele Danmark</dd>
-            </div>
-            <div class="flex items-baseline justify-between gap-4 py-2.5 text-sm">
-              <dt class="text-[var(--ink-muted)]">Svar på mail</dt>
-              <dd class="text-right font-medium text-[var(--ink-primary)]">Typisk samme dag</dd>
-            </div>
-          </dl>
+          <!-- Højre: Højkontrast S/H portræt med diskret navnekaption -->
+          <div data-hero-enter class="lg:col-span-5">
+            <figure class="relative mx-auto aspect-[4/5] w-full max-w-[280px] overflow-hidden rounded-[6px] border border-[var(--border-strong)] bg-[#1c1e22] sm:max-w-[330px] lg:ml-auto lg:max-w-[380px]">
+              <img
+                src="${escapeHtml(SITE_PROFILE.portrait)}"
+                alt="Sort-hvidt portræt af ${escapeHtml(SITE_PROFILE.name)}, freelance webudvikler"
+                width="960"
+                height="1200"
+                loading="eager"
+                decoding="async"
+                class="portrait-bw h-full w-full object-cover object-center"
+              />
+              <figcaption class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#141517]/90 via-[#141517]/45 to-transparent px-4 pt-10 pb-3.5 text-[#F7F6F2]">
+                <div class="text-sm font-bold tracking-[-0.015em]">${escapeHtml(SITE_PROFILE.shortName)}</div>
+                <div class="text-xs text-[#F7F6F2]/80">Freelance webudvikler &middot; Hele Danmark</div>
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>
@@ -537,11 +547,11 @@ function renderViewsProjectChapter(project, activeViewIndex) {
 function renderServicesChapter() {
   const rowsMarkup = SERVICES_ITEMS.map(
     (item) => `
-      <article class="grid gap-3 py-6 sm:grid-cols-12 sm:gap-6 sm:py-7">
-        <div class="sm:col-span-2">
-          <span class="text-xs font-semibold tabular-nums text-[var(--ink-muted)]">${escapeHtml(item.num)}</span>
+      <article class="grid gap-2.5 py-6 sm:grid-cols-12 sm:gap-6 sm:py-7">
+        <div class="sm:col-span-4">
+          <span class="text-xs font-semibold text-[var(--accent)]">${escapeHtml(item.tag)}</span>
         </div>
-        <div class="sm:col-span-10">
+        <div class="sm:col-span-8">
           <h3 class="text-lg font-bold tracking-[-0.02em] text-[var(--ink-primary)] sm:text-xl">
             ${escapeHtml(item.title)}
           </h3>
@@ -572,7 +582,7 @@ function renderServicesChapter() {
               Ydelser
             </p>
             <h2 class="heading-agency mt-2 text-2xl text-[var(--ink-primary)] sm:text-3xl lg:text-[2.15rem]">
-              Hvad jeg bygger, og hvad jeg dropper.
+              Hvad jeg bygger, og hvad jeg <span class="editorial-serif">dropper.</span>
             </h2>
             <p class="mt-4 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-[15px]">
               Jeg arbejder alene uden sælgere, projektledere og dyr kontorhusleje. Derfor snakker du direkte med mig og får en fast pris på skrift uden binding.
@@ -638,35 +648,35 @@ function renderProcessChapter() {
           ${staticStepsMarkup}
         </div>
 
-        <!-- Del B: Eneste interaktive proces-bevis (live dansk CMS split-screen demo) -->
-        <div class="mt-12 overflow-hidden rounded-[10px] border border-[var(--border-subtle)] bg-[#FFFFFF] shadow-[0_2px_14px_rgba(21,22,24,0.04)]">
-          <div class="border-b border-[var(--border-subtle)] px-5 py-4 sm:px-7">
+        <!-- Del B: Deep Charcoal Ink band — Live dansk CMS split-screen demo -->
+        <div class="mt-12 overflow-hidden rounded-[6px] border border-[var(--border-ink)] bg-[var(--bg-ink)] text-[#F7F6F2] shadow-[0_12px_36px_rgba(20,21,23,0.16)]">
+          <div class="border-b border-[var(--border-ink)] px-5 py-4 sm:px-7">
             <div class="flex items-center justify-between gap-3">
-              <span class="text-xs font-semibold text-[var(--accent)]">03 · Eget panel</span>
+              <span class="text-xs font-semibold text-[var(--accent-ink)]">03 · Eget panel</span>
               <span
                 data-demo-status-feedback
                 aria-live="polite"
-                class="shrink-0 rounded-full border border-[#166534]/30 bg-[#166534]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#166534] opacity-0 transition-opacity duration-200"
+                class="shrink-0 rounded-full border border-[#6EE7B7]/35 bg-[#6EE7B7]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#6EE7B7] opacity-0 transition-opacity duration-200"
               >
                 Opdateret
               </span>
             </div>
-            <h3 class="mt-1 text-base font-bold text-[var(--ink-primary)]">
-              Prøv hvordan et dansk admin-panel opdaterer forsiden
+            <h3 class="mt-1 text-base font-bold text-[#F7F6F2] sm:text-lg">
+              Prøv hvordan et dansk admin-panel <span class="editorial-serif font-normal">opdaterer forsiden</span>
             </h3>
           </div>
 
-          <div class="grid divide-y divide-[var(--border-subtle)] md:grid-cols-2 md:divide-x md:divide-y-0">
-            <!-- Venstre: Redigering -->
-            <div class="flex flex-col gap-4 p-5 sm:p-7">
+          <div class="grid divide-y divide-[var(--border-ink)] md:grid-cols-2 md:divide-x md:divide-y-0">
+            <!-- Venstre: Redigering (Deep Ink kontrolpanel) -->
+            <div class="flex flex-col gap-4 bg-[var(--bg-ink-surface)] p-5 sm:p-7">
               <div class="flex items-center justify-between gap-2">
-                <div class="text-xs font-semibold text-[var(--accent)]">
+                <div class="text-xs font-semibold text-[var(--accent-ink)]">
                   Prøv selv: Ret din forside her
                 </div>
                 <button
                   type="button"
                   data-action="reset-cms-demo"
-                  class="text-[11px] font-semibold text-[var(--ink-muted)] underline decoration-[var(--border-strong)] underline-offset-2 transition-colors hover:text-[var(--ink-primary)]"
+                  class="text-[11px] font-semibold text-[#A1A6B0] underline decoration-[#3A3E47] underline-offset-2 transition-colors hover:text-[#F7F6F2]"
                 >
                   Nulstil
                 </button>
@@ -674,7 +684,7 @@ function renderProcessChapter() {
 
               <!-- 1. Forsidebesked -->
               <div>
-                <label for="wb-cms-input" class="block text-xs font-semibold text-[var(--ink-secondary)]">
+                <label for="wb-cms-input" class="block text-xs font-semibold text-[#D4D7DD]">
                   Dagens besked på forsiden
                 </label>
                 <input
@@ -683,7 +693,7 @@ function renderProcessChapter() {
                   maxlength="46"
                   value="Stalddørssalg lørdag kl. 10-14"
                   data-cms-headline-input
-                  class="ws-input mt-1.5"
+                  class="ws-input-dark mt-1.5"
                 />
               </div>
 
@@ -692,11 +702,11 @@ function renderProcessChapter() {
                 type="button"
                 data-action="toggle-demo-status"
                 aria-pressed="true"
-                class="demo-status-switch flex min-h-[44px] w-full items-center justify-between gap-3 rounded-[7px] border border-[var(--border-strong)] bg-[var(--bg-base)] px-3.5 py-2 text-left transition-colors hover:border-[#166534]"
+                class="demo-status-switch flex min-h-[44px] w-full items-center justify-between gap-3 rounded-[5px] border border-[var(--border-ink)] bg-[var(--bg-ink)] px-3.5 py-2 text-left transition-colors hover:border-[#6EE7B7]/60"
               >
                 <span class="min-w-0">
-                  <span class="block text-[11px] text-[var(--ink-muted)]">Gårdbutik-status</span>
-                  <span class="mt-0.5 flex items-center gap-1.5 text-xs font-bold text-[var(--ink-primary)]">
+                  <span class="block text-[11px] text-[#9CA3AF]">Gårdbutik-status</span>
+                  <span class="mt-0.5 flex items-center gap-1.5 text-xs font-bold text-[#F7F6F2]">
                     <span data-demo-status-dot class="inline-block h-2 w-2 rounded-full bg-[#166534]"></span>
                     <span data-demo-status-text>Åben</span>
                   </span>
@@ -707,13 +717,13 @@ function renderProcessChapter() {
               </button>
 
               <!-- 3. Priser & lager på 2 varer -->
-              <div class="border-t border-[var(--border-subtle)] pt-3.5">
-                <div class="text-xs font-semibold text-[var(--ink-secondary)]">
+              <div class="border-t border-[var(--border-ink)] pt-3.5">
+                <div class="text-xs font-semibold text-[#D4D7DD]">
                   Priser og lagerstatus
                 </div>
                 <div class="mt-2 space-y-2">
-                  <div class="flex items-center justify-between gap-2 rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-base)] px-3 py-2">
-                    <label for="cms-price-0" class="min-w-0 flex-1 truncate text-xs font-semibold text-[var(--ink-primary)]">
+                  <div class="flex items-center justify-between gap-2 rounded-[5px] border border-[var(--border-ink)] bg-[var(--bg-ink)] px-3 py-2">
+                    <label for="cms-price-0" class="min-w-0 flex-1 truncate text-xs font-semibold text-[#F7F6F2]">
                       Kødkasse 10 kg
                     </label>
                     <div class="flex shrink-0 items-center gap-1.5">
@@ -726,9 +736,9 @@ function renderProcessChapter() {
                         value="1250"
                         data-cms-price-input="0"
                         aria-label="Pris på Kødkasse 10 kg i kr."
-                        class="w-[74px] rounded-[6px] border border-[var(--border-strong)] bg-[#FFFFFF] px-2 py-1 text-right text-xs font-semibold tabular-nums text-[var(--ink-primary)]"
+                        class="w-[74px] rounded-[5px] border border-[var(--border-ink)] bg-[var(--bg-ink-surface)] px-2 py-1 text-right text-xs font-semibold tabular-nums text-[#F7F6F2]"
                       />
-                      <span class="text-[11px] text-[var(--ink-muted)]">kr.</span>
+                      <span class="text-[11px] text-[#9CA3AF]">kr.</span>
                       <button
                         type="button"
                         data-action="toggle-cms-item"
@@ -741,8 +751,8 @@ function renderProcessChapter() {
                     </div>
                   </div>
 
-                  <div class="flex items-center justify-between gap-2 rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-base)] px-3 py-2">
-                    <label for="cms-price-1" class="min-w-0 flex-1 truncate text-xs font-semibold text-[var(--ink-primary)]">
+                  <div class="flex items-center justify-between gap-2 rounded-[5px] border border-[var(--border-ink)] bg-[var(--bg-ink)] px-3 py-2">
+                    <label for="cms-price-1" class="min-w-0 flex-1 truncate text-xs font-semibold text-[#F7F6F2]">
                       Hakket oksekød 500 g
                     </label>
                     <div class="flex shrink-0 items-center gap-1.5">
@@ -755,9 +765,9 @@ function renderProcessChapter() {
                         value="95"
                         data-cms-price-input="1"
                         aria-label="Pris på Hakket oksekød 500 g i kr."
-                        class="w-[74px] rounded-[6px] border border-[var(--border-strong)] bg-[#FFFFFF] px-2 py-1 text-right text-xs font-semibold tabular-nums text-[var(--ink-primary)]"
+                        class="w-[74px] rounded-[5px] border border-[var(--border-ink)] bg-[var(--bg-ink-surface)] px-2 py-1 text-right text-xs font-semibold tabular-nums text-[#F7F6F2]"
                       />
-                      <span class="text-[11px] text-[var(--ink-muted)]">kr.</span>
+                      <span class="text-[11px] text-[#9CA3AF]">kr.</span>
                       <button
                         type="button"
                         data-action="toggle-cms-item"
@@ -773,8 +783,8 @@ function renderProcessChapter() {
               </div>
 
               <!-- 4. Skift forsidebillede -->
-              <div class="border-t border-[var(--border-subtle)] pt-3.5">
-                <div class="text-xs font-semibold text-[var(--ink-secondary)]">
+              <div class="border-t border-[var(--border-ink)] pt-3.5">
+                <div class="text-xs font-semibold text-[#D4D7DD]">
                   Skift forsidebillede
                 </div>
                 <div class="mt-2 grid grid-cols-3 gap-2" role="group" aria-label="Vælg forsidebillede i demo">
@@ -815,9 +825,9 @@ function renderProcessChapter() {
               </div>
             </div>
 
-            <!-- Højre: Mini-butiksforside der opdaterer live -->
-            <div class="flex flex-col justify-center bg-[var(--bg-band)]/60 p-4 sm:p-6">
-              <div class="overflow-hidden rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-base)] shadow-[0_2px_10px_rgba(21,22,24,0.05)]">
+            <!-- Højre: Lys mini-butiksforside der opdaterer live i skarp kontrast -->
+            <div class="flex flex-col justify-center bg-[var(--bg-ink)] p-4 sm:p-6">
+              <div class="overflow-hidden rounded-[6px] border border-[var(--border-ink)] bg-[var(--bg-base)] text-[var(--ink-primary)] shadow-[0_8px_28px_rgba(0,0,0,0.35)]">
                 <!-- Mini-site header -->
                 <div class="flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[#FFFFFF] px-3.5 py-2.5 sm:px-4">
                   <span class="text-xs font-bold tracking-[-0.015em] text-[var(--ink-primary)]">
@@ -908,10 +918,9 @@ function renderProcessChapter() {
 
 function renderAboutChapter() {
   const trackMarkup = ABOUT_TRACK.map(
-    (step, index) => `
-      <div class="pt-4 sm:pt-0">
-        <div class="text-xs font-semibold tabular-nums text-[var(--ink-muted)]">${String(index + 1).padStart(2, '0')}</div>
-        <div class="mt-1 text-sm font-bold text-[var(--ink-primary)]">${escapeHtml(step.title)}</div>
+    (step) => `
+      <div class="py-3.5">
+        <div class="text-sm font-bold text-[var(--ink-primary)]">${escapeHtml(step.title)}</div>
         <p class="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
           ${escapeHtml(step.text)}
         </p>
@@ -981,40 +990,23 @@ function renderAboutChapter() {
     >
       <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20 lg:py-24">
         <div class="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-14">
-          <!-- Venstre: Rent, statisk 4:5 portræt -->
+          <!-- Venstre: Redaktionel overskrift + 3-punkts baggrund -->
           <div class="lg:col-span-5">
-            <figure
-              data-module-slot="about-portrait"
-              class="relative aspect-[4/5] w-full max-w-xs overflow-hidden rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-band)] sm:max-w-sm lg:max-w-md"
-            >
-              <img
-                src="${escapeHtml(SITE_PROFILE.portrait)}"
-                alt="Portræt af ${escapeHtml(SITE_PROFILE.name)}, freelance webudvikler"
-                width="960"
-                height="1200"
-                loading="lazy"
-                decoding="async"
-                class="h-full w-full object-cover object-top"
-              />
-            </figure>
-          </div>
-
-          <!-- Højre: Åben redaktionel kolonne uden bokse og pills -->
-          <div class="lg:col-span-7">
             <p class="text-xs font-semibold text-[var(--accent)]">
               Om mig
             </p>
             <h2 class="heading-agency mt-2 text-2xl text-[var(--ink-primary)] sm:text-3xl lg:text-[2.25rem]">
-              Rødder i praksis, ikke et webbureau.
+              Rødder i praksis, ikke et <span class="editorial-serif">webbureau.</span>
             </h2>
 
-            <!-- 3-kolonne baggrund delt af 1px linjer -->
-            <div class="mt-7 grid gap-4 divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)] py-5 sm:grid-cols-3 sm:gap-6 sm:divide-y-0">
+            <div class="mt-6 divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
               ${trackMarkup}
             </div>
+          </div>
 
-            <!-- Underline-tab toggle (Kort sagt / Lidt mere nørdet) -->
-            <div class="mt-7" data-about-switcher>
+          <!-- Højre: Underline-tab toggle (Kort sagt / Lidt mere nørdet) -->
+          <div class="lg:col-span-7 lg:pt-7">
+            <div data-about-switcher>
               <div
                 role="tablist"
                 aria-label="Vælg beskrivelse i Om mig"
@@ -1261,18 +1253,38 @@ function renderContactChapter() {
         </div>
       </div>
 
-      <!-- Rolig bundlinje -->
-      <footer class="border-t border-[var(--border-subtle)] bg-[var(--bg-base)]">
-        <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-6 text-xs text-[var(--ink-muted)] sm:px-8">
-          <span>&copy; 2026 ${escapeHtml(SITE_PROFILE.name)}</span>
-          <a
-            href="#top"
-            data-action="scroll-to"
-            data-target="top"
-            class="font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink-primary)]"
-          >
-            Til toppen &uarr;
-          </a>
+      <!-- Deep Ink overdimensioneret wordmark-footer -->
+      <footer class="border-t border-[var(--border-ink)] bg-[var(--bg-ink)] text-[#F7F6F2]">
+        <div class="mx-auto max-w-6xl px-5 pt-14 pb-8 sm:px-8 sm:pt-16 sm:pb-10">
+          <div class="flex flex-wrap items-end justify-between gap-6 border-b border-[var(--border-ink)] pb-10">
+            <div>
+              <p class="text-xs font-semibold text-[var(--accent-ink)]">Klar når du er</p>
+              <p class="heading-agency mt-2 text-2xl text-[#F7F6F2] sm:text-4xl">
+                Det starter med en <span class="editorial-serif font-normal">uforpligtende</span> snak.
+              </p>
+            </div>
+            <a
+              href="#top"
+              data-action="scroll-to"
+              data-target="top"
+              class="inline-flex min-h-[40px] items-center gap-2 rounded-[5px] border border-[var(--border-ink)] bg-[var(--bg-ink-surface)] px-4 py-2 text-xs font-semibold text-[#F7F6F2] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)]"
+            >
+              Til toppen &uarr;
+            </a>
+          </div>
+
+          <div class="pt-8">
+            <div
+              aria-hidden="true"
+              class="select-none text-[clamp(2.5rem,9.2vw,7.4rem)] font-extrabold leading-[0.95] tracking-[-0.045em] text-[#F7F6F2]/92"
+            >
+              filipdamsgaard<span class="text-[var(--accent-ink)]">.</span>
+            </div>
+            <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-ink)] pt-5 text-xs text-[#9CA3AF]">
+              <span>&copy; 2026 ${escapeHtml(SITE_PROFILE.name)} &middot; Håndkodet uden templates</span>
+              <span>Hele Danmark</span>
+            </div>
+          </div>
         </div>
       </footer>
     </section>
@@ -1308,9 +1320,8 @@ export function renderChapters(state, projects) {
         data-work-jump="${escapeHtml(project.id)}"
         class="work-jump-link inline-flex min-h-[36px] items-center gap-1.5 border-b border-[var(--border-strong)] pb-0.5 text-xs font-semibold hover:border-[var(--accent)]"
       >
-        <span class="text-[11px] font-semibold tabular-nums text-[var(--accent)]">${escapeHtml(project.number)}</span>
         <span>${escapeHtml(project.title)}</span>
-        <span aria-hidden="true" class="text-[var(--ink-muted)]">&darr;</span>
+        <span aria-hidden="true" class="text-[var(--accent)]">&darr;</span>
       </a>
     `
     )

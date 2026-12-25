@@ -13,16 +13,18 @@
 - **Antigravity (Udvikler):** Skriver minimal, ren kode inden for præcis det aftalte trin og den rigtige branch. Præsenterer en kort plan på 3 til 5 punkter før ændringer, kører `npm run build` og tjekker konsolfejl samt 390px / 768px / 1440px før aflevering.
 - **Scope-regel:** Opfind ikke selv nye sektioner, ekstra animationer eller visuelle effekter uden for det aftalte trin. Spørg altid først ved tvivl eller nye npm-pakker.
 
-## Kreativ retning: Editorial Nordic Light ("Architectural Paper & Ink")
-- **Rolig, dagslysbaseret stil:** Porteføljen skal føles som et troværdigt, jordnært dansk studie bygget til små danske virksomheder. Ingen mørke tech-effekter eller pynt for pyntens skyld.
+## Kreativ retning: Editorial Nordic Light + Deep Ink ("Architectural Paper, Ink & Warm Clay")
+- **Rolig, dagslysbaseret stil med bevidste dybe blækbånd:** Porteføljen skal føles som et troværdigt, jordnært dansk studie bygget til små danske virksomheder. Ingen overgjorte tech-effekter eller pynt for pyntens skyld.
 - **Palette:**
   - Papirbund: `#F7F6F2`
   - Løftede flader: `#FFFFFF` / `#EFECE6`
-  - Kanter (`1px` hairlines): `#E2DFD7` / `#C9C4B8`
-  - Tekst (blæk): `#151618` (primær), `#4E535D` (sekundær), `#737882` (afdæmpet)
-  - Accent (kun én): Deep Nordic Cobalt `#19345E` (hover `#122647`)
-- **Typografi:** `Plus Jakarta Sans` i sentence case overalt. Brug åbne redaktionelle kolonner og skarpe `1px`-linjer frem for bokse inden i bokse.
-- **Header og Hero:** Fuldbredde sticky header uden flydende pill-kollisioner over skærmbilleder. Asymmetrisk, arbejdsfokuseret Hero med `Damsgaard Galloway` (Før/Efter-slider) placeret direkte over `#ydelser`.
+  - Dybe blækbånd (`03 Eget panel` og footer): `#141517` / `#1C1E22`
+  - Kanter (`1px` hairlines): `#E2DFD7` / `#C9C4B8` (lys), `#2B2E34` (mørk)
+  - Tekst (blæk): `#151618` (primær), `#4E535D` (sekundær), `#5F646D` (afdæmpet)
+  - Primære knapper: Charcoal Ink `#151618`
+  - Signatur-accent: Warm Clay `#9A4D2E` (hover `#7D3D24`, på mørk bund `#E89B7A`)
+- **Typografi:** `Plus Jakarta Sans` i sentence case som grundskrift, kombineret med selektiv `Newsreader` italic-serif på 1-2 accentord i hovedoverskrifter. Brug åbne redaktionelle kolonner og skarpe `1px`-linjer.
+- **Header og Hero:** Fuldbredde solid sticky header. Asymmetrisk Hero med højkontrast S/H-portræt til højre og stram tillidsstribe under CTA'erne, efterfulgt af `Damsgaard Galloway` (Før/Efter-slider) direkte over `#ydelser`.
 - **Stier og sprog:**
   - Behold alle billedstier relative (`./media/...`) og `base: './'` i `vite.config.js`.
   - Skriv al brugervendt dansk tekst naturligt og jordnært uden tankestreger (ingen em-dashes).
@@ -30,7 +32,7 @@
 
 ## Eksplicitte forbud (Hard Bans)
 - Ingen mørk-mode hero-glød eller WebGL-røg (`ogl`).
-- Ingen kursive serif-accentord eller glødende eyebrow-prikker.
+- Ingen glødende eyebrow-prikker.
 - Ingen kørende marquees (hverken hero-billedbånd eller tech-logo-ticker).
 - Ingen 3D-portrætvipning (`atropos`) eller koordinat-HUD (`56° N · DK`, sigtekorn).
 - Ingen `COBE`-globus.

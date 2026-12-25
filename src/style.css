@@ -3,31 +3,36 @@
 :root {
   color-scheme: light;
 
-  /* Architectural Paper & Ink (Editorial Nordic Light) */
+  /* Architectural Paper, Ink & Warm Clay (Editorial Nordic Light + Deep Ink) */
   --bg-base: #f7f6f2;
   --bg-surface: #ffffff;
   --bg-band: #efece6;
+  --bg-ink: #141517;
+  --bg-ink-surface: #1c1e22;
 
   /* Skarpe 1px hairlines */
   --border-subtle: #e2dfd7;
   --border-strong: #c9c4b8;
+  --border-ink: #2b2e34;
 
   /* Blæk (tekst) */
   --ink-primary: #151618;
   --ink-secondary: #4e535d;
   --ink-muted: #5f646d;
 
-  /* Eneste accent: Deep Nordic Ink-Blue */
-  --accent: #19345e;
-  --accent-hover: #122647;
-  --accent-tint: rgba(25, 52, 94, 0.08);
+  /* Signatur-accent: Warm Clay + Charcoal Ink knapper */
+  --accent: #9a4d2e;
+  --accent-hover: #7d3d24;
+  --accent-tint: rgba(154, 77, 46, 0.08);
+  --accent-ink: #e89b7a;
 
-  /* Rolige hjørner */
-  --radius-control: 7px;
-  --radius-card: 10px;
+  /* Skarpe redaktionelle hjørner */
+  --radius-control: 5px;
+  --radius-card: 6px;
 
   /* Typografi */
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
 }
 
 @layer base {
@@ -76,7 +81,7 @@
   }
 }
 
-/* Redaktionel sentence-case typografi */
+/* Redaktionel sentence-case typografi + selektiv italic serif */
 .heading-agency {
   font-weight: 700;
   letter-spacing: -0.025em;
@@ -84,7 +89,18 @@
 }
 
 .hero-sentence-headline {
-  line-height: 1.09;
+  line-height: 1.07;
+}
+
+.editorial-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.portrait-bw {
+  filter: grayscale(100%) contrast(1.06);
 }
 
 /* Fuldbredde sticky topbar (solid så tekst aldrig bløder igennem) */
@@ -106,7 +122,7 @@
   border-radius: var(--radius-card);
 }
 
-/* Rolige knapper i sentence case */
+/* Skarpe knapper i Charcoal Ink (sentence case) */
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -114,7 +130,7 @@
   gap: 0.45rem;
   cursor: pointer;
   border-radius: var(--radius-control);
-  background-color: var(--accent);
+  background-color: var(--ink-primary);
   color: #ffffff;
   font-weight: 600;
   letter-spacing: -0.005em;
@@ -122,7 +138,7 @@
 }
 
 .btn-primary:hover {
-  background-color: var(--accent-hover);
+  background-color: var(--accent);
   color: #ffffff;
 }
 
@@ -347,9 +363,9 @@
 }
 
 .story-beat[data-active="true"] {
-  border-color: rgba(25, 52, 94, 0.35);
+  border-color: rgba(154, 77, 46, 0.4);
   border-top-color: var(--accent);
-  background-color: rgba(25, 52, 94, 0.04);
+  background-color: rgba(154, 77, 46, 0.04);
 }
 
 .story-beat .beat-cue-inactive {
@@ -487,7 +503,7 @@
 
 .ba-label-after {
   right: 12px;
-  border-color: rgba(25, 52, 94, 0.3);
+  border-color: rgba(154, 77, 46, 0.35);
   color: var(--accent);
   transition: opacity 150ms ease;
 }
@@ -720,22 +736,42 @@
   }
 }
 
-/* Live CMS foto-vælger og vare-status */
+/* Deep Ink inputs inde i den mørke 03 Eget panel-sektion */
+.ws-input-dark {
+  width: 100%;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-ink);
+  background-color: #141517;
+  color: #f7f6f2;
+  padding: 0.68rem 0.85rem;
+  font-size: 0.875rem;
+  transition: border-color 150ms ease;
+}
+
+.ws-input-dark:hover {
+  border-color: #464a54;
+}
+
+.ws-input-dark:focus {
+  border-color: var(--accent-ink);
+  outline: none;
+}
+
 .cms-photo-btn {
   position: relative;
   overflow: hidden;
-  border-radius: 6px;
-  border: 2px solid var(--border-subtle);
+  border-radius: 5px;
+  border: 2px solid var(--border-ink);
   aspect-ratio: 16 / 10;
   transition: border-color 160ms ease, transform 140ms ease;
 }
 
 .cms-photo-btn:hover {
-  border-color: var(--border-strong);
+  border-color: #6b707d;
 }
 
 .cms-photo-btn[data-active="true"] {
-  border-color: var(--accent);
+  border-color: var(--accent-ink);
 }
 
 .cms-photo-btn:active {
@@ -744,10 +780,10 @@
 
 .cms-item-sold-btn {
   min-height: 32px;
-  border-radius: 6px;
-  border: 1px solid rgba(22, 101, 52, 0.35);
-  background-color: rgba(22, 101, 52, 0.08);
-  color: #166534;
+  border-radius: 5px;
+  border: 1px solid rgba(110, 231, 183, 0.35);
+  background-color: rgba(110, 231, 183, 0.12);
+  color: #6ee7b7;
   padding: 0.2rem 0.55rem;
   font-size: 0.6875rem;
   font-weight: 600;
@@ -756,9 +792,9 @@
 }
 
 .cms-item-sold-btn[aria-pressed="true"] {
-  border-color: var(--border-strong);
-  background-color: var(--bg-band);
-  color: var(--ink-muted);
+  border-color: var(--border-ink);
+  background-color: #141517;
+  color: #9ca3af;
 }
 
 /* Global bottom-center toast */

@@ -1,6 +1,6 @@
 # PROJECT_HANDOFF: Filips portefølje
 
-> **Status lige nu:** **Live på GitHub Pages** (`https://filip1809.github.io/filip-portfolio/`) i **Editorial Nordic Light ("Architectural Paper & Ink")** på `main` + `gh-pages`. Lighthouse scorer **100/100/100/100** på desktop og **99/100/100/100** på mobil, og Open Graph-kortet er verificeret uden fejl eller advarsler.
+> **Status lige nu:** **Live på GitHub Pages** (`https://filip1809.github.io/filip-portfolio/`) i **Editorial Nordic Light + Deep Ink ("Architectural Paper, Ink & Warm Clay")** på `main` + `gh-pages`. Pass A (mobil/UX-fejlrettelser + 3 rigtige gårdfotos) og Pass B ("Me-Flavor" art-direction med S/H Hero-portræt, Warm Clay `#9A4D2E`, `Newsreader` italic-serif, mørk CMS-sektion og overdimensioneret `filipdamsgaard.`-footer) er gennemført og deployet.
 >
 > **Næste fase:** **Ekstern kreativ/UX-audit** og senere kobling af eget domæne (`filipdamsgaard.dk`), når det er købt.
 
@@ -29,6 +29,9 @@ Forklaring på markører: `[x]` = afsluttet, `[>]` = her er vi nu, `[ ]` = komme
   - `[x]` Før/Efter-slider på *Damsgaard Galloway* sat til `35%` start med bund-labels, projekt-hop-links gjort til rene redaktionelle ankerlinks, og ensartet svartid (`Typisk svar samme dag`) + ring-op-mulighed i Kontakt.
   - `[x]` Fuldskærms-zoom (PhotoSwipe + `Forstør`-indikator) på case-billeder (*Damsgaard* `02`/`03` og *Skovbryn* `01`–`06`), blød åbne-/lukkeanimation på `"Læs processen"` og glidende fane-/pill-overgange.
   - `[x]` Udvidet `"03 Eget panel"` live CMS-demo med forsidebesked, gårdbutik-status (*Åben/Lukket*), live priser & lagerstatus (*På lager/Udsolgt*) på 2 varer, 3-foto billedskifter og *Nulstil*-knap.
+- `[x] Fase 6: Pass A (mobilfejl + gårdfotos) og Pass B ("Me-Flavor" art-direction)`:
+  - `[x]` 3 rigtige, tekstfrie danske gårdfotos (`cms-farm-1..3.jpg`) i `03 Eget panel`, klikbar top-højre `Forstør`-knap + PhotoSwipe fit, Skovbryn tab-scroll fix + preloading, solid sticky header + `Til toppen ↑` offset, fast `Opdateret`-badge og `Arbejde` → `Projekter`.
+  - `[x]` Højkontrast S/H-portræt i Hero med tillidsstribe, Warm Clay (`#9A4D2E`) + Charcoal Ink (`#151618`) knapper + selektiv `Newsreader` italic-serif, Deep Charcoal Ink-bånd (`#141517`) på `03 Eget panel`, og overdimensioneret `filipdamsgaard.` wordmark-footer.
 - `[>] Næste skridt`:
   - `[ ]` Gennemføre ekstern kreativ/UX-audit og vurdere eventuelle sidste finpudsninger.
   - `[ ]` Valgfrit: Tilføje vejledende startpris i FAQ (`src/data/content.js`).

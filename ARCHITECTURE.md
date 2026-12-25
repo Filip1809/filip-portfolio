@@ -5,15 +5,16 @@ En personlig dansk porteføljehjemmeside for Filip Damsgaard Johannesen i en rol
 
 *(Den tidligere mørke Soft Charcoal + Wow Lab-udgave er arkiveret på branchen `archive/dark-wow-lab`.)*
 
-## Visuel retning (Editorial Nordic Light)
-- **Farvepalette ("Architectural Paper & Ink"):**
+## Visuel retning (Editorial Nordic Light + Deep Ink)
+- **Farvepalette ("Architectural Paper, Ink & Warm Clay"):**
   - Papirbund (ground): `#F7F6F2` (varm alabast)
   - Løftede flader: `#FFFFFF` og `#EFECE6`
-  - Skarpe `1px`-linjer (hairlines): `#E2DFD7` (subtil) og `#C9C4B8` (markant)
-  - Primær blæk (tekst): `#151618`
-  - Sekundær / afdæmpet tekst: `#4E535D` / `#737882`
-  - Eneste accentfarve: Deep Nordic Cobalt `#19345E` (hover `#122647`)
-- **Typografi:** `Plus Jakarta Sans` udelukkende i sentence case. Ingen pyntet monospace, bog-serifer eller kursive accentord.
+  - Dybe blækbånd (`03 Eget panel` + overdimensioneret wordmark-footer): `#141517` / `#1C1E22`
+  - Skarpe `1px`-linjer (hairlines): `#E2DFD7` (subtil), `#C9C4B8` (markant), `#2B2E34` (mørk)
+  - Primær blæk (tekst & knapper): `#151618`
+  - Sekundær / afdæmpet tekst: `#4E535D` / `#5F646D`
+  - Signatur-accent: Warm Clay `#9A4D2E` (hover `#7D3D24`, på mørk bund `#E89B7A`)
+- **Typografi:** `Plus Jakarta Sans` i sentence case + selektiv `Newsreader` italic-serif på 1-2 accentord i hovedoverskrifter.
 - **Struktur:**
   - Åbne redaktionelle kolonner og skarpe `1px`-skillelinjer frem for mørke kort-i-kort-bokse.
   - Fuldbredde sticky header (ingen flydende pill, der kolliderer med kundeskærmbilleder).
@@ -23,7 +24,7 @@ En personlig dansk porteføljehjemmeside for Filip Damsgaard Johannesen i en rol
 ## Eksplicitte forbud (Hard Bans)
 Følgende effekter og mønstre er permanent fjernet og må ikke snige sig tilbage:
 - Ingen mørke hero-gløder eller WebGL-røg (`ogl`).
-- Ingen kursive serif-accentord eller glødende eyebrow-prikker.
+- Ingen glødende eyebrow-prikker.
 - Ingen kørende marquees (hverken øverste hero-billedbånd eller tech-stack-ticker).
 - Ingen 3D-portrætvipning (`atropos`), koordinat-HUD (`56° N · DK`) eller sigtekorn.
 - Ingen `COBE`-globus i `#kontakt`.
