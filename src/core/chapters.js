@@ -19,6 +19,8 @@ function renderMediaContent(media, showcaseId) {
         <img
           src="${escapeHtml(slide.src)}"
           alt="${escapeHtml(slide.alt || '')}"
+          width="1600"
+          height="1000"
           data-slide-index="${index}"
           data-active="${index === 0}"
           loading="${index === 0 ? 'eager' : 'lazy'}"
@@ -76,6 +78,8 @@ function renderMediaContent(media, showcaseId) {
       <img
         src="${escapeHtml(media.src)}"
         alt="${escapeHtml(media.alt || '')}"
+        width="1600"
+        height="1000"
         loading="lazy"
         decoding="async"
         class="h-full w-full object-cover object-top"
@@ -177,7 +181,10 @@ export function renderBeatsStageContent(project, activeBeatIndex) {
           <img
             src="${escapeHtml(project.afterImage)}"
             alt="${escapeHtml(project.afterImageAlt || project.title)}"
+            width="1920"
+            height="1200"
             loading="eager"
+            fetchpriority="high"
             decoding="async"
             class="h-full w-full object-cover object-top"
           />
@@ -233,7 +240,9 @@ export function renderViewsStageContent(project, activeViewIndex) {
         <img
           src="${escapeHtml(activeSlide.src)}"
           alt="${escapeHtml(activeSlide.alt || project.title)}"
-          loading="eager"
+          width="1440"
+          height="900"
+          loading="lazy"
           decoding="async"
           class="h-full w-full object-cover object-top"
         />
@@ -803,6 +812,8 @@ function renderAboutChapter() {
               <img
                 src="${escapeHtml(SITE_PROFILE.portrait)}"
                 alt="Portræt af ${escapeHtml(SITE_PROFILE.name)}, freelance webudvikler"
+                width="960"
+                height="1200"
                 loading="lazy"
                 decoding="async"
                 class="h-full w-full object-cover object-top"

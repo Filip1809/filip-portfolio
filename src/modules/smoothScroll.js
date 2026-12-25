@@ -1,8 +1,5 @@
 import Lenis from 'lenis';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
 
 export function initSmoothScroll() {
   if (typeof window === 'undefined') return null;
@@ -22,8 +19,6 @@ export function initSmoothScroll() {
     smoothWheel: true,
     wheelMultiplier: 0.95,
   });
-
-  lenis.on('scroll', ScrollTrigger.update);
 
   const onTick = (time) => {
     lenis.raf(time * 1000);

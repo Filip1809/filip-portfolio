@@ -1,5 +1,3 @@
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
 /**
  * Bevarede letvægts-interaktioner:
  * 1. Live dansk CMS split-screen demo i #tilgang ("03 Eget panel")
@@ -71,10 +69,6 @@ export function initStickyProcess() {
 
       item.dataset.open = String(nextOpen);
       faqBtn.setAttribute('aria-expanded', String(nextOpen));
-
-      window.setTimeout(() => {
-        ScrollTrigger.refresh();
-      }, 280);
     }
   }
 

@@ -13,7 +13,10 @@ function createBeforeAfterMarkup(beforeSrc, afterSrc, projectTitle) {
         <img
           src="${escapeHtml(afterSrc)}"
           alt="Efter redesign: ${escapeHtml(projectTitle)}"
+          width="1920"
+          height="1200"
           loading="eager"
+          fetchpriority="high"
           decoding="async"
           draggable="false"
           class="ba-img ba-img-after"
@@ -24,6 +27,8 @@ function createBeforeAfterMarkup(beforeSrc, afterSrc, projectTitle) {
           <img
             src="${escapeHtml(beforeSrc)}"
             alt=""
+            width="1440"
+            height="900"
             loading="eager"
             decoding="async"
             draggable="false"

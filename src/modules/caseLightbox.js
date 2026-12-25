@@ -1,6 +1,3 @@
-import PhotoSwipeLightbox from 'photoswipe/lightbox';
-import 'photoswipe/style.css';
-
 const FALLBACK_WIDTH = 1600;
 const FALLBACK_HEIGHT = 1000;
 
@@ -72,8 +69,13 @@ export function initCaseLightbox() {
     });
   }
 
-  function ensureLightbox() {
+  async function ensureLightbox() {
     if (lightbox) return lightbox;
+
+    const [{ default: PhotoSwipeLightbox }] = await Promise.all([
+      import('photoswipe/lightbox'),
+      import('photoswipe/style.css'),
+    ]);
 
     lightbox = new PhotoSwipeLightbox({
       pswpModule: () => import('photoswipe'),
@@ -118,11 +120,11 @@ export function initCaseLightbox() {
     return lightbox;
   }
 
-  function openAt(index) {
+  async function openAt(index) {
     const dataSource = buildDataSource();
     if (!dataSource.length) return;
 
-    const lb = ensureLightbox();
+    const lb = await ensureLightbox();
     isOpen = true;
     lb.loadAndOpen(Math.max(0, Math.min(dataSource.length - 1, index)), dataSource);
   }
