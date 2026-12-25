@@ -76,10 +76,12 @@ function attachSliderBehavior(slider) {
 
   function setPercent(next) {
     percent = Math.max(0, Math.min(100, Math.round(next)));
+    const narrow = viewport.getBoundingClientRect().width < 520;
+    const hideThreshold = narrow ? 38 : 20;
     slider.style.setProperty('--ba-pos', `${percent}%`);
     slider.dataset.percent = String(percent);
-    slider.dataset.hideBefore = String(percent < 18);
-    slider.dataset.hideAfter = String(percent > 82);
+    slider.dataset.hideBefore = String(percent < hideThreshold);
+    slider.dataset.hideAfter = String(percent > 100 - hideThreshold);
     handle.setAttribute('aria-valuenow', String(percent));
   }
 

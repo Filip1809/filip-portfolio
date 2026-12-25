@@ -1,4 +1,4 @@
-# Filip Damsgaard — Portefølje
+# Filip Damsgaard: Portefølje
 
 Personlig porteføljehjemmeside for **Filip Damsgaard Johannesen** - gennemførte og enkle danske admin-paneler til små virksomheder, håndværkere og gårdbutikker.
 
@@ -20,8 +20,8 @@ Siden er bygget i et dagslysbaseret **Editorial Nordic Light**-retning med fokus
 - **Fuldt statisk kontaktformular** koblet på Web3Forms samt ét-kliks kopiér-e-mail
 
 ### Udvalgte cases
-- **Damsgaard Galloway** — Komplet redesign af hjemmeside til dansk kvægavlsbrug med specialbygget dansk CMS (Firebase) og billedhåndtering (Cloudinary).
-- **Skovbryn Gårdbutik** — Portefølje-demo af dansk gårdbutik med stalddørssalg, sæsonvarer og indbygget lokalt ejer-panel.
+- **Damsgaard Galloway:** Komplet redesign af hjemmeside til dansk kvægavlsbrug med specialbygget dansk CMS (Firebase) og billedhåndtering (Cloudinary).
+- **Skovbryn Gårdbutik:** Portefølje-demo af dansk gårdbutik med stalddørssalg, sæsonvarer og indbygget lokalt ejer-panel.
 
 ---
 
@@ -70,7 +70,7 @@ npm run preview
 ## Kontakt
 
 - **Hjemmeside:** [filipdamsgaard.dk](https://filipdamsgaard.dk/)
-- **E-mail:** [Fdj@newlines.dk](mailto:Fdj@newlines.dk)
+- **E-mail:** [fdj@newlines.dk](mailto:fdj@newlines.dk)
 - **GitHub:** [github.com/Filip1809](https://github.com/Filip1809)
 - **LinkedIn:** [linkedin.com/in/filip-damsgaard](https://www.linkedin.com/in/filip-damsgaard/)
 - **Instagram:** [@filipdamsgaard.dk](https://www.instagram.com/filipdamsgaard.dk/)

@@ -276,7 +276,7 @@ export function renderViewsStageContent(project, activeViewIndex) {
           width="1440"
           height="900"
           data-stage-zoomable="true"
-          loading="lazy"
+          loading="eager"
           decoding="async"
           class="stage-swap-enter h-full w-full object-cover object-top"
         />
@@ -648,9 +648,9 @@ function renderProcessChapter() {
           ${staticStepsMarkup}
         </div>
 
-        <!-- Del B: Deep Charcoal Ink band — Live dansk CMS split-screen demo -->
+        <!-- Del B: Deep Charcoal Ink band: Live dansk CMS split-screen demo -->
         <div class="mt-12 overflow-hidden rounded-[6px] border border-[var(--border-ink)] bg-[var(--bg-ink)] text-[#F7F6F2] shadow-[0_12px_36px_rgba(20,21,23,0.16)]">
-          <div class="border-b border-[var(--border-ink)] px-5 py-4 sm:px-7">
+          <div class="border-b border-[var(--border-ink)] px-4 py-4 sm:px-7">
             <div class="flex items-center justify-between gap-3">
               <span class="text-xs font-semibold text-[var(--accent-ink)]">03 · Eget panel</span>
               <span
@@ -668,22 +668,22 @@ function renderProcessChapter() {
 
           <div class="grid divide-y divide-[var(--border-ink)] md:grid-cols-2 md:divide-x md:divide-y-0">
             <!-- Venstre: Redigering (Deep Ink kontrolpanel) -->
-            <div class="flex flex-col gap-4 bg-[var(--bg-ink-surface)] p-5 sm:p-7">
+            <div class="flex min-w-0 flex-col gap-4 bg-[var(--bg-ink-surface)] p-4 sm:p-6 lg:p-7">
               <div class="flex items-center justify-between gap-2">
-                <div class="text-xs font-semibold text-[var(--accent-ink)]">
+                <div class="min-w-0 text-xs font-semibold text-[var(--accent-ink)]">
                   Prøv selv: Ret din forside her
                 </div>
                 <button
                   type="button"
                   data-action="reset-cms-demo"
-                  class="text-[11px] font-semibold text-[#A1A6B0] underline decoration-[#3A3E47] underline-offset-2 transition-colors hover:text-[#F7F6F2]"
+                  class="shrink-0 text-[11px] font-semibold text-[#A1A6B0] underline decoration-[#3A3E47] underline-offset-2 transition-colors hover:text-[#F7F6F2]"
                 >
                   Nulstil
                 </button>
               </div>
 
               <!-- 1. Forsidebesked -->
-              <div>
+              <div class="min-w-0">
                 <label for="wb-cms-input" class="block text-xs font-semibold text-[#D4D7DD]">
                   Dagens besked på forsiden
                 </label>
@@ -717,13 +717,13 @@ function renderProcessChapter() {
               </button>
 
               <!-- 3. Priser & lager på 2 varer -->
-              <div class="border-t border-[var(--border-ink)] pt-3.5">
+              <div class="min-w-0 border-t border-[var(--border-ink)] pt-3.5">
                 <div class="text-xs font-semibold text-[#D4D7DD]">
                   Priser og lagerstatus
                 </div>
                 <div class="mt-2 space-y-2">
-                  <div class="flex items-center justify-between gap-2 rounded-[5px] border border-[var(--border-ink)] bg-[var(--bg-ink)] px-3 py-2">
-                    <label for="cms-price-0" class="min-w-0 flex-1 truncate text-xs font-semibold text-[#F7F6F2]">
+                  <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 rounded-[5px] border border-[var(--border-ink)] bg-[var(--bg-ink)] px-3 py-2">
+                    <label for="cms-price-0" class="min-w-0 flex-1 text-xs font-semibold text-[#F7F6F2]">
                       Kødkasse 10 kg
                     </label>
                     <div class="flex shrink-0 items-center gap-1.5">
@@ -736,7 +736,7 @@ function renderProcessChapter() {
                         value="1250"
                         data-cms-price-input="0"
                         aria-label="Pris på Kødkasse 10 kg i kr."
-                        class="w-[74px] rounded-[5px] border border-[var(--border-ink)] bg-[var(--bg-ink-surface)] px-2 py-1 text-right text-xs font-semibold tabular-nums text-[#F7F6F2]"
+                        class="w-[66px] rounded-[5px] border border-[var(--border-ink)] bg-[var(--bg-ink-surface)] px-2 py-1 text-right text-xs font-semibold tabular-nums text-[#F7F6F2] lg:w-[74px]"
                       />
                       <span class="text-[11px] text-[#9CA3AF]">kr.</span>
                       <button
@@ -751,8 +751,8 @@ function renderProcessChapter() {
                     </div>
                   </div>
 
-                  <div class="flex items-center justify-between gap-2 rounded-[5px] border border-[var(--border-ink)] bg-[var(--bg-ink)] px-3 py-2">
-                    <label for="cms-price-1" class="min-w-0 flex-1 truncate text-xs font-semibold text-[#F7F6F2]">
+                  <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 rounded-[5px] border border-[var(--border-ink)] bg-[var(--bg-ink)] px-3 py-2">
+                    <label for="cms-price-1" class="min-w-0 flex-1 text-xs font-semibold text-[#F7F6F2]">
                       Hakket oksekød 500 g
                     </label>
                     <div class="flex shrink-0 items-center gap-1.5">
@@ -765,7 +765,7 @@ function renderProcessChapter() {
                         value="95"
                         data-cms-price-input="1"
                         aria-label="Pris på Hakket oksekød 500 g i kr."
-                        class="w-[74px] rounded-[5px] border border-[var(--border-ink)] bg-[var(--bg-ink-surface)] px-2 py-1 text-right text-xs font-semibold tabular-nums text-[#F7F6F2]"
+                        class="w-[66px] rounded-[5px] border border-[var(--border-ink)] bg-[var(--bg-ink-surface)] px-2 py-1 text-right text-xs font-semibold tabular-nums text-[#F7F6F2] lg:w-[74px]"
                       />
                       <span class="text-[11px] text-[#9CA3AF]">kr.</span>
                       <button
@@ -783,7 +783,7 @@ function renderProcessChapter() {
               </div>
 
               <!-- 4. Skift forsidebillede -->
-              <div class="border-t border-[var(--border-ink)] pt-3.5">
+              <div class="min-w-0 border-t border-[var(--border-ink)] pt-3.5">
                 <div class="text-xs font-semibold text-[#D4D7DD]">
                   Skift forsidebillede
                 </div>
@@ -826,7 +826,7 @@ function renderProcessChapter() {
             </div>
 
             <!-- Højre: Lys mini-butiksforside der opdaterer live i skarp kontrast -->
-            <div class="flex flex-col justify-center bg-[var(--bg-ink)] p-4 sm:p-6">
+            <div class="flex min-w-0 flex-col justify-center bg-[var(--bg-ink)] p-4 sm:p-6">
               <div class="overflow-hidden rounded-[6px] border border-[var(--border-ink)] bg-[var(--bg-base)] text-[var(--ink-primary)] shadow-[0_8px_28px_rgba(0,0,0,0.35)]">
                 <!-- Mini-site header -->
                 <div class="flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[#FFFFFF] px-3.5 py-2.5 sm:px-4">
@@ -1281,7 +1281,7 @@ function renderContactChapter() {
               filipdamsgaard<span class="text-[var(--accent-ink)]">.</span>
             </div>
             <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-ink)] pt-5 text-xs text-[#9CA3AF]">
-              <span>&copy; 2026 ${escapeHtml(SITE_PROFILE.name)} &middot; Håndkodet uden templates</span>
+              <span>&copy; 2026 ${escapeHtml(SITE_PROFILE.name)} &middot; Bygget fra bunden</span>
               <span>Hele Danmark</span>
             </div>
           </div>

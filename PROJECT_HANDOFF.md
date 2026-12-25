@@ -39,16 +39,17 @@ Forklaring på markører: `[x]` = afsluttet, `[>]` = her er vi nu, `[ ]` = komme
 
 ---
 
-## 1. Visuel retning: Editorial Nordic Light ("Architectural Paper & Ink")
+## 1. Visuel retning: Editorial Nordic Light + Deep Ink ("Architectural Paper, Ink & Warm Clay")
 
 - **Palette:**
   - Papirbund: `#F7F6F2`
-  - Rene løftede flader: `#FFFFFF`
-  - Sekundært bånd: `#EFECE6`
-  - Skarpe `1px`-linjer: `#E2DFD7` (subtil), `#C9C4B8` (markant)
+  - Rene løftede flader: `#FFFFFF` og `#EFECE6`
+  - Dybe blækbånd (`03 Eget panel` + footer): `#141517` / `#1C1E22`
+  - Skarpe `1px`-linjer: `#E2DFD7` (subtil), `#C9C4B8` (markant), `#2B2E34` (mørk)
   - Primær / sekundær / afdæmpet blæk: `#151618` / `#4E535D` / `#5F646D`
-  - Eneste accent: Deep Nordic Cobalt `#19345E` (hover `#122647`)
-- **Typografi:** `Plus Jakarta Sans` i sentence case overalt. Ingen kursive accentord, ingen glødende prikker, ingen tech-stack pill tags, ingen tankestreger (em-dashes) i dansk brødtekst.
+  - Primære knapper: Charcoal Ink `#151618`
+  - Signatur-accent: Warm Clay `#9A4D2E` (hover `#7D3D24`, på mørk bund `#E89B7A`)
+- **Typografi:** `Plus Jakarta Sans` i sentence case kombineret med selektiv `Newsreader` italic-serif på 1-2 accentord i hovedoverskrifter. Ingen glødende prikker, ingen tech-stack pill tags, ingen tankestreger (em-dashes) i dansk brødtekst.
 - **Relative stier:** Alle billedstier er `./media/...` og `vite.config.js` bevarer `base: './'`.
 
 ---
@@ -71,11 +72,11 @@ Forklaring på markører: `[x]` = afsluttet, `[>]` = her er vi nu, `[ ]` = komme
 
 ## 3. Sektionsstruktur (single-page)
 
-1. **`header`:** Fuldbredde `sticky top-0` bjælke (`#F7F6F2/94` med blur og `1px solid #E2DFD7` bundkant).
-2. **`#top` (Hero):** Stram, asymmetrisk åbning med venstrestillet overskrift/CTA og top-flugtet 4-rækkes faktakolonne til højre (`Typisk samme dag`).
-3. **`#arbejde` (`#damsgaard-galloway`, `#skovbryn-gaardbutik`):** Direkte under Hero med redaktionelle ankerlinks (`↓`). Brugerstyrede visninger med glidende fane-overgange, Damsgaard Før/Efter-slider (`35%`), fuldskærms-zoom (`Forstør`) på case-billeder, og solid `#FFFFFF` `"Læs processen"`-modal med åbne-/lukkeanimation + PhotoSwipe.
+1. **`header`:** Fuldbredde solid `sticky top-0` bjælke (`#F7F6F2` med `1px solid #E2DFD7` bundkant).
+2. **`#top` (Hero):** Stram, asymmetrisk åbning med venstrestillet overskrift, CTA'er og tillidsstribe samt højkontrast S/H-portræt med navnekaption til højre.
+3. **`#arbejde` (`#damsgaard-galloway`, `#skovbryn-gaardbutik`):** Direkte under Hero med redaktionelle ankerlinks (`↓`). Brugerstyrede visninger med glidende fane-overgange, Damsgaard Før/Efter-slider (`35%`), klikbar `Forstør`-knap + PhotoSwipe-zoom på case-billeder, og solid `#FFFFFF` `"Læs processen"`-modal med åbne-/lukkeanimation.
 4. **`#ydelser`:** Åben 2-kolonne redaktionel liste med fastlåst venstre kolonne og 4 rækker delt af `1px`-linjer.
-5. **`#tilgang`:** Statisk 4-kolonne procesoversigt (`01 Struktur` til `04 Ejerskab`) + interaktiv live dansk CMS split-screen demo (forsidebesked, status, 2 varer med pris/udsolgt, billedskifter og nulstil).
-6. **`#om-mig`:** Statisk `4:5`-portræt til venstre, 3-kolonne baggrund delt af `1px`-linjer og `Kort sagt` / `Lidt mere nørdet` underline-tabs til højre.
+5. **`#tilgang`:** Statisk 4-kolonne procesoversigt (`01 Struktur` til `04 Ejerskab`) + mørkt Deep Charcoal Ink-bånd (`#141517`) med interaktiv live dansk CMS split-screen demo (forsidebesked, status, 2 varer med pris/udsolgt, 3 rigtige gårdfotos og nulstil).
+6. **`#om-mig`:** Venstre kolonne med 3-punkts baggrund delt af `1px`-linjer og `Kort sagt` / `Lidt mere nørdet` underline-tabs til højre.
 7. **`#faq`:** 6-spørgsmåls redaktionel harmonika delt af `1px`-linjer.
-8. **`#kontakt` + `footer`:** Åben venstre kontaktkolonne på `#EFECE6`-bånd (`fdj@newlines.dk` + `Kopiér e-mail`, ring-op-mulighed, sociale links) parret med én `#FFFFFF` Web3Forms-kontaktformular (`Typisk svar samme dag`).
+8. **`#kontakt` + `footer`:** Åben venstre kontaktkolonne på `#EFECE6`-bånd (`fdj@newlines.dk` + `Kopiér e-mail`, ring-op-mulighed, sociale links) parret med én `#FFFFFF` Web3Forms-kontaktformular (`Typisk svar samme dag`), efterfulgt af en Deep Ink-footer med overdimensioneret `filipdamsgaard.`-wordmark.

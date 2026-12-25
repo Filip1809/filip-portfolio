@@ -96,7 +96,7 @@ export function initCaseLightbox() {
       return { items, startIndex };
     }
 
-    // 2. Views stage (Skovbryn Gårdbutik — 6 slides via tab metadata)
+    // 2. Views stage (Skovbryn Gårdbutik: 6 slides via tab metadata)
     const viewsStage = clickedImg.closest('[data-views-stage="true"]');
     if (viewsStage) {
       const tabButtons = Array.from(
