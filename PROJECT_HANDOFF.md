@@ -1,8 +1,8 @@
 # PROJECT_HANDOFF: Filips portefølje
 
-> **Status lige nu:** **Editorial Nordic Light ("Architectural Paper & Ink")** er fuldt gennemført på branchen `feat/editorial-light` (Pass 1, 2 og 3). Den tidligere mørke Soft Charcoal + Wow Lab-udgave er arkiveret på `archive/dark-wow-lab`.
+> **Status lige nu:** **Live på GitHub Pages** (`https://filip1809.github.io/filip-portfolio/`) i **Editorial Nordic Light ("Architectural Paper & Ink")** på `main` + `gh-pages`. Lighthouse scorer **100/100/100/100** på desktop og **99/100/100/100** på mobil, og Open Graph-kortet er verificeret uden fejl eller advarsler.
 >
-> **Næste fase:** **Lancering og sidste finish** (kontaktformular-endpoint, endelige LinkedIn/Instagram-links, favicon/Open Graph og merge/deploy til GitHub Pages).
+> **Næste fase:** **Ekstern kreativ/UX-audit** og senere kobling af eget domæne (`filipdamsgaard.dk`), når det er købt.
 
 ---
 
@@ -13,15 +13,26 @@ Forklaring på markører: `[x]` = afsluttet, `[>]` = her er vi nu, `[ ]` = komme
 - `[x] Fase 1: Teknisk opsætning` (Vite, Tailwind CSS v4, Git-grundlag).
 - `[x] Fase 2: Statisk grundside` (`src/core/` med danske tekster, WebP-screenshots, portræt, proces-modal, mobilmenu og kontaktformular).
 - `[x] Fase 3 + Wow Lab (arkiveret på archive/dark-wow-lab)`.
-- `[x] Editorial Nordic Light-pivot (feat/editorial-light)`:
-  - `[x] Pass 1: Dokumentation + oprydning` (`aa376fa`). Opdateret `ARCHITECTURE.md` og `RULES.md`, afinstalleret 5 udgåede pakker (`ogl`, `atropos`, `cobe`, `number-flow`, `rough-notation`), slettet `src/config/experiments.js` og 9 udgåede moduler, fjernet 1.243 linjer død CSS.
-  - `[x] Pass 2: Lys palette, fuldbredde sticky header, asymmetrisk Hero og rolige cases` (`bb5d7b2`). Hele farvesystemet vendt til **Architectural Paper & Ink**, `sticky top-0` header, ny sektionsrækkefølge (`Hero -> Udvalgt arbejde -> Ydelser -> Arbejdsgang -> Om mig -> FAQ -> Kontakt`), `#statement` fjernet og alle auto-skiftende case-timere/LIVE-pills/KPI-striber fjernet.
-  - `[x] Pass 3: Strammere Hero, de-boxing og solid modal`. Strammere Hero-proportioner, fjernet tech-stack pill tags, samlet Skovbryn Gårdbutik i én vandret skifterække, skarpt billedskift uden ghosting, solid `#FFFFFF` `#process-modal` uden SaaS-kort/flowbokse, åbent 2-kolonne `#ydelser`, statisk 4-trins `#tilgang` + enkeltstående live dansk CMS split-screen demo, de-boxet `#om-mig` med underline-tabs, ren `#faq` og de-boxet `#kontakt` med opret overskrift.
-- `[>] Lancering og sidste finish` (næste skridt):
-  - `[ ]` Tilslutte rigtig `formEndpoint` / `web3FormsKey` i `src/core/site.js`.
-  - `[ ]` Indsætte endelige LinkedIn- og Instagram-URL'er i `src/core/site.js`.
-  - `[ ]` Tilføje favicon, meta-beskrivelse og Open Graph delingsbillede i `index.html`.
-  - `[ ]` Merge `feat/editorial-light` ind i `main` og deploy til GitHub Pages (`npm run build` -> `dist/`).
+- `[x] Editorial Nordic Light-pivot (merget til main)`:
+  - `[x] Pass 1: Dokumentation + oprydning` (`aa376fa`). Opdateret `ARCHITECTURE.md` og `RULES.md`, afinstalleret 5 udgåede pakker, slettet `experiments.js` og 9 udgåede moduler.
+  - `[x] Pass 2: Lys palette, fuldbredde sticky header, asymmetrisk Hero og rolige cases` (`bb5d7b2`).
+  - `[x] Pass 3: Strammere Hero, de-boxing og solid modal`.
+- `[x] Fase 4: Lancering på GitHub Pages`:
+  - `[x]` Tilsluttet Web3Forms i `src/core/site.js` (`fdj@newlines.dk`).
+  - `[x]` Indsat endelige GitHub-, LinkedIn- og Instagram-links i `src/core/site.js`.
+  - `[x]` Tilføjet favicon, SEO-metadata, JSON-LD og Open Graph split-kort (`public/media/og-preview.jpg`, `1200×630`).
+  - `[x]` Oprettet dansk `README.md` med forhåndsvisning + sat GitHub "About"-link til `https://filip1809.github.io/filip-portfolio/`.
+  - `[x]` Merget til `main` og deployet til `gh-pages`.
+- `[x] Fase 5: Lighthouse-optimering og mobil/UX-finpudsning`:
+  - `[x]` Kontrast på `--ink-muted` rettet til `#5F646D` (WCAG AA 100/100 på alle flader).
+  - `[x]` Non-blocking Google Fonts, LCP-preload (`fetchpriority="high"`), eksplicitte billeddimensioner, `public/robots.txt`, fjernet ubrugt `ScrollTrigger` og lazy-loadet `PhotoSwipe`.
+  - `[x]` Før/Efter-slider på *Damsgaard Galloway* sat til `35%` start med bund-labels, projekt-hop-links gjort til rene redaktionelle ankerlinks, og ensartet svartid (`Typisk svar samme dag`) + ring-op-mulighed i Kontakt.
+  - `[x]` Fuldskærms-zoom (PhotoSwipe + `Forstør`-indikator) på case-billeder (*Damsgaard* `02`/`03` og *Skovbryn* `01`–`06`), blød åbne-/lukkeanimation på `"Læs processen"` og glidende fane-/pill-overgange.
+  - `[x]` Udvidet `"03 Eget panel"` live CMS-demo med forsidebesked, gårdbutik-status (*Åben/Lukket*), live priser & lagerstatus (*På lager/Udsolgt*) på 2 varer, 3-foto billedskifter og *Nulstil*-knap.
+- `[>] Næste skridt`:
+  - `[ ]` Gennemføre ekstern kreativ/UX-audit og vurdere eventuelle sidste finpudsninger.
+  - `[ ]` Valgfrit: Tilføje vejledende startpris i FAQ (`src/data/content.js`).
+  - `[ ]` Når domænet `filipdamsgaard.dk` købes: koble det til GitHub Pages (`CNAME`) og opdatere `canonical`, `og:url`, `og:image`, `twitter:image`, JSON-LD `url`, `README.md` og GitHub "About".
 
 ---
 
@@ -32,9 +43,9 @@ Forklaring på markører: `[x]` = afsluttet, `[>]` = her er vi nu, `[ ]` = komme
   - Rene løftede flader: `#FFFFFF`
   - Sekundært bånd: `#EFECE6`
   - Skarpe `1px`-linjer: `#E2DFD7` (subtil), `#C9C4B8` (markant)
-  - Primær / sekundær / afdæmpet blæk: `#151618` / `#4E535D` / `#737882`
-  - Eneste accent: Deep Nordic Cobalt `#1F4B99` (hover `#183C7D`)
-- **Typografi:** `Plus Jakarta Sans` i sentence case overalt. Ingen kursive accentord, ingen glødende prikker, ingen tech-stack pill tags.
+  - Primær / sekundær / afdæmpet blæk: `#151618` / `#4E535D` / `#5F646D`
+  - Eneste accent: Deep Nordic Cobalt `#19345E` (hover `#122647`)
+- **Typografi:** `Plus Jakarta Sans` i sentence case overalt. Ingen kursive accentord, ingen glødende prikker, ingen tech-stack pill tags, ingen tankestreger (em-dashes) i dansk brødtekst.
 - **Relative stier:** Alle billedstier er `./media/...` og `vite.config.js` bevarer `base: './'`.
 
 ---
@@ -44,24 +55,24 @@ Forklaring på markører: `[x]` = afsluttet, `[>]` = her er vi nu, `[ ]` = komme
 - **Build tool:** `vite` (`^8.4.5`) med `base: './'`
 - **Styling:** `tailwindcss` (`^4.3.5`) + `@tailwindcss/vite` (`^4.3.5`) + globale tema-variabler i `src/style.css`
 - **Logik:** Vanilla JavaScript (ES-moduler)
-- **Aktive runtime npm-pakker:** `lenis`, `gsap`, `photoswipe`
+- **Aktive runtime npm-pakker:** `lenis`, `gsap`, `photoswipe` (kun lazy-loaded ved klik på et billede)
 
 ### Moduler i `src/modules/` (5 stk.)
-- `smoothScroll.js`: Lenis smooth desktop-scroll synkroniseret med `ScrollTrigger`.
+- `smoothScroll.js`: Lenis smooth desktop-scroll drevet af `gsap.ticker` (uden ubrugt `ScrollTrigger`).
 - `heroEntrance.js`: Rolig, afdæmpet load-indgang på Hero.
-- `caseShowcase.js`: Damsgaard Galloway Før/Efter-slider (`50%` start, mus/touch/tastatur) og `#om-mig` underline-tab switcher.
-- `caseLightbox.js`: Lazy-loaded PhotoSwipe v5 lightbox for screenshots inde i `#process-modal` (`Escape` lukker kun PhotoSwipe først).
-- `stickyProcess.js`: Live dansk CMS split-screen demo i `#tilgang` (`03 Eget panel`) og enkelt-åben `#faq`-harmonika.
+- `caseShowcase.js`: Damsgaard Galloway Før/Efter-slider (`35%` start, mus/touch/tastatur, bund-labels) og `#om-mig` underline-tab switcher.
+- `caseLightbox.js`: Lazy-loaded PhotoSwipe v5 lightbox for både `#process-modal`-billeder og hovedbilleder på *Damsgaard Galloway* (`02`/`03`) og *Skovbryn Gårdbutik* (`01`–`06`). `Escape` lukker kun PhotoSwipe først.
+- `stickyProcess.js`: Udvidet live dansk CMS split-screen demo i `#tilgang` (`03 Eget panel`) og enkelt-åben `#faq`-harmonika.
 
 ---
 
 ## 3. Sektionsstruktur (single-page)
 
 1. **`header`:** Fuldbredde `sticky top-0` bjælke (`#F7F6F2/94` med blur og `1px solid #E2DFD7` bundkant).
-2. **`#top` (Hero):** Stram, asymmetrisk åbning med venstrestillet overskrift/CTA og top-flugtet 4-rækkes faktakolonne til højre.
-3. **`#arbejde` (`#damsgaard-galloway`, `#skovbryn-gaardbutik`):** Direkte under Hero. Brugerstyrede visninger med skarpt billedskift, Damsgaard Før/Efter-slider, én vandret skifterække på Skovbryn, og solid `#FFFFFF` `"Læs processen"`-modal + PhotoSwipe.
+2. **`#top` (Hero):** Stram, asymmetrisk åbning med venstrestillet overskrift/CTA og top-flugtet 4-rækkes faktakolonne til højre (`Typisk samme dag`).
+3. **`#arbejde` (`#damsgaard-galloway`, `#skovbryn-gaardbutik`):** Direkte under Hero med redaktionelle ankerlinks (`↓`). Brugerstyrede visninger med glidende fane-overgange, Damsgaard Før/Efter-slider (`35%`), fuldskærms-zoom (`Forstør`) på case-billeder, og solid `#FFFFFF` `"Læs processen"`-modal med åbne-/lukkeanimation + PhotoSwipe.
 4. **`#ydelser`:** Åben 2-kolonne redaktionel liste med fastlåst venstre kolonne og 4 rækker delt af `1px`-linjer.
-5. **`#tilgang`:** Statisk 4-kolonne procesoversigt (`01 Struktur` til `04 Ejerskab`) + én enkeltstående live dansk CMS split-screen demo i `#FFFFFF`-ramme.
+5. **`#tilgang`:** Statisk 4-kolonne procesoversigt (`01 Struktur` til `04 Ejerskab`) + interaktiv live dansk CMS split-screen demo (forsidebesked, status, 2 varer med pris/udsolgt, billedskifter og nulstil).
 6. **`#om-mig`:** Statisk `4:5`-portræt til venstre, 3-kolonne baggrund delt af `1px`-linjer og `Kort sagt` / `Lidt mere nørdet` underline-tabs til højre.
-7. **`#faq`:** 5-spørgsmåls redaktionel harmonika delt af `1px`-linjer.
-8. **`#kontakt` + `footer`:** Åben venstre kontaktkolonne på `#EFECE6`-bånd (opret overskrift, e-mail + `Kopiér e-mail`, sociale links) parret med én `#FFFFFF` kontaktformular.
+7. **`#faq`:** 6-spørgsmåls redaktionel harmonika delt af `1px`-linjer.
+8. **`#kontakt` + `footer`:** Åben venstre kontaktkolonne på `#EFECE6`-bånd (`fdj@newlines.dk` + `Kopiér e-mail`, ring-op-mulighed, sociale links) parret med én `#FFFFFF` Web3Forms-kontaktformular (`Typisk svar samme dag`).
