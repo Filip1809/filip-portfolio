@@ -1,8 +1,8 @@
 # PROJECT_HANDOFF: Filips portefølje
 
-> **Status lige nu:** **Live på GitHub Pages** (`https://filip1809.github.io/filip-portfolio/`) i **Editorial Nordic Light + Deep Ink ("Architectural Paper, Ink & Warm Clay")** på `main` + `gh-pages`. Pass A (mobil/UX-fejlrettelser + 3 rigtige gårdfotos) og Pass B ("Me-Flavor" art-direction med S/H Hero-portræt, Warm Clay `#9A4D2E`, `Newsreader` italic-serif, mørk CMS-sektion og overdimensioneret `filipdamsgaard.`-footer) er gennemført og deployet.
+> **Status lige nu:** **Live på eget domæne** (`https://filipdamsgaard.dk/`) via Cloudflare Workers (auto-deploy fra `main`) i **Editorial Nordic Light + Deep Ink ("Architectural Paper, Ink & Warm Clay")**. Pass A (mobil/UX-fejlrettelser + 3 rigtige gårdfotos), Pass B ("Me-Flavor" art-direction med S/H Hero-portræt, Warm Clay `#9A4D2E`, `Newsreader` italic-serif, mørk CMS-sektion og overdimensioneret `filipdamsgaard.`-footer) samt domæne-/SEO-opsætning (`canonical`, OG, JSON-LD, `robots.txt` og `sitemap.xml`) er gennemført.
 >
-> **Næste fase:** **Ekstern kreativ/UX-audit** og senere kobling af eget domæne (`filipdamsgaard.dk`), når det er købt.
+> **Næste fase:** **Google Search Console-indeksering** af `https://filipdamsgaard.dk/sitemap.xml`, evt. `www`-redirect i Cloudflare samt ekstern kreativ/UX-audit.
 
 ---
 
@@ -35,7 +35,7 @@ Forklaring på markører: `[x]` = afsluttet, `[>]` = her er vi nu, `[ ]` = komme
 - `[>] Næste skridt`:
   - `[ ]` Gennemføre ekstern kreativ/UX-audit og vurdere eventuelle sidste finpudsninger.
   - `[ ]` Valgfrit: Tilføje vejledende startpris i FAQ (`src/data/content.js`).
-  - `[ ]` Når domænet `filipdamsgaard.dk` købes: koble det til GitHub Pages (`CNAME`) og opdatere `canonical`, `og:url`, `og:image`, `twitter:image`, JSON-LD `url`, `README.md` og GitHub "About".
+  - `[x]` Eget domæne `filipdamsgaard.dk` koblet på Cloudflare Workers + opdateret `canonical`, `og:url`, `og:image`, `twitter:image`, JSON-LD `url`, `public/robots.txt`, `public/sitemap.xml` og `README.md`.
 
 ---
 

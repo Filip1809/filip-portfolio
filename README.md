@@ -2,9 +2,9 @@
 
 Personlig porteføljehjemmeside for **Filip Damsgaard Johannesen** - gennemførte og enkle danske admin-paneler til små virksomheder, håndværkere og gårdbutikker.
 
-🔗 **Live hjemmeside:** [filip1809.github.io/filip-portfolio](https://filip1809.github.io/filip-portfolio/)
+🔗 **Live hjemmeside:** [filipdamsgaard.dk](https://filipdamsgaard.dk/)
 
-[![Forhåndsvisning af Filip Damsgaards portefølje](./public/media/og-preview.jpg)](https://filip1809.github.io/filip-portfolio/)
+[![Forhåndsvisning af Filip Damsgaards portefølje](./public/media/og-preview.jpg)](https://filipdamsgaard.dk/)
 
 ---
 
@@ -69,7 +69,7 @@ npm run preview
 
 ## Kontakt
 
-- **Hjemmeside:** [filip1809.github.io/filip-portfolio](https://filip1809.github.io/filip-portfolio/)
+- **Hjemmeside:** [filipdamsgaard.dk](https://filipdamsgaard.dk/)
 - **E-mail:** [Fdj@newlines.dk](mailto:Fdj@newlines.dk)
 - **GitHub:** [github.com/Filip1809](https://github.com/Filip1809)
 - **LinkedIn:** [linkedin.com/in/filip-damsgaard](https://www.linkedin.com/in/filip-damsgaard/)
