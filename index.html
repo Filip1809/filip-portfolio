@@ -3,7 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="./favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="./favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="./favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./favicon-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
     <title>Hjemmeside til små virksomheder | Filip Damsgaard</title>
     <meta
       name="description"
@@ -40,24 +45,34 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        "name": "Filip Damsgaard Johannesen",
-        "description": "Freelance webudvikler der bygger hurtige hjemmesider og enkle danske admin-paneler til små danske virksomheder.",
-        "url": "https://filipdamsgaard.dk/",
-        "email": "mailto:fdj@newlines.dk",
-        "areaServed": {
-          "@type": "Country",
-          "name": "Danmark"
-        },
-        "founder": {
-          "@type": "Person",
-          "name": "Filip Damsgaard Johannesen",
-          "jobTitle": "Freelance webudvikler"
-        },
-        "sameAs": [
-          "https://github.com/Filip1809",
-          "https://www.linkedin.com/in/filip-damsgaard/",
-          "https://www.instagram.com/filipdamsgaard.dk/"
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "Filip Damsgaard",
+            "alternateName": "filipdamsgaard.dk",
+            "url": "https://filipdamsgaard.dk/"
+          },
+          {
+            "@type": "ProfessionalService",
+            "name": "Filip Damsgaard Johannesen",
+            "description": "Freelance webudvikler der bygger hurtige hjemmesider og enkle danske admin-paneler til små danske virksomheder.",
+            "url": "https://filipdamsgaard.dk/",
+            "email": "mailto:fdj@newlines.dk",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Danmark"
+            },
+            "founder": {
+              "@type": "Person",
+              "name": "Filip Damsgaard Johannesen",
+              "jobTitle": "Freelance webudvikler"
+            },
+            "sameAs": [
+              "https://github.com/Filip1809",
+              "https://www.linkedin.com/in/filip-damsgaard/",
+              "https://www.instagram.com/filipdamsgaard.dk/"
+            ]
+          }
         ]
       }
     </script>
