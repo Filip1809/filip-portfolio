@@ -1,8 +1,8 @@
 # PROJECT_HANDOFF: Filips portefølje
 
-> **Status lige nu:** **Live på eget domæne** (`https://filipdamsgaard.dk/`) via Cloudflare Workers (auto-deploy fra `main`) i **Editorial Nordic Light + Deep Ink ("Architectural Paper, Ink & Warm Clay")**. Pass A (mobil/UX-fejlrettelser + 3 rigtige gårdfotos), Pass B ("Me-Flavor" art-direction med S/H Hero-portræt, Warm Clay `#9A4D2E`, `Newsreader` italic-serif, mørk CMS-sektion og overdimensioneret `filipdamsgaard.`-footer) samt domæne-/SEO-opsætning (`canonical`, OG, JSON-LD, `robots.txt` og `sitemap.xml`) er gennemført.
+> **Status lige nu:** **Live på eget domæne** (`https://filipdamsgaard.dk/`) via Cloudflare Workers (auto-deploy fra `main`) i **Editorial Nordic Light + Deep Ink ("Architectural Paper, Ink & Warm Clay")**. Pass A (mobil/UX-fejlrettelser + 3 rigtige gårdfotos), Pass B ("Me-Flavor" art-direction med S/H Hero-portræt, Warm Clay `#9A4D2E`, `Newsreader` italic-serif, mørk CMS-sektion og overdimensioneret `filipdamsgaard.`-footer), domæne-/SEO-opsætning (`canonical`, OG, JSON-LD, `robots.txt` og `sitemap.xml`), `www`-redirect i Cloudflare (`301`) samt build-time HTML pre-rendering i Vite er gennemført.
 >
-> **Næste fase:** **Google Search Console-indeksering** af `https://filipdamsgaard.dk/sitemap.xml`, evt. `www`-redirect i Cloudflare samt ekstern kreativ/UX-audit.
+> **Næste fase:** **Google Search Console-indeksering** af `https://filipdamsgaard.dk/sitemap.xml` samt ekstern kreativ/UX-audit.
 
 ---
 
@@ -36,6 +36,7 @@ Forklaring på markører: `[x]` = afsluttet, `[>]` = her er vi nu, `[ ]` = komme
   - `[ ]` Gennemføre ekstern kreativ/UX-audit og vurdere eventuelle sidste finpudsninger.
   - `[ ]` Valgfrit: Tilføje vejledende startpris i FAQ (`src/data/content.js`).
   - `[x]` Eget domæne `filipdamsgaard.dk` koblet på Cloudflare Workers + opdateret `canonical`, `og:url`, `og:image`, `twitter:image`, JSON-LD `url`, `public/robots.txt`, `public/sitemap.xml` og `README.md`.
+  - `[x]` Opsat Cloudflare `www.filipdamsgaard.dk` DNS-record + permanent `301`-redirect til `https://filipdamsgaard.dk` samt build-time HTML pre-rendering i `vite.config.js` med ren hydration i `src/core/app.js` (så Googlebot får al dansk tekst direkte i HTML uden JS-ventetid).
 
 ---
 

@@ -661,7 +661,13 @@ export function initCore(root) {
   window.addEventListener('scroll', syncHeaderScroll, { passive: true });
   window.addEventListener('portfolio:select-project-stage', handleProjectStageEvent);
 
-  render();
+  if (root.dataset.prerendered === 'true' && root.children.length > 0) {
+    syncScrollLock(false);
+    syncHeaderScroll();
+    setupShowcases(root);
+  } else {
+    render();
+  }
   renderModal(false);
   preloadCaseImages();
 }
