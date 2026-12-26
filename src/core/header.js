@@ -94,7 +94,7 @@ export function renderHeader(state) {
           data-action="toggle-mobile-menu"
           aria-expanded="${state.mobileMenuOpen}"
           aria-controls="mobile-overlay"
-          class="ui-control-radius border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[13px] font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] md:hidden"
+          class="ui-control-radius inline-flex min-h-[44px] items-center border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-[13px] font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] md:hidden"
         >
           Menu
         </button>
@@ -119,7 +119,7 @@ export function renderHeader(state) {
         <button
           type="button"
           data-action="close-mobile-menu"
-          class="ui-control-radius border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[13px] font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+          class="ui-control-radius inline-flex min-h-[44px] items-center border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-[13px] font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
         >
           Luk
         </button>

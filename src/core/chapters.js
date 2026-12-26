@@ -724,7 +724,7 @@ function renderProcessChapter() {
                 <div class="mt-2 space-y-2">
                   <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 rounded-[5px] border border-[var(--border-ink)] bg-[var(--bg-ink)] px-3 py-2">
                     <label for="cms-price-0" class="min-w-0 flex-1 text-xs font-semibold text-[#F7F6F2]">
-                      Kødkasse 10 kg
+                      Kødkasse <span class="whitespace-nowrap">10&nbsp;kg</span>
                     </label>
                     <div class="flex shrink-0 items-center gap-1.5">
                       <input
@@ -753,7 +753,7 @@ function renderProcessChapter() {
 
                   <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 rounded-[5px] border border-[var(--border-ink)] bg-[var(--bg-ink)] px-3 py-2">
                     <label for="cms-price-1" class="min-w-0 flex-1 text-xs font-semibold text-[#F7F6F2]">
-                      Hakket oksekød 500 g
+                      Hakket oksekød <span class="whitespace-nowrap">500&nbsp;g</span>
                     </label>
                     <div class="flex shrink-0 items-center gap-1.5">
                       <input
