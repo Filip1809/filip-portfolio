@@ -1168,6 +1168,7 @@ function renderContactChapter() {
               novalidate
               class="ui-card-radius flex w-full flex-col border border-[var(--border-subtle)] bg-[#FFFFFF] p-6 sm:p-8"
             >
+              <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden aria-hidden="true" />
               <div class="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-4">
                 <span class="text-xs font-semibold text-[var(--ink-primary)]">Send en hurtig besked</span>
                 <span class="text-xs text-[var(--ink-muted)]">Typisk svar samme dag</span>

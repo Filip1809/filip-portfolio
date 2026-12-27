@@ -446,6 +446,11 @@ export function initCore(root) {
       message,
     };
 
+    if (formData.get('botcheck')) {
+      form.reset();
+      return;
+    }
+
     if (CONTACT_CONFIG.web3FormsKey) {
       payload.access_key = CONTACT_CONFIG.web3FormsKey;
       payload.subject = 'Ny henvendelse fra filipdamsgaard.dk';
