@@ -37,6 +37,7 @@ Forklaring på markører: `[x]` = afsluttet, `[>]` = her er vi nu, `[ ]` = komme
   - `[ ]` Valgfrit: Tilføje vejledende startpris i FAQ (`src/data/content.js`).
   - `[x]` Eget domæne `filipdamsgaard.dk` koblet på Cloudflare Workers + opdateret `canonical`, `og:url`, `og:image`, `twitter:image`, JSON-LD `url`, `public/robots.txt`, `public/sitemap.xml` og `README.md`.
   - `[x]` Opsat Cloudflare `www.filipdamsgaard.dk` DNS-record + permanent `301`-redirect til `https://filipdamsgaard.dk` samt build-time HTML pre-rendering i `vite.config.js` med ren hydration i `src/core/app.js` (så Googlebot får al dansk tekst direkte i HTML uden JS-ventetid).
+  - `[x]` Opdateret alle 7 *Damsgaard Galloway*-screenshots (`damsgaard-hero`, `damsgaard-omos`, `damsgaard-raadgivning`, `damsgaard-naturpleje` samt `damsgaard-cms-1..3` med 5-faners admin-panel) i `public/media/` og omskrevet `#om-mig` i `src/data/content.js`, så profilen favner små virksomheder bredt ud over landbrug.
 
 ---
 

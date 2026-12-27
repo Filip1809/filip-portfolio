@@ -145,16 +145,16 @@ export const FAQ_ITEMS = [
 
 export const ABOUT_TRACK = [
   {
-    title: 'Landbrug og praksis',
-    text: 'Vant til at ting bare skal virke i en travl hverdag uden dikkedarer.',
+    title: 'Multimediedesign og webudvikling',
+    text: 'Baggrund i webdesign, brugeroplevelse og udvikling i HTML, CSS og JavaScript bygget fra bunden.',
   },
   {
-    title: 'Detail og kundekontakt',
-    text: 'Erfaring fra butiksgulvet med, hvad rigtige kunder faktisk spørger efter.',
+    title: 'Kundekontakt i praksis',
+    text: 'Erfaring fra butik, rådgivning og direkte dialog med mennesker giver klar kommunikation på almindeligt dansk.',
   },
   {
-    title: 'Web bygget fra bunden',
-    text: 'Hurtige hjemmesider og enkle danske admin-paneler uden tunge systemer.',
+    title: 'Struktur og håndværk',
+    text: 'Hurtige hjemmesider og enkle danske admin-paneler, der bare fungerer i en travl hverdag.',
   },
 ];
 
@@ -163,7 +163,7 @@ export const ABOUT_PERSPECTIVES = [
     id: 'short',
     label: 'Kort sagt',
     headline: 'Ordentligt håndværk uden bureausnak.',
-    body: 'Jeg ser en hjemmeside som et arbejdsredskab, ikke et dyrt pynteprojekt. Når man ved, hvor travlt der er på gulvet eller i stalden, har man nul tålmodighed med langsomme systemer og smart konsulentsnak. Du får ren besked og en hjemmeside, der bare virker.',
+    body: 'Jeg ser en hjemmeside som et arbejdsredskab, ikke et dyrt pynteprojekt. Uanset om du driver en lokal virksomhed, et håndværk, en butik eller et selvstændigt projekt, skal siden være hurtig, overskuelig og nem at holde opdateret. Du får ren besked på almindeligt dansk og en løsning, der bare virker.',
     points: [
       {
         title: 'Praktisk arbejdsgang',
@@ -184,7 +184,7 @@ export const ABOUT_PERSPECTIVES = [
     id: 'tech',
     label: 'Lidt mere nørdet',
     headline: 'Ren kode uden tunge lag eller låsning.',
-    body: 'Jeg bygger primært i semantisk HTML, CSS og Vanilla JS med Vite som build-værktøj. Det giver fuld kontrol over ydeevne, tilgængelighed og vedligeholdelse uden at skulle slæbe på et tungt framework eller 30 plugins, der går i stykker ved næste opdatering.',
+    body: 'Jeg har baggrund fra multimediedesigner-studiet og bygger primært i semantisk HTML, CSS og Vanilla JS med Vite som build-værktøj. Det giver fuld kontrol over ydeevne, tilgængelighed og vedligeholdelse uden at skulle slæbe på et tungt framework eller 30 plugins, der går i stykker ved næste opdatering.',
     points: [
       {
         title: 'Hurtig frontend',
