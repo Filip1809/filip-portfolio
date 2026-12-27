@@ -133,7 +133,7 @@ function renderOpeningChapter() {
               data-hero-enter
               class="mt-4 max-w-xl text-[15px] leading-relaxed text-[var(--ink-secondary)] sm:text-[17px]"
             >
-              Jeg bygger hurtige, troværdige hjemmesider til små virksomheder, tilpasset din forretning frem for en tung færdigskabelon. Du får dit eget danske admin-panel, så du selv kan rette priser, billeder og tekst uden faste bureau-abonnementer.
+              Jeg bygger hurtige, troværdige hjemmesider til små virksomheder, tilpasset din forretning frem for en tung færdigskabelon. Du får dit eget danske admin-panel, så du selv kan rette priser, billeder og tekst uden tvungen binding.
             </p>
 
             <div
@@ -164,7 +164,7 @@ function renderOpeningChapter() {
               class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-[var(--border-subtle)] pt-4 text-xs font-medium text-[var(--ink-secondary)]"
             >
               <li class="inline-flex items-center gap-1.5"><span class="text-[var(--accent)]" aria-hidden="true">&#10003;</span> Fast pris på skrift</li>
-              <li class="inline-flex items-center gap-1.5"><span class="text-[var(--accent)]" aria-hidden="true">&#10003;</span> 0 kr. i abonnement</li>
+              <li class="inline-flex items-center gap-1.5"><span class="text-[var(--accent)]" aria-hidden="true">&#10003;</span> Ingen tvungen binding</li>
               <li class="inline-flex items-center gap-1.5"><span class="text-[var(--accent)]" aria-hidden="true">&#10003;</span> Typisk svar samme dag</li>
               <li class="inline-flex items-center gap-1.5"><span class="text-[var(--accent)]" aria-hidden="true">&#10003;</span> Hele Danmark</li>
             </ul>

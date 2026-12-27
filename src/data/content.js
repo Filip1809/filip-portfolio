@@ -36,12 +36,12 @@ export const SERVICES_ITEMS = [
     num: '04',
     tag: 'Klare linjer fra start',
     title: 'Det laver jeg ikke',
-    short: 'Ingen tunge standardtemaer og ingen månedlige abonnementer. Du ejer domæne og hjemmeside fra dag ét.',
+    short: 'Ingen tunge standardtemaer og ingen tvungen binding. Du ejer domæne og hjemmeside fra dag ét.',
     description:
-      'Ingen tunge standardtemaer, ingen månedlige bureau-abonnementer og ingen låste systemer. Du ejer både domæne og hjemmeside fra dag ét og får altid ren besked på almindeligt dansk.',
+      'Ingen tunge standardtemaer, ingen tvungne bureau-abonnementer og ingen låste systemer. Du ejer både domæne og hjemmeside fra dag ét og betaler kun for løbende hjælp, hvis du selv vælger det.',
     highlight:
-      'I praksis: Du betaler for arbejdet én gang og står frit, hvis du selv vil drive eller flytte siden senere.',
-    tags: ['0 kr./md. i binding', 'Fuldt ejerskab', 'Klar snak'],
+      'I praksis: Du står helt frit til selv at drive siden, bestille ændringer ad hoc eller tilvælge en fast serviceaftale.',
+    tags: ['Ingen tvungen binding', 'Fuldt ejerskab', 'Klar snak'],
   },
 ];
 
@@ -93,11 +93,11 @@ export const WORKBENCH_STEPS = [
     id: 'ejerskab',
     tabLabel: 'Ejerskab',
     timeframe: 'Klar til drift',
-    title: 'I drift uden binding eller låsning',
-    shortText: 'Siden går live på dit eget domæne. Du ejer det hele selv og betaler 0 kr. i fast binding.',
-    text: 'Når du har godkendt siden, går den live på dit eget domæne. Du ejer det hele selv og betaler 0 kr. om måneden i fast binding.',
+    title: 'I drift uden tvungen binding',
+    shortText: 'Siden går live på dit eget domæne. Du ejer det hele selv uden tvungen binding, og jeg står klar ved behov.',
+    text: 'Når du har godkendt siden, går den live på dit eget domæne. Du ejer det hele selv uden tvungen binding, og har du senere brug for ændringer eller fast sparring, aftaler vi bare det.',
     deliverables: [
-      'Du ejer selv hele hjemmesiden uden binding',
+      'Du ejer selv hele hjemmesiden uden tvungen binding',
       'Dit eget domæne stående i dit eget navn',
       'Kort gennemgang så du er selvkørende fra dag ét',
     ],
@@ -133,13 +133,13 @@ export const FAQ_ITEMS = [
     id: 'udvidelser',
     question: 'Hvad hvis jeg får brug for nye funktioner eller rettelser senere?',
     answer:
-      'Du skriver bare direkte til mig. Mindre justeringer klares hurtigt uden fast serviceaftale, og hvis din forretning vokser og får brug for en ny side, en bestillingsliste eller ekstra felter i panelet, aftaler vi bare en ny fast pris på udvidelsen.',
+      'Hverdagsrettelser klarer du selv i dit admin-panel. Får du brug for noget nyt, som panelet ikke dækker — fx en ny sektion, en ekstra side eller nye funktioner — skriver du bare direkte til mig. Vi kan enten aftale en fast pris pr. opgave eller lave en frivillig serviceaftale, hvis du ønsker løbende hjælp.',
   },
   {
     id: 'drift-og-geografi',
     question: 'Hvad koster løbende drift, og arbejder du i hele Danmark?',
     answer:
-      'Du betaler ingen fast månedlig betaling til mig. Dine eneste faste udgifter er typisk dit eget .dk-domæne (ca. 70 kr. om året) og evt. mailhotel, hvis du bruger firmamail. Jeg hjælper små virksomheder i hele Danmark over telefon, mail og skærmdeling, så afstanden ikke spiller nogen rolle.',
+      'Der er ingen tvungen månedlig betaling til mig. Dine faste udgifter er typisk kun dit eget .dk-domæne (ca. 70 kr. om året) og evt. mailhotel, hvis du bruger firmamail — og ønsker du løbende sparring eller opdateringer, kan vi altid tilvælge en fleksibel aftale. Jeg hjælper små virksomheder i hele Danmark over telefon, mail og skærmdeling, så afstanden ikke spiller nogen rolle.',
   },
 ];
 
@@ -175,7 +175,7 @@ export const ABOUT_PERSPECTIVES = [
       },
       {
         title: 'Fuldt ejerskab',
-        text: 'Fast pris på skrift, dit eget domæne og ingen låste abonnementer.',
+        text: 'Fast pris på skrift, dit eget domæne og ingen tvungen binding.',
       },
     ],
     chips: ['Direkte kontakt', 'Fast pris', 'Let at rette selv'],

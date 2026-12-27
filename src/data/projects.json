@@ -26,8 +26,8 @@
         "label": "Samlet overskueligt med PDF-stamtavler og direkte forespørgsel"
       },
       {
-        "value": "0 kr. i tema-gebyr",
-        "label": "Bygget fra bunden uden dyre abonnementer eller tunge udvidelser"
+        "value": "Ingen tema-gebyrer",
+        "label": "Bygget fra bunden uden dyre skabelon-licenser eller tunge udvidelser"
       }
     ],
     "links": {
@@ -85,7 +85,7 @@
       "outcomeCards": [
         { "value": "Under 1 min.", "label": "Nyt salgsdyr online fra mobilen" },
         { "value": "2 klik", "label": "Fra salgsdyr til udfyldt forespørgsel" },
-        { "value": "0 kr./md.", "label": "Ingen faste systemabonnementer" }
+        { "value": "Ingen binding", "label": "Ingen låste tema- eller systemabonnementer" }
       ]
     },
     "beats": [
