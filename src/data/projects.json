@@ -6,7 +6,7 @@
     "label": "Kundecase",
     "category": "Redesign og admin-panel",
     "year": "2026",
-    "status": "Klar til lancering",
+    "status": "Lanceret",
     "title": "Damsgaard Galloway",
     "role": "Design, opbygning og dansk admin-panel",
     "headline": "Fra forældet gårdside til en hurtig hjemmeside, som ejeren selv opdaterer direkte fra mobilen.",
@@ -31,7 +31,7 @@
       }
     ],
     "links": {
-      "live": "https://filip1809.github.io/damsgaard-galloway/",
+      "live": "https://damsgaard-galloway.dk/",
       "liveLabel": "Besøg side"
     },
     "process": {
@@ -46,7 +46,7 @@
         "Lavede et beskyttet dansk admin-panel med faste skemaer til besætning, nyheder, kalender og dyrskuer.",
         "Gjorde det muligt at lægge billeder direkte op fra mobilen med automatisk tilpasning, samt vedhæfte stamtavler og forudfyldt forespørgsel på hvert salgsdyr."
       ],
-      "outcome": "Alt er bygget og klar til lancering, så ejeren selv kan opdatere besætningen direkte fra telefonen, og besøgende kan åbne et salgsdyr, se stamtavlen og sende en forudfyldt forespørgsel med to klik.",
+      "outcome": "Siden er nu live på damsgaard-galloway.dk, så ejeren selv kan opdatere besætningen direkte fra telefonen, og besøgende kan åbne et salgsdyr, se stamtavlen og sende en forudfyldt forespørgsel med to klik.",
       "gallery": [
         {
           "src": "./media/damsgaard-before-1.webp",
