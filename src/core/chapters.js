@@ -115,36 +115,60 @@ function renderOpeningChapter() {
       data-scroll-chapter="opening"
       class="bg-[var(--bg-base)]"
     >
-      <div class="mx-auto max-w-6xl px-5 pt-7 pb-8 sm:px-8 sm:pt-10 sm:pb-10 lg:pt-11 lg:pb-12">
+      <div class="mx-auto max-w-6xl px-5 pt-5 pb-7 sm:px-8 sm:pt-10 sm:pb-10 lg:pt-11 lg:pb-12">
         <div class="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
           <!-- Venstre: Stram, venstrestillet Hero med redaktionel italic serif -->
           <div class="lg:col-span-7">
+            <!-- Mobil (< lg): Kompakt forfatter-bjælke øverst så portræt, pitch og CTA'er passer på første skærm -->
+            <div
+              data-hero-enter
+              class="mb-5 flex items-center gap-3.5 border-b border-[var(--border-subtle)] pb-4 lg:hidden"
+            >
+              <img
+                src="${escapeHtml(SITE_PROFILE.portrait)}"
+                alt="Sort-hvidt portræt af ${escapeHtml(SITE_PROFILE.name)}, freelance webudvikler"
+                width="112"
+                height="112"
+                loading="eager"
+                decoding="async"
+                class="portrait-bw h-14 w-14 shrink-0 rounded-[6px] border border-[var(--border-strong)] bg-[#1c1e22] object-cover object-top"
+              />
+              <div class="min-w-0">
+                <div class="text-sm font-bold tracking-[-0.015em] text-[var(--ink-primary)]">
+                  ${escapeHtml(SITE_PROFILE.shortName)}
+                </div>
+                <div class="mt-0.5 text-xs text-[var(--ink-secondary)]">
+                  Freelance webudvikler &middot; ${escapeHtml(SITE_PROFILE.base)}
+                </div>
+              </div>
+            </div>
+
             <p data-hero-enter class="text-xs font-semibold text-[var(--accent)]">
               Hjemmesider til små virksomheder
             </p>
             <h1
               data-hero-enter
-              class="hero-sentence-headline mt-3 max-w-2xl text-[clamp(2.15rem,4.3vw,3.55rem)] font-bold tracking-[-0.03em] text-[var(--ink-primary)]"
+              class="hero-sentence-headline mt-2.5 max-w-2xl text-[clamp(2rem,4.3vw,3.55rem)] font-bold tracking-[-0.03em] text-[var(--ink-primary)] sm:mt-3"
             >
               Gennemførte hjemmesider du <span class="editorial-serif">selv kan opdatere.</span>
             </h1>
 
             <p
               data-hero-enter
-              class="mt-4 max-w-xl text-[15px] leading-relaxed text-[var(--ink-secondary)] sm:text-[17px]"
+              class="mt-3.5 max-w-xl text-[15px] leading-relaxed text-[var(--ink-secondary)] sm:mt-4 sm:text-[17px]"
             >
               Jeg bygger hurtige, troværdige hjemmesider til små virksomheder, tilpasset din forretning frem for en tung færdigskabelon. Du får dit eget danske admin-panel, så du selv kan rette priser, billeder og tekst uden tvungen binding.
             </p>
 
             <div
               data-hero-enter
-              class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3"
+              class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2.5 sm:mt-6"
             >
               <a
                 href="#arbejde"
                 data-action="scroll-to"
                 data-target="arbejde"
-                class="btn-primary px-5 py-2.5 text-[14px]"
+                class="btn-primary min-h-[44px] px-5 py-2.5 text-[14px]"
               >
                 Se projekter &darr;
               </a>
@@ -152,16 +176,16 @@ function renderOpeningChapter() {
                 href="#kontakt"
                 data-action="scroll-to"
                 data-target="kontakt"
-                class="text-[14px] font-semibold text-[var(--accent)] underline decoration-[var(--accent)]/40 underline-offset-4 transition-colors hover:text-[var(--ink-primary)] hover:decoration-[var(--ink-primary)]"
+                class="inline-flex min-h-[44px] items-center text-[14px] font-semibold text-[var(--accent)] underline decoration-[var(--accent)]/40 underline-offset-4 transition-colors hover:text-[var(--ink-primary)] hover:decoration-[var(--ink-primary)]"
               >
                 Skriv en besked
               </a>
             </div>
 
-            <!-- Stram tillidsstribe under CTA'er -->
+            <!-- Stram tillidsstribe under CTA'er (2x2 gitter på mobil, enkelt række på større skærme) -->
             <ul
               data-hero-enter
-              class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-[var(--border-subtle)] pt-4 text-xs font-medium text-[var(--ink-secondary)]"
+              class="mt-5 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-[var(--border-subtle)] pt-4 text-xs font-medium text-[var(--ink-secondary)] sm:mt-6 sm:flex sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-1.5"
             >
               <li class="inline-flex items-center gap-1.5"><span class="text-[var(--accent)]" aria-hidden="true">&#10003;</span> Fast pris på skrift</li>
               <li class="inline-flex items-center gap-1.5"><span class="text-[var(--accent)]" aria-hidden="true">&#10003;</span> Ingen tvungen binding</li>
@@ -170,8 +194,8 @@ function renderOpeningChapter() {
             </ul>
           </div>
 
-          <!-- Højre: Højkontrast S/H portræt med diskret navnekaption -->
-          <div data-hero-enter class="lg:col-span-5">
+          <!-- Højre (kun desktop lg+): Højkontrast S/H portræt med diskret navnekaption -->
+          <div data-hero-enter class="hidden lg:col-span-5 lg:block">
             <figure class="relative mx-auto aspect-[4/5] w-full max-w-[280px] overflow-hidden rounded-[6px] border border-[var(--border-strong)] bg-[#1c1e22] sm:max-w-[330px] lg:ml-auto lg:max-w-[380px]">
               <img
                 src="${escapeHtml(SITE_PROFILE.portrait)}"
@@ -547,20 +571,23 @@ function renderViewsProjectChapter(project, activeViewIndex) {
 function renderServicesChapter() {
   const rowsMarkup = SERVICES_ITEMS.map(
     (item) => `
-      <article class="grid gap-2.5 py-6 sm:grid-cols-12 sm:gap-6 sm:py-7">
+      <article class="grid gap-1.5 py-4 sm:grid-cols-12 sm:gap-6 sm:py-7">
         <div class="sm:col-span-4">
           <span class="text-xs font-semibold text-[var(--accent)]">${escapeHtml(item.tag)}</span>
         </div>
         <div class="sm:col-span-8">
-          <h3 class="text-lg font-bold tracking-[-0.02em] text-[var(--ink-primary)] sm:text-xl">
+          <h3 class="text-[17px] font-bold tracking-[-0.02em] text-[var(--ink-primary)] sm:text-xl">
             ${escapeHtml(item.title)}
           </h3>
-          <p class="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-[15px]">
+          <p class="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)] sm:hidden">
+            ${escapeHtml(item.short || item.description)}
+          </p>
+          <p class="mt-2 hidden text-sm leading-relaxed text-[var(--ink-secondary)] sm:block sm:text-[15px]">
             ${escapeHtml(item.description)}
           </p>
           ${
             item.highlight
-              ? `<p class="mt-2.5 text-[13px] leading-relaxed text-[var(--ink-secondary)]">${escapeHtml(item.highlight)}</p>`
+              ? `<p class="mt-2.5 hidden text-[13px] leading-relaxed text-[var(--ink-secondary)] sm:block">${escapeHtml(item.highlight)}</p>`
               : ''
           }
         </div>
@@ -574,8 +601,8 @@ function renderServicesChapter() {
       data-scroll-chapter="services"
       class="border-t border-[var(--border-subtle)] bg-[var(--bg-base)]"
     >
-      <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20 lg:py-24">
-        <div class="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-14">
+      <div class="mx-auto max-w-6xl px-5 py-11 sm:px-8 sm:py-20 lg:py-24">
+        <div class="grid gap-7 sm:gap-10 lg:grid-cols-12 lg:items-start lg:gap-14">
           <!-- Fastlåst venstre kolonne -->
           <div class="lg:sticky lg:top-[104px] lg:col-span-4 lg:self-start">
             <p class="text-xs font-semibold text-[var(--accent)]">
@@ -584,15 +611,15 @@ function renderServicesChapter() {
             <h2 class="heading-agency mt-2 text-2xl text-[var(--ink-primary)] sm:text-3xl lg:text-[2.15rem]">
               Hvad jeg bygger, og hvad jeg <span class="editorial-serif">dropper.</span>
             </h2>
-            <p class="mt-4 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-[15px]">
+            <p class="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)] sm:mt-4 sm:text-[15px]">
               Jeg arbejder alene uden sælgere, projektledere og dyr kontorhusleje. Derfor snakker du direkte med mig og får en fast pris på skrift uden binding.
             </p>
-            <div class="mt-6">
+            <div class="mt-5 sm:mt-6">
               <a
                 href="#kontakt"
                 data-action="scroll-to"
                 data-target="kontakt"
-                class="btn-primary px-5 py-2.5 text-[13px]"
+                class="btn-primary min-h-[44px] px-5 py-2.5 text-[13px]"
               >
                 Fortæl hvad du bøvler med &rarr;
               </a>
@@ -649,8 +676,8 @@ function renderProcessChapter() {
         </div>
 
         <!-- Del B: Deep Charcoal Ink band: Live dansk CMS split-screen demo -->
-        <div class="mt-12 overflow-hidden rounded-[6px] border border-[var(--border-ink)] bg-[var(--bg-ink)] text-[#F7F6F2] shadow-[0_12px_36px_rgba(20,21,23,0.16)]">
-          <div class="border-b border-[var(--border-ink)] px-4 py-4 sm:px-7">
+        <div class="mt-12 overflow-x-clip rounded-[6px] border border-[var(--border-ink)] bg-[var(--bg-ink)] text-[#F7F6F2] shadow-[0_12px_36px_rgba(20,21,23,0.16)]">
+          <div class="rounded-t-[6px] border-b border-[var(--border-ink)] bg-[var(--bg-ink)] px-4 py-4 sm:px-7">
             <div class="flex items-center justify-between gap-3">
               <span class="text-xs font-semibold text-[var(--accent-ink)]">03 · Eget panel</span>
               <span
@@ -664,6 +691,58 @@ function renderProcessChapter() {
             <h3 class="mt-1 text-base font-bold text-[#F7F6F2] sm:text-lg">
               Prøv hvordan et dansk admin-panel <span class="editorial-serif font-normal">opdaterer forsiden</span>
             </h3>
+          </div>
+
+          <!-- Mobil (< md): Kompakt fastgjort live-preview så ændringer ses øjeblikkeligt mens man redigerer -->
+          <div
+            aria-label="Live forhåndsvisning på mobil"
+            class="sticky top-16 z-20 border-b border-[var(--border-ink)] bg-[var(--bg-ink)]/95 px-3.5 py-2.5 backdrop-blur-xs md:hidden"
+          >
+            <div class="flex items-center gap-3 rounded-[5px] border border-[var(--border-subtle)] bg-[var(--bg-base)] p-2.5 text-[var(--ink-primary)] shadow-[0_6px_18px_rgba(0,0,0,0.28)]">
+              <img
+                data-cms-live-photo
+                src="./media/cms-farm-1.jpg"
+                alt="Galloway-kvæg på grøn vestjysk eng i morgensol"
+                width="120"
+                height="90"
+                loading="lazy"
+                decoding="async"
+                class="h-12 w-14 shrink-0 rounded-[4px] border border-[var(--border-subtle)] object-cover transition-opacity duration-200"
+              />
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[10px] font-semibold uppercase tracking-[0.04em] text-[var(--ink-muted)]">
+                    Live forside
+                  </span>
+                  <span
+                    data-cms-live-badge
+                    data-sold-out="false"
+                    class="wb-live-badge inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold"
+                  >
+                    <span class="wb-live-badge-dot h-1.5 w-1.5 rounded-full"></span>
+                    <span data-cms-live-badge-text>Åben i dag</span>
+                  </span>
+                </div>
+                <p
+                  data-cms-live-headline
+                  class="mt-0.5 truncate text-xs font-bold text-[var(--ink-primary)]"
+                >
+                  Stalddørssalg lørdag kl. 10-14
+                </p>
+                <div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-[var(--ink-secondary)]">
+                  <span class="inline-flex items-center gap-1">
+                    <span data-cms-live-item-name="0" class="text-[var(--ink-primary)]">Kødkasse</span>
+                    <span data-cms-live-price="0" class="font-bold tabular-nums text-[var(--ink-primary)]">1.250 kr.</span>
+                    <span data-cms-live-stock="0" class="rounded-full bg-[#166534]/10 px-1.5 py-0.5 text-[9px] font-semibold text-[#166534]">På lager</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1">
+                    <span data-cms-live-item-name="1" class="text-[var(--ink-primary)]">Hakket</span>
+                    <span data-cms-live-price="1" class="font-bold tabular-nums text-[var(--ink-primary)]">95 kr.</span>
+                    <span data-cms-live-stock="1" class="rounded-full bg-[#166534]/10 px-1.5 py-0.5 text-[9px] font-semibold text-[#166534]">På lager</span>
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="grid divide-y divide-[var(--border-ink)] md:grid-cols-2 md:divide-x md:divide-y-0">
@@ -1331,6 +1410,7 @@ export function renderChapters(state, projects) {
   return `
     <main>
       ${renderOpeningChapter()}
+      ${renderServicesChapter()}
       <div id="arbejde" data-module-slot="work-stack" class="border-t border-[var(--border-subtle)] bg-[var(--bg-band)]/55 pt-8 pb-8 sm:pt-10 sm:pb-10">
         <div class="mx-auto flex max-w-6xl flex-col gap-3 px-5 pb-2 sm:flex-row sm:items-end sm:justify-between sm:px-8 sm:pb-3">
           <div>
@@ -1338,7 +1418,7 @@ export function renderChapters(state, projects) {
               Udvalgte projekter
             </p>
             <h2 class="heading-agency mt-1 text-2xl text-[var(--ink-primary)] sm:text-3xl">
-              En kundeside og en live-demo.
+              Se hvordan det fungerer i praksis.
             </h2>
           </div>
           <nav aria-label="Hop mellem projekter" class="flex flex-wrap gap-x-5 gap-y-2">
@@ -1347,7 +1427,6 @@ export function renderChapters(state, projects) {
         </div>
         ${projectSections}
       </div>
-      ${renderServicesChapter()}
       ${renderProcessChapter()}
       ${renderAboutChapter()}
       ${renderFaqChapter()}

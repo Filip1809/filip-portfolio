@@ -38,30 +38,30 @@ export function initStickyProcess() {
     const btn = document.querySelector(
       `[data-action="toggle-cms-item"][data-item-index="${index}"]`
     );
-    const nameEl = document.querySelector(`[data-cms-live-item-name="${index}"]`);
-    const priceEl = document.querySelector(`[data-cms-live-price="${index}"]`);
-    const stockEl = document.querySelector(`[data-cms-live-stock="${index}"]`);
+    const nameEls = document.querySelectorAll(`[data-cms-live-item-name="${index}"]`);
+    const priceEls = document.querySelectorAll(`[data-cms-live-price="${index}"]`);
+    const stockEls = document.querySelectorAll(`[data-cms-live-stock="${index}"]`);
 
     if (btn) {
       btn.setAttribute('aria-pressed', String(isSoldOut));
       btn.textContent = isSoldOut ? 'Udsolgt' : 'På lager';
     }
-    if (nameEl) {
+    nameEls.forEach((nameEl) => {
       nameEl.classList.toggle('line-through', isSoldOut);
       nameEl.classList.toggle('text-[var(--ink-muted)]', isSoldOut);
       nameEl.classList.toggle('text-[var(--ink-primary)]', !isSoldOut);
-    }
-    if (priceEl) {
+    });
+    priceEls.forEach((priceEl) => {
       priceEl.classList.toggle('text-[var(--ink-muted)]', isSoldOut);
       priceEl.classList.toggle('text-[var(--ink-primary)]', !isSoldOut);
-    }
-    if (stockEl) {
+    });
+    stockEls.forEach((stockEl) => {
       stockEl.textContent = isSoldOut ? 'Udsolgt' : 'På lager';
       stockEl.classList.toggle('bg-[#166534]/10', !isSoldOut);
       stockEl.classList.toggle('text-[#166534]', !isSoldOut);
       stockEl.classList.toggle('bg-[var(--bg-band)]', isSoldOut);
       stockEl.classList.toggle('text-[var(--ink-muted)]', isSoldOut);
-    }
+    });
   }
 
   function applyStoreStatus(isOpen) {
@@ -70,26 +70,34 @@ export function initStickyProcess() {
 
     const dotEl = statusBtn?.querySelector('[data-demo-status-dot]');
     const textEl = statusBtn?.querySelector('[data-demo-status-text]');
-    const liveBadge = document.querySelector('[data-cms-live-badge]');
-    const liveBadgeText = document.querySelector('[data-cms-live-badge-text]');
+    const liveBadges = document.querySelectorAll('[data-cms-live-badge]');
+    const liveBadgeTexts = document.querySelectorAll('[data-cms-live-badge-text]');
 
     if (textEl) textEl.textContent = isOpen ? 'Åben' : 'Lukket';
     if (dotEl) {
       dotEl.classList.toggle('bg-[#166534]', isOpen);
       dotEl.classList.toggle('bg-[var(--ink-muted)]', !isOpen);
     }
-    if (liveBadge) liveBadge.dataset.soldOut = String(!isOpen);
-    if (liveBadgeText) liveBadgeText.textContent = isOpen ? 'Åben i dag' : 'Lukket i dag';
+    liveBadges.forEach((liveBadge) => {
+      liveBadge.dataset.soldOut = String(!isOpen);
+    });
+    liveBadgeTexts.forEach((liveBadgeText) => {
+      liveBadgeText.textContent = isOpen ? 'Åben i dag' : 'Lukket i dag';
+    });
   }
 
   function applyPhoto(src, alt) {
-    const livePhoto = document.querySelector('[data-cms-live-photo]');
-    if (livePhoto && src) {
-      livePhoto.style.opacity = '0.45';
-      livePhoto.setAttribute('src', src);
-      if (alt) livePhoto.setAttribute('alt', alt);
+    const livePhotos = document.querySelectorAll('[data-cms-live-photo]');
+    if (livePhotos.length > 0 && src) {
+      livePhotos.forEach((livePhoto) => {
+        livePhoto.style.opacity = '0.45';
+        livePhoto.setAttribute('src', src);
+        if (alt) livePhoto.setAttribute('alt', alt);
+      });
       window.requestAnimationFrame(() => {
-        livePhoto.style.opacity = '1';
+        livePhotos.forEach((livePhoto) => {
+          livePhoto.style.opacity = '1';
+        });
       });
     }
     document.querySelectorAll('[data-action="select-cms-photo"]').forEach((btn) => {
@@ -131,16 +139,20 @@ export function initStickyProcess() {
     const resetBtn = event.target.closest('[data-action="reset-cms-demo"]');
     if (resetBtn) {
       const headlineInput = document.querySelector('[data-cms-headline-input]');
-      const liveHeadline = document.querySelector('[data-cms-live-headline]');
+      const liveHeadlines = document.querySelectorAll('[data-cms-live-headline]');
       if (headlineInput) headlineInput.value = DEFAULT_HEADLINE;
-      if (liveHeadline) liveHeadline.textContent = DEFAULT_HEADLINE;
+      liveHeadlines.forEach((el) => {
+        el.textContent = DEFAULT_HEADLINE;
+      });
 
       applyStoreStatus(true);
       DEFAULT_PRICES.forEach((price, idx) => {
         const input = document.querySelector(`[data-cms-price-input="${idx}"]`);
-        const livePrice = document.querySelector(`[data-cms-live-price="${idx}"]`);
+        const livePrices = document.querySelectorAll(`[data-cms-live-price="${idx}"]`);
         if (input) input.value = price;
-        if (livePrice) livePrice.textContent = formatDkk(price);
+        livePrices.forEach((el) => {
+          el.textContent = formatDkk(price);
+        });
         applyItemSoldState(String(idx), false);
       });
       applyPhoto(DEFAULT_PHOTO.src, DEFAULT_PHOTO.alt);
@@ -178,11 +190,11 @@ export function initStickyProcess() {
   function handleInput(event) {
     const headlineInput = event.target.closest('[data-cms-headline-input]');
     if (headlineInput) {
-      const liveHeadline = document.querySelector('[data-cms-live-headline]');
-      if (liveHeadline) {
-        const val = headlineInput.value.trim();
-        liveHeadline.textContent = val || 'Skriv en kort besked...';
-      }
+      const liveHeadlines = document.querySelectorAll('[data-cms-live-headline]');
+      const val = headlineInput.value.trim();
+      liveHeadlines.forEach((el) => {
+        el.textContent = val || 'Skriv en kort besked...';
+      });
       flashCmsSaved();
       return;
     }
@@ -190,10 +202,11 @@ export function initStickyProcess() {
     const priceInput = event.target.closest('[data-cms-price-input]');
     if (priceInput) {
       const idx = priceInput.dataset.cmsPriceInput;
-      const livePrice = document.querySelector(`[data-cms-live-price="${idx}"]`);
-      if (livePrice) {
-        livePrice.textContent = formatDkk(priceInput.value);
-      }
+      const livePrices = document.querySelectorAll(`[data-cms-live-price="${idx}"]`);
+      const formatted = formatDkk(priceInput.value);
+      livePrices.forEach((el) => {
+        el.textContent = formatted;
+      });
       flashCmsSaved();
     }
   }

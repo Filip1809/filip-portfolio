@@ -2,8 +2,8 @@ import { SITE_PROFILE } from './site.js';
 import { escapeHtml } from './utils.js';
 
 const NAV_ITEMS = [
-  { label: 'Projekter', target: 'arbejde' },
   { label: 'Ydelser', target: 'ydelser' },
+  { label: 'Projekter', target: 'arbejde' },
   { label: 'Arbejdsgang', target: 'tilgang' },
   { label: 'Om mig', target: 'om-mig' },
 ];
