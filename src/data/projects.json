@@ -127,7 +127,7 @@
         "text": "Den nye side giver ro omkring dyrene og naturen. Besøgende finder straks ledige salgsdyr, kan åbne detaljer og PDF-stamtavle i en hurtig visning og sende en forudfyldt forespørgsel uden at lede efter en mailadresse.",
         "media": {
           "type": "reel",
-          "caption": "Efter redesign · Ny forside, om os, rådgivning og naturpleje",
+          "caption": "Efter redesign · Ny forside, salgsdyr, stamtavle-modal og naturpleje",
           "slides": [
             {
               "src": "./media/damsgaard-hero.webp",
@@ -137,20 +137,20 @@
               "showInTopStrip": true
             },
             {
-              "src": "./media/damsgaard-omos.webp",
-              "alt": "Om os-side på Damsgaard Galloway med historien om familien og gården",
-              "label": "Om os",
-              "stripLabel": "Damsgaard · Om gården",
+              "src": "./media/damsgaard-tilsalg.webp",
+              "alt": "Oversigt over ledige salgsdyr på Damsgaard Galloway med fotos, stamtavle-mærker og direkte link til detaljer",
+              "label": "Til salg",
+              "stripLabel": "Damsgaard · Til salg",
               "showInTopStrip": true
             },
             {
-              "src": "./media/damsgaard-raadgivning.webp",
-              "alt": "Rådgivningssiden på Damsgaard Galloway om avlsrådgivning og gårdbesøg",
-              "label": "Rådgivning"
+              "src": "./media/damsgaard-dyr-modal.webp",
+              "alt": "Dyredetalje-visning på Damsgaard Galloway med foto, PDF-stamtavle og direkte forespørgsel",
+              "label": "Stamtavle & detaljer"
             },
             {
               "src": "./media/damsgaard-naturpleje.webp",
-              "alt": "Naturplejesiden på Damsgaard Galloway om afgræsning og NaturTjek",
+              "alt": "Naturplejesiden på Damsgaard Galloway med redaktionelt indhold, engfoto og nøglepunkter om afgræsning",
               "label": "Naturpleje",
               "stripLabel": "Damsgaard · Naturpleje",
               "showInTopStrip": true

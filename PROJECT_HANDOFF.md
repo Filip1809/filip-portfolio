@@ -37,7 +37,8 @@ Forklaring på markører: `[x]` = afsluttet, `[>]` = her er vi nu, `[ ]` = komme
   - `[ ]` Valgfrit: Tilføje vejledende startpris i FAQ (`src/data/content.js`).
   - `[x]` Eget domæne `filipdamsgaard.dk` koblet på Cloudflare Workers + opdateret `canonical`, `og:url`, `og:image`, `twitter:image`, JSON-LD `url`, `public/robots.txt`, `public/sitemap.xml` og `README.md`.
   - `[x]` Opsat Cloudflare `www.filipdamsgaard.dk` DNS-record + permanent `301`-redirect til `https://filipdamsgaard.dk` samt build-time HTML pre-rendering i `vite.config.js` med ren hydration i `src/core/app.js` (så Googlebot får al dansk tekst direkte i HTML uden JS-ventetid).
-  - `[x]` Opdateret alle 7 *Damsgaard Galloway*-screenshots (`damsgaard-hero`, `damsgaard-omos`, `damsgaard-raadgivning`, `damsgaard-naturpleje` samt `damsgaard-cms-1..3` med 5-faners admin-panel) i `public/media/` og omskrevet `#om-mig` i `src/data/content.js`, så profilen favner små virksomheder bredt ud over landbrug.
+  - `[x]` Opdateret alle *Damsgaard Galloway*-screenshots (`damsgaard-hero`, `damsgaard-tilsalg`, `damsgaard-dyr-modal`, `damsgaard-naturpleje` samt `damsgaard-cms-1..3` med 5-faners admin-panel) i `public/media/` og omskrevet `#om-mig` i `src/data/content.js`, så profilen favner små virksomheder bredt ud over landbrug.
+  - `[x]` Mobil- og flow-finpudsning: Flyttet `#ydelser` direkte under Hero (og opdateret nav-rækkefølgen) så `Se projekter ↓` hopper forbi Ydelser til `#arbejde`, udskiftet det store bund-portræt på mobil med en kompakt forfatter-bjælke øverst + 2×2 tillidsgitter, strammet `#ydelser` på mobil med kort tekst, omskrevet `#arbejde`-overskriften til *"Se hvordan det fungerer i praksis."*, og tilføjet en fastgjort kompakt live-preview-bjælke på mobil i `03 · Eget panel` (`src/core/header.js`, `src/core/chapters.js`, `src/modules/stickyProcess.js`).
 
 ---
 
@@ -75,10 +76,10 @@ Forklaring på markører: `[x]` = afsluttet, `[>]` = her er vi nu, `[ ]` = komme
 ## 3. Sektionsstruktur (single-page)
 
 1. **`header`:** Fuldbredde solid `sticky top-0` bjælke (`#F7F6F2` med `1px solid #E2DFD7` bundkant).
-2. **`#top` (Hero):** Stram, asymmetrisk åbning med venstrestillet overskrift, CTA'er og tillidsstribe samt højkontrast S/H-portræt med navnekaption til højre.
-3. **`#arbejde` (`#damsgaard-galloway`, `#skovbryn-gaardbutik`):** Direkte under Hero med redaktionelle ankerlinks (`↓`). Brugerstyrede visninger med glidende fane-overgange, Damsgaard Før/Efter-slider (`35%`), klikbar `Forstør`-knap + PhotoSwipe-zoom på case-billeder, og solid `#FFFFFF` `"Læs processen"`-modal med åbne-/lukkeanimation.
-4. **`#ydelser`:** Åben 2-kolonne redaktionel liste med fastlåst venstre kolonne og 4 rækker delt af `1px`-linjer.
-5. **`#tilgang`:** Statisk 4-kolonne procesoversigt (`01 Struktur` til `04 Ejerskab`) + mørkt Deep Charcoal Ink-bånd (`#141517`) med interaktiv live dansk CMS split-screen demo (forsidebesked, status, 2 varer med pris/udsolgt, 3 rigtige gårdfotos og nulstil).
+2. **`#top` (Hero):** Stram, asymmetrisk åbning med venstrestillet overskrift, CTA'er og tillidsstribe (2×2 gitter på mobil) samt højkontrast S/H-portræt til højre på desktop og kompakt forfatter-bjælke øverst på mobil.
+3. **`#ydelser`:** Direkte under Hero som åben 2-kolonne redaktionel liste med fastlåst venstre kolonne og 4 rækker delt af `1px`-linjer (stram kort tekst på mobil).
+4. **`#arbejde` (`#damsgaard-galloway`, `#skovbryn-gaardbutik`):** Under Ydelser (*"Se hvordan det fungerer i praksis."*) med redaktionelle ankerlinks (`↓`). Brugerstyrede visninger med glidende fane-overgange, Damsgaard Før/Efter-slider (`35%`), klikbar `Forstør`-knap + PhotoSwipe-zoom på case-billeder, og solid `#FFFFFF` `"Læs processen"`-modal med åbne-/lukkeanimation.
+5. **`#tilgang`:** Statisk 4-kolonne procesoversigt (`01 Struktur` til `04 Ejerskab`) + mørkt Deep Charcoal Ink-bånd (`#141517`) med interaktiv live dansk CMS split-screen demo (forsidebesked, status, 2 varer med pris/udsolgt, 3 rigtige gårdfotos, nulstil samt fastgjort kompakt live-preview-bjælke på mobil).
 6. **`#om-mig`:** Venstre kolonne med 3-punkts baggrund delt af `1px`-linjer og `Kort sagt` / `Lidt mere nørdet` underline-tabs til højre.
 7. **`#faq`:** 6-spørgsmåls redaktionel harmonika delt af `1px`-linjer.
 8. **`#kontakt` + `footer`:** Åben venstre kontaktkolonne på `#EFECE6`-bånd (`fdj@newlines.dk` + `Kopiér e-mail`, ring-op-mulighed, sociale links) parret med én `#FFFFFF` Web3Forms-kontaktformular (`Typisk svar samme dag`), efterfulgt af en Deep Ink-footer med overdimensioneret `filipdamsgaard.`-wordmark.
