@@ -78,6 +78,7 @@ export function renderProcessModal(project) {
   return `
     <div
       id="process-modal"
+      data-modal-dialog="true"
       role="dialog"
       aria-modal="true"
       aria-labelledby="process-modal-title"
@@ -201,6 +202,120 @@ export function renderProcessModal(project) {
             `
               : ''
           }
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+export function renderPrivacyModal(profile, contactConfig) {
+  const ownerName = escapeHtml(profile?.name || 'Filip Damsgaard Johannesen');
+  const email = escapeHtml(contactConfig?.email || 'fdj@newlines.dk');
+
+  return `
+    <div
+      id="privacy-modal"
+      data-modal-dialog="true"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="privacy-modal-title"
+      class="process-modal-backdrop fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-5"
+    >
+      <button
+        type="button"
+        data-action="close-privacy"
+        aria-label="Luk privatlivspolitik"
+        class="fixed inset-0 cursor-default"
+      ></button>
+
+      <div
+        data-lenis-prevent
+        class="process-modal-panel relative z-10 flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden border border-[var(--border-subtle)] bg-[#FFFFFF]"
+      >
+        <div class="flex shrink-0 items-start justify-between gap-4 border-b border-[var(--border-subtle)] bg-[#FFFFFF] px-5 py-4 sm:px-7 sm:py-5">
+          <div>
+            <p class="text-xs font-semibold text-[var(--accent)]">
+              Privatlivspolitik
+            </p>
+            <h2
+              id="privacy-modal-title"
+              class="heading-agency mt-1 text-xl text-[var(--ink-primary)] sm:text-2xl"
+            >
+              Sådan behandler jeg dine oplysninger
+            </h2>
+            <p class="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+              Kort og overskueligt om kontaktformular, e-mail og cookies på filipdamsgaard.dk.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            data-action="close-privacy"
+            aria-label="Luk privatlivspolitik"
+            class="ui-control-radius inline-flex min-h-[38px] shrink-0 items-center border border-[var(--border-strong)] bg-[#FFFFFF] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+          >
+            Luk
+          </button>
+        </div>
+
+        <div
+          data-lenis-prevent
+          class="process-modal-scroll flex-1 overflow-y-auto overscroll-contain bg-[#FFFFFF] px-5 py-5 sm:px-7"
+        >
+          <div class="divide-y divide-[var(--border-subtle)]">
+            <section class="pb-5">
+              <h3 class="text-sm font-bold text-[var(--ink-primary)] sm:text-base">
+                <span class="mr-2 font-semibold tabular-nums text-[var(--ink-muted)]">01</span>
+                Dataansvarlig
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                ${ownerName}, Danmark. Har du spørgsmål til dine oplysninger, kan du altid skrive direkte til
+                <a href="mailto:${email}" class="font-semibold text-[var(--ink-primary)] underline decoration-[var(--border-strong)] underline-offset-2 hover:text-[var(--accent)]">${email}</a>.
+              </p>
+            </section>
+
+            <section class="py-5">
+              <h3 class="text-sm font-bold text-[var(--ink-primary)] sm:text-base">
+                <span class="mr-2 font-semibold tabular-nums text-[var(--ink-muted)]">02</span>
+                Kontaktformular og e-mail
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                Når du sender en besked via kontaktformularen, modtager jeg kun de oplysninger, du selv indtaster (navn, e-mail eller telefonnummer og din besked). Formularen sendes videre via Web3Forms, og oplysningerne bruges udelukkende til at besvare din henvendelse og aftale et eventuelt samarbejde.
+              </p>
+            </section>
+
+            <section class="py-5">
+              <h3 class="text-sm font-bold text-[var(--ink-primary)] sm:text-base">
+                <span class="mr-2 font-semibold tabular-nums text-[var(--ink-muted)]">03</span>
+                Opbevaring og sletning
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                Jeg opbevarer kun din henvendelse, så længe vi er i dialog eller samarbejder, og deler aldrig dine oplysninger med tredjepart til markedsføring. Du kan til enhver tid bede om indsigt i eller sletning af dine oplysninger ved at skrive til
+                <a href="mailto:${email}" class="font-semibold text-[var(--ink-primary)] underline decoration-[var(--border-strong)] underline-offset-2 hover:text-[var(--accent)]">${email}</a>.
+              </p>
+            </section>
+
+            <section class="pt-5 pb-1">
+              <h3 class="text-sm font-bold text-[var(--ink-primary)] sm:text-base">
+                <span class="mr-2 font-semibold tabular-nums text-[var(--ink-muted)]">04</span>
+                Cookies og sporing
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                Denne hjemmeside sætter ingen reklame- eller sporingscookies og bruger ingen eksterne analyseværktøjer. Den interaktive admin-demo gemmer kun midlertidige ændringer i din egen browser, mens du afprøver den.
+              </p>
+            </section>
+          </div>
+        </div>
+
+        <div class="flex shrink-0 items-center justify-between gap-3 border-t border-[var(--border-subtle)] bg-[#FFFFFF] px-5 py-3.5 sm:px-7">
+          <span class="text-xs text-[var(--ink-muted)]">Senest opdateret 2026</span>
+          <button
+            type="button"
+            data-action="close-privacy"
+            class="btn-secondary px-4 py-2 text-[13px]"
+          >
+            Luk
+          </button>
         </div>
       </div>
     </div>

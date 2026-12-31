@@ -182,15 +182,18 @@ function renderOpeningChapter() {
               </a>
             </div>
 
-            <!-- Stram tillidsstribe under CTA'er (2x2 gitter på mobil, enkelt række på større skærme) -->
+            <!-- Stram redaktionel tillidsstribe under CTA'er (2x2 gitter på mobil, enkelt række med midtpunkt på større skærme) -->
             <ul
               data-hero-enter
-              class="mt-5 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-[var(--border-subtle)] pt-4 text-xs font-medium text-[var(--ink-secondary)] sm:mt-6 sm:flex sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-1.5"
+              class="mt-5 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-[var(--border-subtle)] pt-4 text-xs font-medium text-[var(--ink-secondary)] sm:mt-6 sm:flex sm:flex-wrap sm:items-center sm:gap-x-3 sm:gap-y-1.5"
             >
-              <li class="inline-flex items-center gap-1.5"><span class="text-[var(--accent)]" aria-hidden="true">&#10003;</span> Fast pris på skrift</li>
-              <li class="inline-flex items-center gap-1.5"><span class="text-[var(--accent)]" aria-hidden="true">&#10003;</span> Ingen tvungen binding</li>
-              <li class="inline-flex items-center gap-1.5"><span class="text-[var(--accent)]" aria-hidden="true">&#10003;</span> Typisk svar samme dag</li>
-              <li class="inline-flex items-center gap-1.5"><span class="text-[var(--accent)]" aria-hidden="true">&#10003;</span> Hele Danmark</li>
+              <li>Fast pris på skrift</li>
+              <li class="hidden text-[var(--border-strong)] sm:inline" aria-hidden="true">&middot;</li>
+              <li>Ingen tvungen binding</li>
+              <li class="hidden text-[var(--border-strong)] sm:inline" aria-hidden="true">&middot;</li>
+              <li>Typisk svar samme dag</li>
+              <li class="hidden text-[var(--border-strong)] sm:inline" aria-hidden="true">&middot;</li>
+              <li>Hele Danmark</li>
             </ul>
           </div>
 
@@ -696,7 +699,7 @@ function renderProcessChapter() {
           <!-- Mobil (< md): Kompakt fastgjort live-preview så ændringer ses øjeblikkeligt mens man redigerer -->
           <div
             aria-label="Live forhåndsvisning på mobil"
-            class="sticky top-16 z-20 border-b border-[var(--border-ink)] bg-[var(--bg-ink)]/95 px-3.5 py-2.5 backdrop-blur-xs md:hidden"
+            class="sticky top-16 z-20 border-b border-[var(--border-ink)] bg-[var(--bg-ink)] px-3.5 py-2.5 md:hidden"
           >
             <div class="flex items-center gap-3 rounded-[5px] border border-[var(--border-subtle)] bg-[var(--bg-base)] p-2.5 text-[var(--ink-primary)] shadow-[0_6px_18px_rgba(0,0,0,0.28)]">
               <img
@@ -1075,7 +1078,7 @@ function renderAboutChapter() {
               Om mig
             </p>
             <h2 class="heading-agency mt-2 text-2xl text-[var(--ink-primary)] sm:text-3xl lg:text-[2.25rem]">
-              Rødder i praksis, ikke et <span class="editorial-serif">webbureau.</span>
+              Håndværk i praksis, helt uden <span class="editorial-serif">mellemled.</span>
             </h2>
 
             <div class="mt-6 divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
@@ -1317,7 +1320,14 @@ function renderContactChapter() {
                     Send besked &rarr;
                   </button>
                   <p class="text-xs text-[var(--ink-muted)]">
-                    Ingen binding og intet nyhedsbrev.
+                    Ingen binding og intet nyhedsbrev &middot;
+                    <button
+                      type="button"
+                      data-action="open-privacy"
+                      class="underline decoration-[var(--border-strong)] underline-offset-2 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
+                    >
+                      Privatlivspolitik
+                    </button>
                   </p>
                 </div>
 
@@ -1362,7 +1372,17 @@ function renderContactChapter() {
             </div>
             <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-ink)] pt-5 text-xs text-[#9CA3AF]">
               <span>&copy; 2026 ${escapeHtml(SITE_PROFILE.name)} &middot; Bygget fra bunden</span>
-              <span>Hele Danmark</span>
+              <div class="flex items-center gap-4">
+                <button
+                  type="button"
+                  data-action="open-privacy"
+                  class="underline decoration-[#464A54] underline-offset-2 transition-colors hover:text-[#F7F6F2] hover:decoration-[#F7F6F2]"
+                >
+                  Privatlivspolitik
+                </button>
+                <span aria-hidden="true" class="text-[#464A54]">&middot;</span>
+                <span>Hele Danmark</span>
+              </div>
             </div>
           </div>
         </div>

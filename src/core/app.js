@@ -1,12 +1,12 @@
 import projectsData from '../data/projects.json';
-import { CONTACT_CONFIG } from './site.js';
+import { CONTACT_CONFIG, SITE_PROFILE } from './site.js';
 import { renderHeader } from './header.js';
 import {
   renderChapters,
   renderBeatsStageContent,
   renderViewsStageContent,
 } from './chapters.js';
-import { renderProcessModal } from './modal.js';
+import { renderProcessModal, renderPrivacyModal } from './modal.js';
 
 export function initCore(root) {
   const projects = Array.isArray(projectsData) ? projectsData : [];
@@ -17,6 +17,7 @@ export function initCore(root) {
     beatByProject: {},
     viewByProject: {},
     activeProcessProjectId: null,
+    privacyModalOpen: false,
   };
 
   let lockedScrollY = null;
@@ -98,7 +99,8 @@ export function initCore(root) {
   }
 
   function syncScrollLock(restoreScroll = true) {
-    const shouldLock = state.mobileMenuOpen || Boolean(state.activeProcessProjectId);
+    const shouldLock =
+      state.mobileMenuOpen || Boolean(state.activeProcessProjectId) || state.privacyModalOpen;
 
     if (shouldLock && lockedScrollY === null) {
       lockedScrollY = window.scrollY;
@@ -163,13 +165,19 @@ export function initCore(root) {
       return;
     }
 
-    const existingModal = modalRoot.querySelector('#process-modal');
+    if (state.privacyModalOpen) {
+      modalRoot.innerHTML = renderPrivacyModal(SITE_PROFILE, CONTACT_CONFIG);
+      syncScrollLock(restoreScroll);
+      return;
+    }
+
+    const existingModal = modalRoot.querySelector('[data-modal-dialog="true"]');
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (existingModal && !prefersReducedMotion) {
       existingModal.dataset.closing = 'true';
       modalCloseTimer = window.setTimeout(() => {
         modalCloseTimer = null;
-        if (!state.activeProcessProjectId) {
+        if (!state.activeProcessProjectId && !state.privacyModalOpen) {
           modalRoot.innerHTML = '';
           syncScrollLock(restoreScroll);
         }
@@ -521,8 +529,9 @@ export function initCore(root) {
 
     if (action === 'toggle-mobile-menu') {
       state.mobileMenuOpen = !state.mobileMenuOpen;
-      if (state.activeProcessProjectId) {
+      if (state.activeProcessProjectId || state.privacyModalOpen) {
         state.activeProcessProjectId = null;
+        state.privacyModalOpen = false;
         renderModal(false);
       }
       syncMobileMenuUI(true);
@@ -541,6 +550,7 @@ export function initCore(root) {
       const projectId = trigger.dataset.projectId;
       if (projects.some((item) => item.id === projectId)) {
         state.activeProcessProjectId = projectId;
+        state.privacyModalOpen = false;
         if (state.mobileMenuOpen) {
           state.mobileMenuOpen = false;
           syncMobileMenuUI(false);
@@ -553,6 +563,25 @@ export function initCore(root) {
     if (action === 'close-process') {
       if (state.activeProcessProjectId) {
         state.activeProcessProjectId = null;
+        renderModal(true);
+      }
+      return;
+    }
+
+    if (action === 'open-privacy') {
+      state.privacyModalOpen = true;
+      state.activeProcessProjectId = null;
+      if (state.mobileMenuOpen) {
+        state.mobileMenuOpen = false;
+        syncMobileMenuUI(false);
+      }
+      renderModal();
+      return;
+    }
+
+    if (action === 'close-privacy') {
+      if (state.privacyModalOpen) {
+        state.privacyModalOpen = false;
         renderModal(true);
       }
       return;
@@ -619,8 +648,9 @@ export function initCore(root) {
   function handleKeydown(event) {
     if (event.key !== 'Escape') return;
 
-    if (state.activeProcessProjectId) {
+    if (state.activeProcessProjectId || state.privacyModalOpen) {
       state.activeProcessProjectId = null;
+      state.privacyModalOpen = false;
       renderModal(true);
       return;
     }

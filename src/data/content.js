@@ -133,13 +133,13 @@ export const FAQ_ITEMS = [
     id: 'udvidelser',
     question: 'Hvad hvis jeg får brug for nye funktioner eller rettelser senere?',
     answer:
-      'Hverdagsrettelser klarer du selv i dit admin-panel. Får du brug for noget nyt, som panelet ikke dækker — fx en ny sektion, en ekstra side eller nye funktioner — skriver du bare direkte til mig. Vi kan enten aftale en fast pris pr. opgave eller lave en frivillig serviceaftale, hvis du ønsker løbende hjælp.',
+      'Hverdagsrettelser klarer du selv i dit admin-panel. Får du brug for noget nyt, som panelet ikke dækker (fx en ny sektion, en ekstra side eller nye funktioner), skriver du bare direkte til mig. Vi kan enten aftale en fast pris pr. opgave eller lave en frivillig serviceaftale, hvis du ønsker løbende hjælp.',
   },
   {
     id: 'drift-og-geografi',
     question: 'Hvad koster løbende drift, og arbejder du i hele Danmark?',
     answer:
-      'Der er ingen tvungen månedlig betaling til mig. Dine faste udgifter er typisk kun dit eget .dk-domæne (ca. 70 kr. om året) og evt. mailhotel, hvis du bruger firmamail — og ønsker du løbende sparring eller opdateringer, kan vi altid tilvælge en fleksibel aftale. Jeg hjælper små virksomheder i hele Danmark over telefon, mail og skærmdeling, så afstanden ikke spiller nogen rolle.',
+      'Der er ingen tvungen månedlig betaling til mig. Dine faste udgifter er typisk kun dit eget .dk-domæne (ca. 70 kr. om året) og evt. mailhotel, hvis du bruger firmamail. Ønsker du løbende sparring eller opdateringer, kan vi altid tilvælge en fleksibel aftale. Jeg hjælper små virksomheder i hele Danmark over telefon, mail og skærmdeling, så afstanden ikke spiller nogen rolle.',
   },
 ];
 
@@ -163,7 +163,7 @@ export const ABOUT_PERSPECTIVES = [
     id: 'short',
     label: 'Kort sagt',
     headline: 'Ordentligt håndværk uden bureausnak.',
-    body: 'Jeg ser en hjemmeside som et arbejdsredskab, ikke et dyrt pynteprojekt. Uanset om du driver en lokal virksomhed, et håndværk, en butik eller et selvstændigt projekt, skal siden være hurtig, overskuelig og nem at holde opdateret. Du får ren besked på almindeligt dansk og en løsning, der bare virker.',
+    body: 'En hjemmeside skal fungere som et arbejdsredskab i hverdagen. Uanset om du driver en lokal virksomhed, et håndværk, en butik eller et selvstændigt projekt, skal siden være hurtig, overskuelig og nem at holde opdateret. Du får ren besked på almindeligt dansk og en løsning, der bare virker.',
     points: [
       {
         title: 'Praktisk arbejdsgang',
