@@ -188,11 +188,11 @@ function renderOpeningChapter() {
               class="mt-5 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-[var(--border-subtle)] pt-4 text-xs font-medium text-[var(--ink-secondary)] sm:mt-6 sm:flex sm:flex-wrap sm:items-center sm:gap-x-3 sm:gap-y-1.5"
             >
               <li>Fast pris på skrift</li>
-              <li class="hidden text-[var(--border-strong)] sm:inline" aria-hidden="true">&middot;</li>
+              <li class="hidden text-[var(--ink-muted)] sm:inline" aria-hidden="true">&middot;</li>
               <li>Ingen tvungen binding</li>
-              <li class="hidden text-[var(--border-strong)] sm:inline" aria-hidden="true">&middot;</li>
+              <li class="hidden text-[var(--ink-muted)] sm:inline" aria-hidden="true">&middot;</li>
               <li>Typisk svar samme dag</li>
-              <li class="hidden text-[var(--border-strong)] sm:inline" aria-hidden="true">&middot;</li>
+              <li class="hidden text-[var(--ink-muted)] sm:inline" aria-hidden="true">&middot;</li>
               <li>Hele Danmark</li>
             </ul>
           </div>
@@ -962,17 +962,17 @@ function renderProcessChapter() {
                   <!-- Live vareliste -->
                   <div class="mt-3.5 divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)] bg-[#FFFFFF] px-3">
                     <div data-cms-live-item="0" class="flex items-center justify-between gap-2 py-2.5 text-xs">
-                      <span data-cms-live-item-name="0" class="font-semibold text-[var(--ink-primary)]">Kødkasse 10 kg</span>
-                      <div class="flex items-center gap-2">
-                        <span data-cms-live-price="0" class="font-bold tabular-nums text-[var(--ink-primary)]">1.250 kr.</span>
-                        <span data-cms-live-stock="0" class="rounded-full bg-[#166534]/10 px-2 py-0.5 text-[10px] font-semibold text-[#166534]">På lager</span>
+                      <span data-cms-live-item-name="0" class="min-w-0 font-semibold text-[var(--ink-primary)]">Kødkasse <span class="whitespace-nowrap">10&nbsp;kg</span></span>
+                      <div class="flex shrink-0 items-center gap-2">
+                        <span data-cms-live-price="0" class="whitespace-nowrap font-bold tabular-nums text-[var(--ink-primary)]">1.250 kr.</span>
+                        <span data-cms-live-stock="0" class="whitespace-nowrap rounded-full bg-[#166534]/10 px-2 py-0.5 text-[10px] font-semibold text-[#166534]">På lager</span>
                       </div>
                     </div>
                     <div data-cms-live-item="1" class="flex items-center justify-between gap-2 py-2.5 text-xs">
-                      <span data-cms-live-item-name="1" class="font-semibold text-[var(--ink-primary)]">Hakket oksekød 500 g</span>
-                      <div class="flex items-center gap-2">
-                        <span data-cms-live-price="1" class="font-bold tabular-nums text-[var(--ink-primary)]">95 kr.</span>
-                        <span data-cms-live-stock="1" class="rounded-full bg-[#166534]/10 px-2 py-0.5 text-[10px] font-semibold text-[#166534]">På lager</span>
+                      <span data-cms-live-item-name="1" class="min-w-0 font-semibold text-[var(--ink-primary)]">Hakket oksekød <span class="whitespace-nowrap">500&nbsp;g</span></span>
+                      <div class="flex shrink-0 items-center gap-2">
+                        <span data-cms-live-price="1" class="whitespace-nowrap font-bold tabular-nums text-[var(--ink-primary)]">95 kr.</span>
+                        <span data-cms-live-stock="1" class="whitespace-nowrap rounded-full bg-[#166534]/10 px-2 py-0.5 text-[10px] font-semibold text-[#166534]">På lager</span>
                       </div>
                     </div>
                   </div>
@@ -1319,8 +1319,9 @@ function renderContactChapter() {
                   >
                     Send besked &rarr;
                   </button>
-                  <p class="text-xs text-[var(--ink-muted)]">
-                    Ingen binding og intet nyhedsbrev &middot;
+                  <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--ink-muted)]">
+                    <span>Ingen binding og intet nyhedsbrev</span>
+                    <span class="hidden sm:inline" aria-hidden="true">&middot;</span>
                     <button
                       type="button"
                       data-action="open-privacy"
